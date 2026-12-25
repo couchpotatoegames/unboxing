@@ -78,12 +78,14 @@
     @media (max-width: 700px) and (orientation: portrait) {
       .board { grid-template-columns: 1fr; }
       .carton-panel { order: 1; }
-      .tools-bar { order: 2; grid-column: auto; padding: 4px 6px; gap: 4px; margin: 0; }
+      .tools-bar { order: 2; grid-column: auto; padding: 3px 6px; gap: 4px; margin: 0; }
       .bench-panel { order: 3; }
-      .tools-bar .tool { min-width: 40px; padding: 3px 5px; }
-      .tools-bar .tool .icon { font-size: 1.1rem; }
-      .tools-bar .tools { gap: 4px; }
-      .tools-bar .tools-label { font-size: 0.78rem; }
+      .tools-bar .tool { min-width: 36px; padding: 2px 4px; }
+      .tools-bar .tool .icon { font-size: 1rem; }
+      .tools-bar .tools { gap: 3px; }
+      .tools-bar .tools-label { display: none; }
+      .panel-head-row .primary { padding: 6px 8px; font-size: 0.78rem; white-space: nowrap; }
+      .panel-head-row { gap: 6px; }
     }
     @media (max-width: 380px) {
       .board { grid-template-columns: 1fr; }
