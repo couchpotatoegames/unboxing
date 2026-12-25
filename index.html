@@ -72,6 +72,19 @@
     .board {
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: stretch;
     }
+    .tools-bar { grid-column: 1 / -1; order: -1; }
+    .carton-panel { order: 1; }
+    .bench-panel { order: 2; }
+    @media (max-width: 700px) and (orientation: portrait) {
+      .board { grid-template-columns: 1fr; }
+      .carton-panel { order: 1; }
+      .tools-bar { order: 2; grid-column: auto; padding: 4px 6px; gap: 4px; margin: 0; }
+      .bench-panel { order: 3; }
+      .tools-bar .tool { min-width: 40px; padding: 3px 5px; }
+      .tools-bar .tool .icon { font-size: 1.1rem; }
+      .tools-bar .tools { gap: 4px; }
+      .tools-bar .tools-label { font-size: 0.78rem; }
+    }
     @media (max-width: 380px) {
       .board { grid-template-columns: 1fr; }
     }
@@ -377,9 +390,8 @@
 
     <div class="board">
       <section class="panel carton-panel">
-        <div class="panel-head panel-head-row">
+        <div class="panel-head">
           <h2>Karton</h2>
-          <button class="primary" id="combineBtn" disabled>Kombinieren</button>
         </div>
         <div class="box-area" id="boxArea">
           <div class="celebration" id="celebration" aria-hidden="true"></div>
@@ -418,9 +430,36 @@
         </div>
       </section>
 
+<div class="tools-bar panel">
+      <div class="tools-bar-left">
+        <span class="tools-label">Werkzeuge</span>
+        <div class="tools" id="tools">
+          <div class="tool" data-tool="schere" role="button" tabindex="0" title="Schere: Beutel aufschneiden">
+            <div class="icon">✂️</div>
+          </div>
+          <div class="tool" data-tool="cutter" role="button" tabindex="0" title="Cutter: Paket öffnen">
+            <div class="icon">🔪</div>
+          </div>
+          <div class="tool" data-tool="schraubenzieher" role="button" tabindex="0" title="Schraubenzieher: Schrauben">
+            <div class="icon">🪛</div>
+          </div>
+          <div class="tool" data-tool="maulschluessel" role="button" tabindex="0" title="Maulschlüssel: Muttern">
+            <div class="icon">🔧</div>
+          </div>
+          <div class="tool" data-tool="hammer" role="button" tabindex="0" title="Hammer: Dübel/Nägel">
+            <div class="icon">🔨</div>
+          </div>
+        <div class="tool" data-tool="steckdose" role="button" tabindex="0" title="Steckdose: Lampe einstecken"><div class="icon">🔌</div></div>
+        </div>
+      </div>
+      <div class="tools-bar-right small" id="selInfo">Kein Werkzeug, keine Teile gewählt.</div>
+    </div>
+
+    
       <section class="panel bench-panel">
         <div class="panel-head panel-head-row">
           <h2>Werkbank</h2>
+          <button class="primary" id="combineBtn" disabled>Kombinieren</button>
           <span class="timer-inline" aria-live="polite">⏱ <span id="timer">00:00.0</span></span>
         </div>
         <div class="table-area">
