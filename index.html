@@ -82,6 +82,8 @@
     .panel h2 { margin: 0; font-size: 1rem; }
     .panel .hint { margin: 2px 0 0; color: var(--muted); font-size: 0.8rem; }
     .panel-head { margin-bottom: 8px; }
+    .panel-head-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .panel-head-row h2 { margin:0; }
 
     /* Box area */
     .box-area { position: relative;
@@ -302,6 +304,29 @@
     @keyframes popIn { 0% { transform:scale(0.4) rotate(-8deg); opacity:0; } 70% { transform:scale(1.05) rotate(2deg); opacity:1; } 100% { transform:scale(1) rotate(0deg); opacity:1; } }
     .firework { position:absolute; width:10px; height:10px; border-radius:50%; top:50%; left:50%; animation: burst 1.3s ease-out forwards; opacity:0; box-shadow: 0 0 6px currentColor; }
     @keyframes burst { 0% { transform: translate(0,0) scale(1); opacity:1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity:0; } }
+    @media (max-height: 450px) and (orientation: landscape) {
+      body { padding: 6px; }
+      .app { padding: 8px; border-radius: 12px; }
+      header { margin-bottom: 4px; gap: 4px; grid-template-columns: 44px 1fr 44px; }
+      .logo { width: 32px; height: 32px; font-size: 1rem; border-radius: 8px; }
+      .title h1 { font-size: 1.25rem; }
+      .icon-btn { width:36px; height:36px; font-size:1.1rem; border-radius:10px; }
+      .tools-bar { padding: 6px 8px; gap: 6px; margin-bottom: 6px; }
+      .tool { min-width: 44px; padding: 4px 6px; }
+      .tool .icon { font-size: 1.25rem; }
+      .tools { gap: 6px; }
+      .timer-inline { padding: 2px 8px; font-size: 0.85rem; }
+      .board { gap: 8px; margin-top: 6px; }
+      .panel { padding: 8px; }
+      .panel h2 { font-size: 0.95rem; margin-bottom: 6px; }
+      .box-card { min-height: 180px; padding: 8px; }
+      .box-area { padding: 6px; min-height: 160px; }
+      .slots { gap: 6px; }
+      .slot { min-height: 110px; }
+      .actions-bar { padding: 6px 8px; gap: 6px; margin-top: 6px; }
+      button { padding: 8px 10px; font-size: 0.88rem; }
+      .small { font-size: 0.75rem; }
+    }
   </style>
 </head>
 <body>
@@ -315,7 +340,7 @@
         <h1>Unboxing</h1>
       </div>
       <div class="header-right">
-        <button class="icon-btn" id="helpBtn" title="Anleitung" aria-label="Anleitung">?</button>
+        <a class="icon-btn" href="anleitung.html" title="Anleitung" aria-label="Anleitung">?</a>
       </div>
     </header>
 
@@ -349,9 +374,9 @@
 
     <div class="board">
       <section class="panel carton-panel">
-        <div class="panel-head">
+        <div class="panel-head panel-head-row">
           <h2>Karton</h2>
-          <p class="hint">Draufsicht. Teil anklicken = herausnehmen. Ausgewähltes Tisch-Teil + leere Passform = zurücklegen.</p>
+          <button class="primary" id="combineBtn" disabled>Kombinieren</button>
         </div>
         <div class="box-area" id="boxArea">
           <div class="celebration" id="celebration" aria-hidden="true"></div>
@@ -393,7 +418,6 @@
       <section class="panel bench-panel">
         <div class="panel-head">
           <h2>Werkbank</h2>
-          <p class="hint">3 Plätze. 1 Teil = anwenden, 2 oder 3 Teile = kombinieren.</p>
         </div>
         <div class="table-area">
           <div class="slots" id="slots">
@@ -408,7 +432,6 @@
     </div>
 
     <div class="actions-bar panel">
-      <button class="primary" id="combineBtn" disabled>Kombinieren</button>
       <button id="chooseObjectBtn">Objekt wählen</button>
       <button id="resetBtn" title="Spiel neu starten">Neu starten</button>
       <span class="spacer"></span>
@@ -450,39 +473,6 @@
         </button>
       </div>
       <p class="small" style="margin:10px 0 0;">Tipp: Die Zeit startet erst beim Öffnen des Pakets.</p>
-    </div>
-  </div>
-
-  <div class="overlay" id="helpOverlay" aria-hidden="true">
-    <div class="overlay-card" role="dialog" aria-modal="true" aria-label="Spielanleitung">
-      <div class="overlay-head">
-        <h3>❓ Spielanleitung</h3>
-        <button id="closeHelpBtn">Schließen</button>
-      </div>
-      <div class="manual-layout">
-        <div class="manual-box">
-          <h4>So spielst du</h4>
-          <ul class="manual-list">
-            <li>Wähle ein Objekt aus.</li>
-            <li>Öffne das Paket mit dem <b>Cutter</b>.</li>
-            <li>Klicke Teile im Karton an, um sie auf den Tisch (3 Plätze) zu legen.</li>
-            <li>Wähle Werkzeug(e) und Teile aus und klicke auf <b>Kombinieren</b>.</li>
-            <li>Manche Teile liegen unter anderen: erst das obere Teil wegnehmen.</li>
-            <li>Zurücklegen: Teil auf dem Tisch auswählen, dann die passende leere Passform im Karton klicken.</li>
-            <li>Wenn alles richtig gebaut ist, erscheint das fertige Objekt groß mit Feuerwerk.</li>
-          </ul>
-          <p class="small" style="margin:10px 0 0;">Tipp: Die Zeit startet beim Öffnen des Pakets.</p>
-        </div>
-        <div class="manual-box">
-          <h4>Hinweise</h4>
-          <ul class="manual-list">
-            <li><b>Schere</b>: Päckchen/Beutel aufschneiden.</li>
-            <li><b>Schraubenzieher/Maulschlüssel/Hammer</b>: je nach Schritt.</li>
-            <li><b>Steckdose</b>: Lampe am Ende einstecken.</li>
-            <li>Die Montageanleitung für das Objekt liegt im Karton.</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -1122,14 +1112,7 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       render();
     }
 
-    function openHelp() {
-      const el = document.getElementById("helpOverlay");
-      if (el) { el.classList.add("show"); el.setAttribute("aria-hidden", "false"); }
-    }
-    function closeHelp() {
-      const el = document.getElementById("helpOverlay");
-      if (el) { el.classList.remove("show"); el.setAttribute("aria-hidden", "true"); }
-    }
+
     function openManual() {
       const el = document.getElementById("manualOverlay");
       if (el) { el.classList.add("show"); el.setAttribute("aria-hidden", "false"); }
@@ -1554,12 +1537,7 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
 
       document.getElementById("combineBtn").addEventListener("click", tryCombine);
       document.getElementById("resetBtn").addEventListener("click", resetGame);
-      const helpBtn = document.getElementById("helpBtn");
-      if (helpBtn) helpBtn.addEventListener("click", openHelp);
-      const closeHelpBtn = document.getElementById("closeHelpBtn");
-      if (closeHelpBtn) closeHelpBtn.addEventListener("click", closeHelp);
-      const helpOverlay = document.getElementById("helpOverlay");
-      if (helpOverlay) helpOverlay.addEventListener("click", (e) => { if (e.target.id === "helpOverlay") closeHelp(); });
+
 
       document.getElementById("closeManualBtn").addEventListener("click", closeManual);
       document.getElementById("manualOverlay").addEventListener("click", (e) => {

@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unboxing – Spielanleitung</title>
+  <style>
+    :root { --bg:#f4efe6; --panel:#fffaf2; --ink:#3b2f2f; --muted:#7a6a5f; --line:#dccfb7; --accent:#b86b2b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background: linear-gradient(180deg, #f7f2e8 0%, #efe6d3 100%); padding:12px; }
+    .wrap { max-width: 860px; margin: 0 auto; background: rgba(255,250,242,0.95); border:1px solid rgba(90,60,30,0.12); border-radius:16px; padding:14px; box-shadow:0 6px 18px rgba(60,40,20,0.08); }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+    h1 { margin:0; font-size:1.4rem; color:#5a3d22; }
+    .close { background:#7a4a22; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:0.95rem; font-weight:700; cursor:pointer; text-decoration:none; }
+    .grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    .box { background:#fffaf3; border:1px solid #eadfcb; border-radius:12px; padding:12px; }
+    .box h2 { margin:0 0 8px; font-size:1rem; color:#6b4a2a; }
+    ul { margin:0; padding-left:18px; line-height:1.45; }
+    li { margin:4px 0; }
+    p { margin:10px 0 0; color:var(--muted); font-size:0.92rem; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>❓ Spielanleitung</h1>
+      <a class="close" href="index.html">Schließen</a>
+    </div>
+    <div class="grid">
+      <div class="box">
+        <h2>So spielst du</h2>
+        <ul>
+          <li>Wähle ein Objekt aus.</li>
+          <li>Öffne das Paket mit dem <b>Cutter</b>.</li>
+          <li>Klicke Teile im Karton an, um sie auf den Tisch (3 Plätze) zu legen.</li>
+          <li>Wähle Werkzeug(e) und Teile aus und klicke auf <b>Kombinieren</b>.</li>
+          <li>Manche Teile liegen unter anderen: erst das obere Teil wegnehmen.</li>
+          <li>Zurücklegen: Teil auf dem Tisch auswählen, dann die passende leere Passform im Karton klicken.</li>
+          <li>Wenn alles richtig gebaut ist, erscheint das fertige Objekt groß mit Feuerwerk.</li>
+        </ul>
+        <p>Tipp: Die Zeit startet beim Öffnen des Pakets.</p>
+      </div>
+      <div class="box">
+        <h2>Hinweise</h2>
+        <ul>
+          <li><b>Schere</b>: Päckchen/Beutel aufschneiden.</li>
+          <li><b>Schraubenzieher/Maulschlüssel/Hammer</b>: je nach Schritt.</li>
+          <li><b>Steckdose</b>: Lampe am Ende einstecken.</li>
+          <li>Die <b>Montageanleitung</b> für das Objekt liegt im Karton.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
