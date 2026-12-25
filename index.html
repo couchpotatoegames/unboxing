@@ -305,27 +305,31 @@
     .firework { position:absolute; width:10px; height:10px; border-radius:50%; top:50%; left:50%; animation: burst 1.3s ease-out forwards; opacity:0; box-shadow: 0 0 6px currentColor; }
     @keyframes burst { 0% { transform: translate(0,0) scale(1); opacity:1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity:0; } }
     @media (max-height: 450px) and (orientation: landscape) {
-      body { padding: 6px; }
-      .app { padding: 8px; border-radius: 12px; }
-      header { margin-bottom: 4px; gap: 4px; grid-template-columns: 44px 1fr 44px; }
-      .logo { width: 32px; height: 32px; font-size: 1rem; border-radius: 8px; }
-      .title h1 { font-size: 1.25rem; }
-      .icon-btn { width:36px; height:36px; font-size:1.1rem; border-radius:10px; }
-      .tools-bar { padding: 6px 8px; gap: 6px; margin-bottom: 6px; }
-      .tool { min-width: 44px; padding: 4px 6px; }
-      .tool .icon { font-size: 1.25rem; }
-      .tools { gap: 6px; }
-      .timer-inline { padding: 2px 8px; font-size: 0.85rem; }
-      .board { gap: 8px; margin-top: 6px; }
-      .panel { padding: 8px; }
-      .panel h2 { font-size: 0.95rem; margin-bottom: 6px; }
-      .box-card { min-height: 180px; padding: 8px; }
-      .box-area { padding: 6px; min-height: 160px; }
-      .slots { gap: 6px; }
-      .slot { min-height: 110px; }
-      .actions-bar { padding: 6px 8px; gap: 6px; margin-top: 6px; }
-      button { padding: 8px 10px; font-size: 0.88rem; }
-      .small { font-size: 0.75rem; }
+      body { padding: 4px; }
+      .app { padding: 6px; border-radius: 10px; }
+      header { margin-bottom: 2px; gap: 4px; grid-template-columns: 40px 1fr 40px; }
+      .logo { width: 28px; height: 28px; font-size: 0.9rem; border-radius: 8px; }
+      .title h1 { font-size: 1.1rem; }
+      .icon-btn { width:34px; height:34px; font-size:1rem; border-radius:10px; }
+      .tools-bar { padding: 4px 6px; gap: 4px; margin-bottom: 4px; }
+      .tool { min-width: 40px; padding: 3px 5px; border-radius:8px; }
+      .tool .icon { font-size: 1.1rem; }
+      .tools { gap: 4px; }
+      .tools-label { font-size: 0.8rem; }
+      .timer-inline { padding: 2px 6px; font-size: 0.8rem; }
+      .board { gap: 6px; margin-top: 4px; }
+      .panel { padding: 6px; }
+      .panel h2 { font-size: 0.9rem; margin:0; }
+      .panel-head { margin-bottom: 4px; }
+      .box-card { min-height: 150px; padding: 6px; }
+      .box-area { padding: 4px; min-height: 130px; }
+      .slots { gap: 4px; }
+      .slot { min-height: 96px; padding: 4px 4px 4px 18px; }
+      .slot .icon svg { max-width: 44px; max-height: 40px; }
+      .actions-bar { padding: 4px 6px; gap: 6px; margin-top: 4px; }
+      button { padding: 7px 9px; font-size: 0.82rem; }
+      .small { font-size: 0.72rem; }
+      .panel-head-row .primary { padding: 6px 10px; font-size: 0.82rem; }
     }
   </style>
 </head>
@@ -349,7 +353,6 @@
     <div class="tools-bar panel">
       <div class="tools-bar-left">
         <span class="tools-label">Werkzeuge</span>
-        <span class="timer-inline" aria-live="polite">⏱ <span id="timer">00:00.0</span></span>
         <div class="tools" id="tools">
           <div class="tool" data-tool="schere" role="button" tabindex="0" title="Schere: Beutel aufschneiden">
             <div class="icon">✂️</div>
@@ -416,8 +419,9 @@
       </section>
 
       <section class="panel bench-panel">
-        <div class="panel-head">
+        <div class="panel-head panel-head-row">
           <h2>Werkbank</h2>
+          <span class="timer-inline" aria-live="polite">⏱ <span id="timer">00:00.0</span></span>
         </div>
         <div class="table-area">
           <div class="slots" id="slots">
