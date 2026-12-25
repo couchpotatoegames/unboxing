@@ -1,7 +1,7 @@
 {
   "id": "unboxing",
   "name": "Unboxing",
-  "version": "0.5.10",
+  "version": "0.5.11",
   "type": "web-static",
   "entry": "index.html",
   "description": "Pakete öffnen und Möbel zusammenbauen – mit den richtigen Werkzeugen und in der richtigen Reihenfolge.",
