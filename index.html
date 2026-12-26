@@ -1099,41 +1099,57 @@
       ];
     }
 
-    const STEREO_RECIPES = [
-      { a: "screws_packed", b: null, tool: "schere", result: { kind: "screws", name: "Schrauben", icon: "🔩", sub: "Kleinteile" }, msg: "Schraubenpäckchen aufgeschnitten." },
-      { a: "clamps_packed", b: null, tool: "schere", result: { kind: "clamps", name: "Klemmen", icon: "🧷", sub: "Kleinteile" }, msg: "Tüte geöffnet – Klemmen sind bereit." },
+    const STEREO_RECIPES = (() => {
+      const r = [];
+      r.push({ a: "screws_packed", b: null, tool: "schere", result: { kind: "screws", name: "Schrauben", icon: "🔩", sub: "Kleinteile" }, msg: "Schraubenpäckchen aufgeschnitten." });
+      r.push({ a: "clamps_packed", b: null, tool: "schere", result: { kind: "clamps", name: "Klemmen", icon: "🧷", sub: "Kleinteile" }, msg: "Tüte geöffnet – Klemmen sind bereit." });
+      r.push({ a: "speaker", b: "spk_cable", c: "clamps", tool: "any", result: { kind: "speaker_wired", name: "Box mit Kabel", icon: "🔊", sub: "Zwischenschritt" }, msg: "Boxenkabel mit Klemmen an der Box gesteckt." });
 
-      { a: "speaker", b: "spk_cable", c: "clamps", tool: "any", result: { kind: "speaker_wired", name: "Box mit Kabel", icon: "🔊", sub: "Zwischenschritt" }, msg: "Boxenkabel mit Klemmen an der Box gesteckt." },
-      { a: "amp", b: "speaker_wired", tool: "any", result: { kind: "amp_1", name: "Verstärker + 1 Box", icon: "📻", sub: "Zwischenschritt" }, msg: "Erste Box am Verstärker angeschlossen." },
-      { a: "amp_1", b: "speaker_wired", tool: "any", result: { kind: "amp_speakers", name: "Verstärker + Boxen", icon: "📻", sub: "Zwischenschritt" }, msg: "Zweite Box am Verstärker angeschlossen." },
+      const kAmp = (s,tt,cd,cb) => cb ? `ampcb_s${s}_t${tt}_c${cd}` : `amp_s${s}_t${tt}_c${cd}`;
+      const nAmp = (s,tt,cd,cb) => {
+        const parts = ["Verstärker"];
+        if (s>0) parts.push(s===2 ? "2 Boxen" : "1 Box");
+        if (tt) parts.push("Plattenspieler");
+        if (cd) parts.push("CD-Player");
+        if (cb) parts.push("+Kabel");
+        return parts.join(" + ");
+      };
+      const isFull = (s,tt,cd) => (s===2 && tt===1 && cd===1);
+      const res = (s,tt,cd,cb) => {
+        if (isFull(s,tt,cd) && !cb) return {kind:"amp_full", name:"Stereoanlage komplett", icon:"📻", sub:"Zwischenschritt"};
+        return {kind:kAmp(s,tt,cd,cb), name:nAmp(s,tt,cd,cb), icon:"📻", sub:"Zwischenschritt"};
+      };
+      const add = (a,b,c,s,tt,cd,cb,msg) => r.push({a,b,c,tool:"any", result:res(s,tt,cd,cb), msg});
 
-      // Verbindungskabel flexibel: erst Kabel an Gerät/Verstärker, oder alles zusammen
-      { a: "turntable", b: "conn_cable", tool: "any", result: { kind: "turntable_cabled", name: "Plattenspieler mit Kabel", icon: "💿", sub: "Zwischenschritt" }, msg: "Verbindungskabel am Plattenspieler eingesteckt." },
-      { a: "cdplayer", b: "conn_cable", tool: "any", result: { kind: "cdplayer_cabled", name: "CD-Player mit Kabel", icon: "📀", sub: "Zwischenschritt" }, msg: "Verbindungskabel am CD-Player eingesteckt." },
-      { a: "amp_speakers", b: "conn_cable", tool: "any", result: { kind: "amp_speakers_cabled", name: "Verstärker mit Kabel", icon: "📻", sub: "Zwischenschritt" }, msg: "Verbindungskabel am Verstärker eingesteckt." },
+      // device + cable (frei kombinierbar)
+      r.push({a:"turntable",b:"conn_cable",tool:"any",result:{kind:"turntable_cabled",name:"Plattenspieler mit Kabel",icon:"💿",sub:"Zwischenschritt"},msg:"Verbindungskabel am Plattenspieler eingesteckt."});
+      r.push({a:"cdplayer",b:"conn_cable",tool:"any",result:{kind:"cdplayer_cabled",name:"CD-Player mit Kabel",icon:"📀",sub:"Zwischenschritt"},msg:"Verbindungskabel am CD-Player eingesteckt."});
 
-      { a: "amp_speakers", b: "turntable", c: "conn_cable", tool: "any", result: { kind: "amp_speakers_tt", name: "Anlage mit Plattenspieler", icon: "📻", sub: "Zwischenschritt" }, msg: "Plattenspieler mit Verbindungskabel am Verstärker verbunden." },
-      { a: "amp_speakers", b: "cdplayer", c: "conn_cable", tool: "any", result: { kind: "amp_speakers_cd", name: "Anlage mit CD-Player", icon: "📻", sub: "Zwischenschritt" }, msg: "CD-Player mit Verbindungskabel am Verstärker verbunden." },
+      for (let s=0;s<=2;s++) for (let tt=0;tt<=1;tt++) for (let cd=0;cd<=1;cd++) {
+        for (const cb of [false,true]) {
+          if (cb && tt && cd) continue;
+          if (isFull(s,tt,cd) && !cb) continue;
+          const k = (s===0 && tt===0 && cd===0 && !cb) ? "amp" : kAmp(s,tt,cd,cb);
+          // speakers (egal wann)
+          if (s < 2) add(k, "speaker_wired", null, s+1, tt, cd, cb, "Box am Verstärker angeschlossen.");
+          // device + cable direkt (3-teilig)
+          if (!tt) add(k, "turntable", "conn_cable", s, 1, cd, false, "Plattenspieler mit Verbindungskabel am Verstärker verbunden.");
+          if (!cd) add(k, "cdplayer", "conn_cable", s, tt, 1, false, "CD-Player mit Verbindungskabel am Verstärker verbunden.");
+          // device already cabled
+          if (!tt) add(k, "turntable_cabled", null, s, 1, cd, false, "Plattenspieler (mit Kabel) am Verstärker verbunden.");
+          if (!cd) add(k, "cdplayer_cabled", null, s, tt, 1, false, "CD-Player (mit Kabel) am Verstärker verbunden.");
+          // cable to amp first
+          if (!cb && !(tt && cd)) add(k, "conn_cable", null, s, tt, cd, true, "Verbindungskabel am Verstärker eingesteckt.");
+          // amp already has cable
+          if (cb && !tt) add(k, "turntable", null, s, 1, cd, false, "Plattenspieler am Verstärker verbunden.");
+          if (cb && !cd) add(k, "cdplayer", null, s, tt, 1, false, "CD-Player am Verstärker verbunden.");
+        }
+      }
 
-      { a: "amp_speakers", b: "turntable_cabled", tool: "any", result: { kind: "amp_speakers_tt", name: "Anlage mit Plattenspieler", icon: "📻", sub: "Zwischenschritt" }, msg: "Plattenspieler mit Kabel am Verstärker verbunden." },
-      { a: "amp_speakers", b: "cdplayer_cabled", tool: "any", result: { kind: "amp_speakers_cd", name: "Anlage mit CD-Player", icon: "📻", sub: "Zwischenschritt" }, msg: "CD-Player mit Kabel am Verstärker verbunden." },
-      { a: "amp_speakers_cabled", b: "turntable", tool: "any", result: { kind: "amp_speakers_tt", name: "Anlage mit Plattenspieler", icon: "📻", sub: "Zwischenschritt" }, msg: "Plattenspieler am Verstärker verbunden." },
-      { a: "amp_speakers_cabled", b: "cdplayer", tool: "any", result: { kind: "amp_speakers_cd", name: "Anlage mit CD-Player", icon: "📻", sub: "Zwischenschritt" }, msg: "CD-Player am Verstärker verbunden." },
-      { a: "amp_speakers_cabled", b: "turntable", c: "conn_cable", tool: "any", result: { kind: "amp_full", name: "Stereoanlage komplett", icon: "📻", sub: "Zwischenschritt" }, msg: "Plattenspieler und zweites Kabel angeschlossen." },
-      { a: "amp_speakers_cabled", b: "cdplayer", c: "conn_cable", tool: "any", result: { kind: "amp_full", name: "Stereoanlage komplett", icon: "📻", sub: "Zwischenschritt" }, msg: "CD-Player und zweites Kabel angeschlossen." },
-
-      { a: "amp_speakers_tt", b: "cdplayer", c: "conn_cable", tool: "any", result: { kind: "amp_full", name: "Stereoanlage komplett", icon: "📻", sub: "Zwischenschritt" }, msg: "CD-Player mit Verbindungskabel angeschlossen – Anlage komplett." },
-      { a: "amp_speakers_cd", b: "turntable", c: "conn_cable", tool: "any", result: { kind: "amp_full", name: "Stereoanlage komplett", icon: "📻", sub: "Zwischenschritt" }, msg: "Plattenspieler mit Verbindungskabel angeschlossen – Anlage komplett." },
-      { a: "amp_speakers_tt", b: "cdplayer_cabled", tool: "any", result: { kind: "amp_full", name: "Stereoanlage komplett", icon: "📻", sub: "Zwischenschritt" }, msg: "CD-Player mit Kabel angeschlossen – Anlage komplett." },
-      { a: "amp_speakers_cd", b: "turntable_cabled", tool: "any", result: { kind: "amp_full", name: "Stereoanlage komplett", icon: "📻", sub: "Zwischenschritt" }, msg: "Plattenspieler mit Kabel angeschlossen – Anlage komplett." },
-      { a: "amp_speakers_tt", b: "conn_cable", tool: "any", result: { kind: "amp_speakers_tt_cabled", name: "Anlage mit Plattenspieler + Kabel", icon: "📻", sub: "Zwischenschritt" }, msg: "Zweites Verbindungskabel am Verstärker vorbereitet." },
-      { a: "amp_speakers_cd", b: "conn_cable", tool: "any", result: { kind: "amp_speakers_cd_cabled", name: "Anlage mit CD-Player + Kabel", icon: "📻", sub: "Zwischenschritt" }, msg: "Zweites Verbindungskabel am Verstärker vorbereitet." },
-      { a: "amp_speakers_tt_cabled", b: "cdplayer", tool: "any", result: { kind: "amp_full", name: "Stereoanlage komplett", icon: "📻", sub: "Zwischenschritt" }, msg: "CD-Player angeschlossen – Anlage komplett." },
-      { a: "amp_speakers_cd_cabled", b: "turntable", tool: "any", result: { kind: "amp_full", name: "Stereoanlage komplett", icon: "📻", sub: "Zwischenschritt" }, msg: "Plattenspieler angeschlossen – Anlage komplett." },
-
-      { a: "amp_full", b: "power_cable", c: "screws", tool: "schraubenzieher", result: { kind: "stereo_ready", name: "Stereoanlage (bereit)", icon: "📻", sub: "Zwischenschritt" }, msg: "Stromkabel mit Schrauben befestigt." },
-      { a: "stereo_ready", b: null, tool: "steckdose", result: { kind: "stereo_on", name: "Stereoanlage läuft!", icon: "🎶", sub: "Fertig!" }, msg: "Eingesteckt – die Stereoanlage läuft!" }
-    ];
+      r.push({ a: "amp_full", b: "power_cable", c: "screws", tool: "schraubenzieher", result: { kind: "stereo_ready", name: "Stereoanlage (bereit)", icon: "📻", sub: "Zwischenschritt" }, msg: "Stromkabel mit Schrauben befestigt." });
+      r.push({ a: "stereo_ready", b: null, tool: "steckdose", result: { kind: "stereo_on", name: "Stereoanlage läuft!", icon: "🎶", sub: "Fertig!" }, msg: "Eingesteckt – die Stereoanlage läuft!" });
+      return r;
+    })();
 
     const STEREO_PART_ICONS = {
       amp: `<svg viewBox="0 0 64 64" width="48" height="40" aria-hidden="true"><rect x="8" y="18" width="48" height="28" rx="4" fill="#3a3a3a" stroke="#222" stroke-width="2"/><circle cx="22" cy="32" r="7" fill="#555" stroke="#777" stroke-width="1.5"/><circle cx="22" cy="32" r="2" fill="#888"/><rect x="36" y="24" width="14" height="4" rx="1" fill="#7fd0ff"/><rect x="36" y="32" width="6" height="6" rx="1" fill="#888"/><rect x="44" y="32" width="6" height="6" rx="1" fill="#888"/></svg>`,
