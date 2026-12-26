@@ -1082,15 +1082,15 @@
 
     function makeStereoItems() {
       return [
-        { id: "amp", kind:"amp", name: "Verstärker", icon: "📻", sub: "Gerät", home: { x: 30, y: 34, w: 36, h: 18, r: 4, label: "Verstärker" }, blockedBy: [] },
-        { id: "turntable", kind:"turntable", name: "Plattenspieler", icon: "💿", sub: "Gerät", home: { x: 6, y: 10, w: 30, h: 18, r: 4, label: "Plattenspieler" }, blockedBy: [] },
-        { id: "cdplayer", kind:"cdplayer", name: "CD-Player", icon: "📀", sub: "Gerät", home: { x: 60, y: 10, w: 30, h: 18, r: 4, label: "CD-Player" }, blockedBy: [] },
+        { id: "amp", kind:"amp", name: "Verstärker", icon: "📻", sub: "Gerät", home: { x: 30, y: 34, w: 36, h: 18, r: 4, label: "Verstärker" }, blockedBy: ["turntable","cdplayer"] },
+        { id: "turntable", kind:"turntable", name: "Plattenspieler", icon: "💿", sub: "Gerät", home: { x: 10, y: 18, w: 30, h: 18, r: 4, label: "Plattenspieler" }, blockedBy: [] },
+        { id: "cdplayer", kind:"cdplayer", name: "CD-Player", icon: "📀", sub: "Gerät", home: { x: 44, y: 18, w: 30, h: 18, r: 4, label: "CD-Player" }, blockedBy: [] },
         { id: "speaker1", kind:"speaker", name: "Box links", icon: "🔊", sub: "Lautsprecher", home: { x: 6, y: 40, w: 16, h: 30, r: 4, label: "Box L" }, blockedBy: [] },
         { id: "speaker2", kind:"speaker", name: "Box rechts", icon: "🔊", sub: "Lautsprecher", home: { x: 74, y: 40, w: 16, h: 30, r: 4, label: "Box R" }, blockedBy: [] },
-        { id: "spk_cable1", kind:"spk_cable", name: "Boxenkabel 1", icon: "〰️", sub: "Kabel", home: { x: 26, y: 60, w: 16, h: 10, r: 5, label: "Kabel 1" }, blockedBy: [] },
-        { id: "spk_cable2", kind:"spk_cable", name: "Boxenkabel 2", icon: "〰️", sub: "Kabel", home: { x: 44, y: 60, w: 16, h: 10, r: 5, label: "Kabel 2" }, blockedBy: [] },
+        { id: "spk_cable1", kind:"spk_cable", name: "Boxenkabel 1", icon: "〰️", sub: "Kabel", home: { x: 10, y: 58, w: 16, h: 10, r: 5, label: "Kabel 1" }, blockedBy: ["speaker1"] },
+        { id: "spk_cable2", kind:"spk_cable", name: "Boxenkabel 2", icon: "〰️", sub: "Kabel", home: { x: 72, y: 58, w: 16, h: 10, r: 5, label: "Kabel 2" }, blockedBy: ["speaker2"] },
         { id: "power_cable", kind:"power_cable", name: "Stromkabel", icon: "🔌", sub: "Kabel", home: { x: 34, y: 74, w: 20, h: 10, r: 5, label: "Strom" }, blockedBy: [] },
-        { id: "screws_packed", kind:"screws_packed", name: "Schraubenpäckchen", icon: "📦", sub: "Verpackt", home: { x: 58, y: 72, w: 14, h: 12, r: 6, label: "Schrauben" }, blockedBy: [] },
+        { id: "screws_packed", kind:"screws_packed", name: "Schraubenpäckchen", icon: "📦", sub: "Verpackt", home: { x: 38, y: 70, w: 14, h: 12, r: 6, label: "Schrauben" }, blockedBy: ["power_cable"] },
         { id: "manual", name: "Montageanleitung", icon: "📄", sub: "Anleitung", home: { x: 76, y: 72, w: 16, h: 18, r: 4, label: "Anleitung" }, blockedBy: [], special: "manual" }
       ];
     }
