@@ -225,7 +225,7 @@
     .slot .icon { font-size: 1.4rem; margin-bottom: 4px; line-height: 1; width: 100%; display:flex; justify-content:center; }
     .slot .icon svg { max-width: 52px; max-height: 48px; width: auto; height: auto; display: block; }
     .slot .name { font-weight: 700; font-size: 0.52rem; line-height: 1.1; writing-mode: vertical-rl; transform: rotate(180deg); position: absolute; left: 3px; top: 6px; bottom: 10px; display:flex; align-items:center; justify-content:center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 1.4em; }
-    .slot .sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; width: 100%; text-align:center; padding-left: 16px; box-sizing:border-box; }
+    .slot .sub { display:none; }
     .slot .placeholder { display:none; }
     @media (max-width: 420px) {
       .slot { min-height: 170px; padding: 6px 6px 6px 22px; }
@@ -238,7 +238,7 @@
     }
     .slot .icon { font-size: 1.8rem; margin-bottom: 6px; }
     .slot .name { font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
-    .slot .sub { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .slot .sub { display:none; }
     .slot .placeholder { color: #a6947f; font-size: 0.9rem; margin: auto; text-align: center; width: 100%; padding: 16px 0; }
 
     .tools-bar {
@@ -428,7 +428,7 @@
           <div class="tool" data-tool="hammer" role="button" tabindex="0" title="Hammer: Dübel/Nägel">
             <div class="icon">🔨</div>
           </div>
-                <div class="tool" data-tool="steckdose" role="button" tabindex="0" title="Steckdose: Lampe einstecken"><div class="icon">🔌</div></div>
+                <div class="tool" data-tool="steckdose" role="button" tabindex="0" title="Steckdose: Gerät verbinden"><div class="icon">🔌</div></div>
         <div class="tool" data-tool="feuerzeug" role="button" tabindex="0" title="Feuerzeug: Maschine anzünden"><div class="icon">🔥</div></div></div>
         </div>
       </div>
