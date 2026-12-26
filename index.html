@@ -1130,12 +1130,12 @@
           if (cb && tt && cd) continue;
           if (isFull(s,tt,cd) && !cb) continue;
           const k = (s===0 && tt===0 && cd===0 && !cb) ? "amp" : kAmp(s,tt,cd,cb);
-          // speakers (egal wann)
+          // speakers
           if (s < 2) add(k, "speaker_wired", null, s+1, tt, cd, cb, "Box am Verstärker angeschlossen.");
           // device + cable direkt (3-teilig)
           if (!tt) add(k, "turntable", "conn_cable", s, 1, cd, false, "Plattenspieler mit Verbindungskabel am Verstärker verbunden.");
           if (!cd) add(k, "cdplayer", "conn_cable", s, tt, 1, false, "CD-Player mit Verbindungskabel am Verstärker verbunden.");
-          // device already cabled
+          // device already cabled (2-teilig)
           if (!tt) add(k, "turntable_cabled", null, s, 1, cd, false, "Plattenspieler (mit Kabel) am Verstärker verbunden.");
           if (!cd) add(k, "cdplayer_cabled", null, s, tt, 1, false, "CD-Player (mit Kabel) am Verstärker verbunden.");
           // cable to amp first
@@ -1143,6 +1143,23 @@
           // amp already has cable
           if (cb && !tt) add(k, "turntable", null, s, 1, cd, false, "Plattenspieler am Verstärker verbunden.");
           if (cb && !cd) add(k, "cdplayer", null, s, tt, 1, false, "CD-Player am Verstärker verbunden.");
+
+          // 3-teilig: cabled device + speaker
+          if (!tt && s < 2) add(k, "turntable_cabled", "speaker_wired", s+1, 1, cd, false, "Plattenspieler (mit Kabel) und Box am Verstärker verbunden.");
+          if (!cd && s < 2) add(k, "cdplayer_cabled", "speaker_wired", s+1, tt, 1, false, "CD-Player (mit Kabel) und Box am Verstärker verbunden.");
+          // 3-teilig: both cabled devices
+          if (!tt && !cd) add(k, "turntable_cabled", "cdplayer_cabled", s, 1, 1, false, "Plattenspieler und CD-Player (mit Kabel) am Verstärker verbunden.");
+          // 3-teilig: amp has cable + device + speaker
+          if (cb && !tt && s < 2) add(k, "turntable", "speaker_wired", s+1, 1, cd, false, "Plattenspieler und Box am Verstärker verbunden.");
+          if (cb && !cd && s < 2) add(k, "cdplayer", "speaker_wired", s+1, tt, 1, false, "CD-Player und Box am Verstärker verbunden.");
+          // 3-teilig: amp has cable + device + other cabled device
+          if (cb && !tt && !cd) add(k, "turntable", "cdplayer_cabled", s, 1, 1, false, "Plattenspieler und CD-Player am Verstärker verbunden.");
+          if (cb && !cd && !tt) add(k, "cdplayer", "turntable_cabled", s, 1, 1, false, "CD-Player und Plattenspieler am Verstärker verbunden.");
+          // 3-teilig: device+cable + speaker in one go
+          if (!tt && s < 2) add(k, "turntable", "conn_cable", s, 1, cd, false, "Plattenspieler mit Verbindungskabel am Verstärker verbunden."); // already above
+          if (!cd && s < 2) add(k, "cdplayer", "conn_cable", s, tt, 1, false, "CD-Player mit Verbindungskabel am Verstärker verbunden."); // already above
+          // 3-teilig: two speakers at once (not possible with amp alone + 2 speakers = 3 items? yes)
+          if (s === 0) add(k, "speaker_wired", "speaker_wired", 2, tt, cd, cb, "Beide Boxen am Verstärker angeschlossen.");
         }
       }
 
