@@ -238,6 +238,8 @@
     }
     .slot .icon { font-size: 1.8rem; margin-bottom: 6px; }
     .slot .name { font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
+    .slot.multi { padding: 6px 4px; }
+    .slot.multi .name { writing-mode: horizontal-tb; transform: none; position: static; max-width: 100%; white-space: normal; text-overflow: clip; overflow: visible; font-size: 0.68rem; line-height: 1.15; text-align: center; margin-top: 2px; word-break: break-word; }
     .slot .sub { display:none; }
     .slot .placeholder { color: #a6947f; font-size: 0.9rem; margin: auto; text-align: center; width: 100%; padding: 16px 0; }
 
@@ -1799,10 +1801,13 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
         el.className = "slot" + (item ? " filled" : "") + (selected ? " selected" : "");
         if (item) {
           const sub = (item.sub && item.sub !== "Zwischenschritt") ? item.sub : "";
+          const multi = item.name.includes(' + ');
+          if (multi) el.classList.add('multi');
+          const nameHtml = escapeHtml(item.name).split(' + ').join('<br>');
           el.innerHTML =
             '<div class="icon">' + iconFor(item) + '</div>' +
             (sub ? '<div class="sub">' + escapeHtml(sub) + '</div>' : '') +
-            '<div class="name">' + escapeHtml(item.name) + '</div>' +
+            '<div class="name">' + nameHtml + '</div>' +
             '<span class="slot-label">' + (i + 1) + '</span>';
         } else {
           el.innerHTML = '<span class="slot-label">' + (i + 1) + '</span>';
