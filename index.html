@@ -529,6 +529,11 @@
           <h4>🪑 Tisch</h4>
           <p>Einfach: Tischplatte, 4 Beine und Muttern montieren.</p>
         </button>
+
+        <button class="select-card" id="selectGrill">
+          <h4>🔥 Grill</h4>
+          <p>Feuerschale, Beine, Windschutz, Rost – dann Kohle und Feuer.</p>
+        </button>
       </div>
       <p class="small" style="margin:10px 0 0;">Tipp: Die Zeit startet erst beim Öffnen des Pakets.</p>
     </div>
@@ -1354,6 +1359,54 @@
       table_done: `<svg viewBox="0 0 64 64" width="58" height="52" aria-hidden="true"><rect x="6" y="18" width="52" height="10" rx="3" fill="#d6a86a" stroke="#8a5a2f" stroke-width="2"/><rect x="12" y="28" width="8" height="26" rx="2" fill="#c89252" stroke="#8a5a2f" stroke-width="1.5"/><rect x="44" y="28" width="8" height="26" rx="2" fill="#c89252" stroke="#8a5a2f" stroke-width="1.5"/><rect x="20" y="28" width="4" height="18" rx="1" fill="#c89252" stroke="#8a5a2f" stroke-width="1" opacity="0.5"/><rect x="40" y="28" width="4" height="18" rx="1" fill="#c89252" stroke="#8a5a2f" stroke-width="1" opacity="0.5"/></svg>`
     };
 
+
+    function makeGrillItems() {
+      return [
+        { id: "bowl", kind:"bowl", name: "Feuerschale", icon: "🥣", sub: "Teil", home: { x: 28, y: 34, w: 44, h: 22, r: 6, label: "Feuerschale" }, blockedBy: ["windschutz","rost"] },
+        { id: "leg1", kind:"grill_leg", name: "Bein 1", icon: "🦵", sub: "Bein", home: { x: 12, y: 60, w: 10, h: 28, r: 3, label: "Bein 1" }, blockedBy: [] },
+        { id: "leg2", kind:"grill_leg", name: "Bein 2", icon: "🦵", sub: "Bein", home: { x: 28, y: 64, w: 10, h: 28, r: 3, label: "Bein 2" }, blockedBy: [] },
+        { id: "leg3", kind:"grill_leg", name: "Bein 3", icon: "🦵", sub: "Bein", home: { x: 44, y: 64, w: 10, h: 28, r: 3, label: "Bein 3" }, blockedBy: [] },
+        { id: "screws1", kind:"screws_packed", name: "Schraubenpäckchen 1", icon: "📦", sub: "Verpackt", home: { x: 60, y: 62, w: 14, h: 12, r: 5, label: "Schrauben 1" }, blockedBy: [] },
+        { id: "screws2", kind:"screws_packed", name: "Schraubenpäckchen 2", icon: "📦", sub: "Verpackt", home: { x: 76, y: 62, w: 14, h: 12, r: 5, label: "Schrauben 2" }, blockedBy: [] },
+        { id: "screws3", kind:"screws_packed", name: "Schraubenpäckchen 3", icon: "📦", sub: "Verpackt", home: { x: 68, y: 76, w: 14, h: 12, r: 5, label: "Schrauben 3" }, blockedBy: [] },
+        { id: "windschutz", kind:"windschutz", name: "Windschutz", icon: "🛡️", sub: "Teil", home: { x: 10, y: 10, w: 34, h: 20, r: 4, label: "Windschutz" }, blockedBy: [] },
+        { id: "rost", kind:"rost", name: "Grillrost", icon: "▦", sub: "Teil", home: { x: 52, y: 10, w: 34, h: 20, r: 4, label: "Rost" }, blockedBy: [] },
+        { id: "coal", kind:"coal", name: "Kohle", icon: "⬛", sub: "Brennstoff", home: { x: 10, y: 38, w: 14, h: 12, r: 4, label: "Kohle" }, blockedBy: [] },
+        { id: "manual", name: "Montageanleitung", icon: "📄", sub: "Anleitung", home: { x: 78, y: 38, w: 16, h: 18, r: 4, label: "Anleitung" }, blockedBy: [], special: "manual" }
+      ];
+    }
+
+    const GRILL_RECIPES = [
+      { a: "screws_packed", b: null, tool: "schere", result: { kind: "screws", name: "Schrauben", icon: "🔩", sub: "Kleinteile" }, msg: "Schraubenpäckchen aufgeschnitten." },
+      { a: "bowl", b: "grill_leg", c: "screws", tool: "schraubenzieher", result: { kind: "grill_1", name: "Feuerschale + 1 Bein", icon: "🔥", sub: "Zwischenschritt" }, msg: "Erstes Bein angeschraubt." },
+      { a: "grill_1", b: "grill_leg", c: "screws", tool: "schraubenzieher", result: { kind: "grill_2", name: "Feuerschale + 2 Beine", icon: "🔥", sub: "Zwischenschritt" }, msg: "Zweites Bein angeschraubt." },
+      { a: "grill_2", b: "grill_leg", c: "screws", tool: "schraubenzieher", result: { kind: "grill_3", name: "Grillgestell", icon: "🔥", sub: "Zwischenschritt" }, msg: "Drittes Bein angeschraubt – Gestell steht." },
+      { a: "grill_3", b: "windschutz", tool: "any", result: { kind: "grill_wind", name: "Grill mit Windschutz", icon: "🔥", sub: "Zwischenschritt" }, msg: "Windschutz eingesetzt." },
+      { a: "grill_wind", b: "rost", tool: "any", result: { kind: "grill_rost", name: "Grill mit Rost", icon: "🔥", sub: "Zwischenschritt" }, msg: "Rost aufgelegt." },
+      { a: "grill_3", b: "rost", tool: "any", result: { kind: "grill_rost_only", name: "Grill mit Rost", icon: "🔥", sub: "Zwischenschritt" }, msg: "Rost aufgelegt." },
+      { a: "grill_rost_only", b: "windschutz", tool: "any", result: { kind: "grill_rost", name: "Grill mit Rost", icon: "🔥", sub: "Zwischenschritt" }, msg: "Windschutz eingesetzt." },
+      { a: "grill_rost", b: "coal", tool: "any", result: { kind: "grill_coal", name: "Grill mit Kohle", icon: "🔥", sub: "Zwischenschritt" }, msg: "Kohle eingefüllt." },
+      { a: "grill_coal", b: null, tool: "feuerzeug", result: { kind: "grill_done", name: "Grill brennt!", icon: "🔥", sub: "Fertig!" }, msg: "Kohle angezündet – der Grill ist fertig!" }
+    ];
+
+    const GRILL_PART_ICONS = {
+      bowl: `<svg viewBox="0 0 64 64" width="54" height="44" aria-hidden="true"><path d="M12 22h40l-6 20a6 6 0 0 1-6 4H24a6 6 0 0 1-6-4z" fill="#555" stroke="#333" stroke-width="2"/><rect x="10" y="18" width="44" height="6" rx="2" fill="#666" stroke="#333" stroke-width="1.5"/></svg>`,
+      grill_leg: `<svg viewBox="0 0 64 64" width="28" height="50" aria-hidden="true"><rect x="26" y="8" width="10" height="44" rx="3" fill="#777" stroke="#444" stroke-width="2"/><rect x="22" y="48" width="18" height="4" rx="2" fill="#666" stroke="#444" stroke-width="1"/></svg>`,
+      windschutz: `<svg viewBox="0 0 64 64" width="52" height="38" aria-hidden="true"><path d="M10 44 L10 20 Q32 8 54 20 L54 44" fill="none" stroke="#888" stroke-width="3"/><path d="M10 44 L10 20 Q32 8 54 20 L54 44 Z" fill="#cfd6dd" opacity="0.45" stroke="#888" stroke-width="1.5"/></svg>`,
+      rost: `<svg viewBox="0 0 64 64" width="52" height="34" aria-hidden="true"><rect x="8" y="18" width="48" height="20" rx="3" fill="none" stroke="#777" stroke-width="2"/><line x1="16" y1="18" x2="16" y2="38" stroke="#888" stroke-width="1.5"/><line x1="24" y1="18" x2="24" y2="38" stroke="#888" stroke-width="1.5"/><line x1="32" y1="18" x2="32" y2="38" stroke="#888" stroke-width="1.5"/><line x1="40" y1="18" x2="40" y2="38" stroke="#888" stroke-width="1.5"/><line x1="48" y1="18" x2="48" y2="38" stroke="#888" stroke-width="1.5"/><line x1="8" y1="28" x2="56" y2="28" stroke="#888" stroke-width="1.5"/></svg>`,
+      coal: `<svg viewBox="0 0 64 64" width="44" height="36" aria-hidden="true"><ellipse cx="22" cy="36" rx="10" ry="7" fill="#333"/><ellipse cx="40" cy="34" rx="11" ry="8" fill="#222"/><ellipse cx="32" cy="42" rx="9" ry="6" fill="#444"/></svg>`,
+      screws_packed: `<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><path d="M18 14h28l6 10v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V24z" fill="#e7e0d2" stroke="#9a8f77" stroke-width="2"/><path d="M18 14l4 10h20l4-10" fill="#d8ccb5" stroke="#9a8f77" stroke-width="1.5"/><text x="32" y="40" text-anchor="middle" font-size="7" fill="#666" font-family="Segoe UI,sans-serif">SCHRAUBEN</text></svg>`,
+      screws: `<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><g fill="#b9b9bf" stroke="#777" stroke-width="1"><rect x="18" y="18" width="5" height="10" rx="1"/><rect x="30" y="18" width="5" height="10" rx="1"/><rect x="42" y="18" width="5" height="10" rx="1"/></g></svg>`,
+      grill_1: `<svg viewBox="0 0 64 64" width="54" height="48" aria-hidden="true"><path d="M16 20h32l-5 14a5 5 0 0 1-5 3H26a5 5 0 0 1-5-3z" fill="#555" stroke="#333" stroke-width="2"/><rect x="14" y="17" width="36" height="5" rx="2" fill="#666" stroke="#333" stroke-width="1.2"/><rect x="22" y="37" width="6" height="18" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/></svg>`,
+      grill_2: `<svg viewBox="0 0 64 64" width="54" height="48" aria-hidden="true"><path d="M16 20h32l-5 14a5 5 0 0 1-5 3H26a5 5 0 0 1-5-3z" fill="#555" stroke="#333" stroke-width="2"/><rect x="14" y="17" width="36" height="5" rx="2" fill="#666" stroke="#333" stroke-width="1.2"/><rect x="20" y="37" width="6" height="18" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="38" y="37" width="6" height="18" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/></svg>`,
+      grill_3: `<svg viewBox="0 0 64 64" width="54" height="48" aria-hidden="true"><path d="M16 20h32l-5 14a5 5 0 0 1-5 3H26a5 5 0 0 1-5-3z" fill="#555" stroke="#333" stroke-width="2"/><rect x="14" y="17" width="36" height="5" rx="2" fill="#666" stroke="#333" stroke-width="1.2"/><rect x="18" y="37" width="5" height="18" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="30" y="37" width="5" height="18" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="42" y="37" width="5" height="18" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/></svg>`,
+      grill_wind: `<svg viewBox="0 0 64 64" width="54" height="52" aria-hidden="true"><path d="M18 10 Q32 2 46 10 L46 20 L18 20 Z" fill="#cfd6dd" opacity="0.45" stroke="#888" stroke-width="1.5"/><path d="M16 22h32l-5 14a5 5 0 0 1-5 3H26a5 5 0 0 1-5-3z" fill="#555" stroke="#333" stroke-width="2"/><rect x="14" y="19" width="36" height="5" rx="2" fill="#666" stroke="#333" stroke-width="1.2"/><rect x="18" y="39" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="30" y="39" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="42" y="39" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/></svg>`,
+      grill_rost_only: `<svg viewBox="0 0 64 64" width="54" height="52" aria-hidden="true"><rect x="18" y="10" width="28" height="8" rx="2" fill="none" stroke="#888" stroke-width="1.5"/><line x1="24" y1="10" x2="24" y2="18" stroke="#888" stroke-width="1"/><line x1="32" y1="10" x2="32" y2="18" stroke="#888" stroke-width="1"/><line x1="40" y1="10" x2="40" y2="18" stroke="#888" stroke-width="1"/><path d="M16 22h32l-5 14a5 5 0 0 1-5 3H26a5 5 0 0 1-5-3z" fill="#555" stroke="#333" stroke-width="2"/><rect x="14" y="19" width="36" height="5" rx="2" fill="#666" stroke="#333" stroke-width="1.2"/><rect x="18" y="39" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="30" y="39" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="42" y="39" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/></svg>`,
+      grill_rost: `<svg viewBox="0 0 64 64" width="54" height="52" aria-hidden="true"><path d="M18 10 Q32 2 46 10 L46 20 L18 20 Z" fill="#cfd6dd" opacity="0.45" stroke="#888" stroke-width="1.5"/><rect x="18" y="14" width="28" height="6" rx="2" fill="none" stroke="#888" stroke-width="1.2"/><line x1="24" y1="14" x2="24" y2="20" stroke="#888" stroke-width="1"/><line x1="32" y1="14" x2="32" y2="20" stroke="#888" stroke-width="1"/><line x1="40" y1="14" x2="40" y2="20" stroke="#888" stroke-width="1"/><path d="M16 24h32l-5 14a5 5 0 0 1-5 3H26a5 5 0 0 1-5-3z" fill="#555" stroke="#333" stroke-width="2"/><rect x="14" y="21" width="36" height="5" rx="2" fill="#666" stroke="#333" stroke-width="1.2"/><rect x="18" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="30" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="42" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/></svg>`,
+      grill_coal: `<svg viewBox="0 0 64 64" width="54" height="52" aria-hidden="true"><path d="M18 10 Q32 2 46 10 L46 20 L18 20 Z" fill="#cfd6dd" opacity="0.45" stroke="#888" stroke-width="1.5"/><rect x="18" y="14" width="28" height="6" rx="2" fill="none" stroke="#888" stroke-width="1.2"/><path d="M16 24h32l-5 14a5 5 0 0 1-5 3H26a5 5 0 0 1-5-3z" fill="#555" stroke="#333" stroke-width="2"/><ellipse cx="26" cy="33" rx="5" ry="3" fill="#333"/><ellipse cx="36" cy="32" rx="6" ry="3.5" fill="#222"/><ellipse cx="32" cy="36" rx="5" ry="2.5" fill="#444"/><rect x="14" y="21" width="36" height="5" rx="2" fill="#666" stroke="#333" stroke-width="1.2"/><rect x="18" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="30" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="42" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/></svg>`,
+      grill_done: `<svg viewBox="0 0 64 64" width="58" height="56" aria-hidden="true"><style>@keyframes flameG{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(1.15) translateY(-2px)}}.flg{transform-origin:32px 30px;animation:flameG .5s ease-in-out infinite}</style><g class="flg"><path d="M26 30 Q24 22 32 14 Q40 22 38 30 Q36 26 32 24 Q28 26 26 30 Z" fill="#ff8a3a"/><path d="M29 30 Q28 26 32 20 Q36 26 35 30 Q34 28 32 27 Q30 28 29 30 Z" fill="#ffd36a"/></g><path d="M18 10 Q32 2 46 10 L46 20 L18 20 Z" fill="#cfd6dd" opacity="0.45" stroke="#888" stroke-width="1.5"/><rect x="18" y="14" width="28" height="6" rx="2" fill="none" stroke="#888" stroke-width="1.2"/><path d="M16 24h32l-5 14a5 5 0 0 1-5 3H26a5 5 0 0 1-5-3z" fill="#555" stroke="#333" stroke-width="2"/><ellipse cx="26" cy="35" rx="5" ry="3" fill="#333"/><ellipse cx="36" cy="34" rx="6" ry="3.5" fill="#222"/><rect x="14" y="21" width="36" height="5" rx="2" fill="#666" stroke="#333" stroke-width="1.2"/><rect x="18" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="30" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="42" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/></svg>`
+    };
+
     const CHAIR_RECIPES = RECIPES;
     const CHAIR_TOTAL = CHAIR_RECIPES.length;
     const CHAIR_PART_ICONS = PART_ICONS;
@@ -1490,6 +1543,24 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
           '3. Alle 4 Beine nacheinander befestigen'
         ],
         manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild vom fertigen Tisch"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><rect x="30" y="60" width="160" height="18" rx="4" fill="#d6a86a" stroke="#8a5a2f" stroke-width="2.5"/><rect x="44" y="78" width="14" height="82" rx="3" fill="#c89252" stroke="#8a5a2f" stroke-width="2"/><rect x="162" y="78" width="14" height="82" rx="3" fill="#c89252" stroke="#8a5a2f" stroke-width="2"/><rect x="66" y="78" width="10" height="58" rx="2" fill="#c89252" stroke="#8a5a2f" stroke-width="1.5" opacity="0.55"/><rect x="144" y="78" width="10" height="58" rx="2" fill="#c89252" stroke="#8a5a2f" stroke-width="1.5" opacity="0.55"/><text x="110" y="186" text-anchor="middle" font-size="12" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertiger Tisch</text></svg>'
+      },
+      grill: {
+        id: 'grill',
+        name: 'Grill',
+        makeItems: makeGrillItems,
+        recipes: GRILL_RECIPES,
+        total: GRILL_RECIPES.length,
+        icons: GRILL_PART_ICONS,
+        manualParts: [
+          '1× Feuerschale, 3× Beine, 3× Schraubenpäckchen, 1× Windschutz, 1× Grillrost, 1× Kohle',
+          '1. Schraubenpäckchen mit Schere öffnen',
+          '2. Beine mit Schrauben und Schraubenzieher an der Feuerschale befestigen (3×)',
+          '3. Windschutz einsetzen',
+          '4. Grillrost auflegen',
+          '5. Kohle einfüllen',
+          '6. Mit dem Feuerzeug anzünden'
+        ],
+        manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild vom fertigen Grill"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><path d="M85 62 Q110 44 135 62 L135 78 L85 78 Z" fill="#cfd6dd" opacity="0.55" stroke="#888" stroke-width="2"/><rect x="88" y="70" width="44" height="10" rx="2" fill="none" stroke="#888" stroke-width="1.5"/><line x1="98" y1="70" x2="98" y2="80" stroke="#888" stroke-width="1"/><line x1="110" y1="70" x2="110" y2="80" stroke="#888" stroke-width="1"/><line x1="122" y1="70" x2="122" y2="80" stroke="#888" stroke-width="1"/><path d="M100 92 Q96 78 110 64 Q124 78 120 92 Q116 84 110 80 Q104 84 100 92 Z" fill="#ff8a3a"/><path d="M104 92 Q102 84 110 74 Q118 84 116 92 Q114 88 110 86 Q106 88 104 92 Z" fill="#ffd36a"/><path d="M70 96h80l-12 34a10 10 0 0 1-10 8H92a10 10 0 0 1-10-8z" fill="#555" stroke="#333" stroke-width="2.5"/><rect x="66" y="90" width="88" height="10" rx="3" fill="#666" stroke="#333" stroke-width="2"/><rect x="80" y="138" width="10" height="40" rx="3" fill="#777" stroke="#444" stroke-width="1.8"/><rect x="106" y="138" width="10" height="40" rx="3" fill="#777" stroke="#444" stroke-width="1.8"/><rect x="132" y="138" width="10" height="40" rx="3" fill="#777" stroke="#444" stroke-width="1.8"/><text x="110" y="192" text-anchor="middle" font-size="12" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertiger Grill</text></svg>'
       }
     };
     let activeLevelId = 'chair';
@@ -2167,6 +2238,11 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       document.getElementById("selectTable").addEventListener("click", () => {
         document.getElementById("selectOverlay").classList.remove("show");
         try { applyLevel("table"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
+      });
+
+      document.getElementById("selectGrill").addEventListener("click", () => {
+        document.getElementById("selectOverlay").classList.remove("show");
+        try { applyLevel("grill"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
       });
     }
 
