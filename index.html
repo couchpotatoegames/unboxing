@@ -1244,13 +1244,13 @@
 
     function makeRobotElecItems() {
       return [
-        { id: "body", kind:"body", name: "Hundekörper", icon: "🤖", sub: "Teil", home: { x: 30, y: 30, w: 40, h: 24, r: 4, label: "Körper" }, blockedBy: [] },
-        { id: "head", kind:"head", name: "Hundekopf", icon: "🐶", sub: "Teil", home: { x: 60, y: 10, w: 28, h: 20, r: 4, label: "Kopf" }, blockedBy: [] },
-        { id: "tail", kind:"tail", name: "Schwanz", icon: "〰️", sub: "Teil", home: { x: 6, y: 16, w: 20, h: 14, r: 4, label: "Schwanz" }, blockedBy: [] },
-        { id: "leg1", kind:"leg", name: "Bein vorne links", icon: "🦵", sub: "Teil", home: { x: 10, y: 62, w: 14, h: 26, r: 4, label: "Bein VL" }, blockedBy: [] },
-        { id: "leg2", kind:"leg", name: "Bein vorne rechts", icon: "🦵", sub: "Teil", home: { x: 28, y: 66, w: 14, h: 26, r: 4, label: "Bein VR" }, blockedBy: [] },
-        { id: "leg3", kind:"leg", name: "Bein hinten links", icon: "🦵", sub: "Teil", home: { x: 58, y: 62, w: 14, h: 26, r: 4, label: "Bein HL" }, blockedBy: [] },
-        { id: "leg4", kind:"leg", name: "Bein hinten rechts", icon: "🦵", sub: "Teil", home: { x: 76, y: 66, w: 14, h: 26, r: 4, label: "Bein HR" }, blockedBy: [] },
+        { id: "body", kind:"ebody", name: "Hundekörper", icon: "🤖", sub: "Teil", home: { x: 30, y: 30, w: 40, h: 24, r: 4, label: "Körper" }, blockedBy: [] },
+        { id: "head", kind:"ehead", name: "Hundekopf", icon: "🐶", sub: "Teil", home: { x: 60, y: 10, w: 28, h: 20, r: 4, label: "Kopf" }, blockedBy: [] },
+        { id: "tail", kind:"etail", name: "Schwanz", icon: "〰️", sub: "Teil", home: { x: 6, y: 16, w: 20, h: 14, r: 4, label: "Schwanz" }, blockedBy: [] },
+        { id: "leg1", kind:"eleg", name: "Bein vorne links", icon: "🦵", sub: "Teil", home: { x: 10, y: 62, w: 14, h: 26, r: 4, label: "Bein VL" }, blockedBy: [] },
+        { id: "leg2", kind:"eleg", name: "Bein vorne rechts", icon: "🦵", sub: "Teil", home: { x: 28, y: 66, w: 14, h: 26, r: 4, label: "Bein VR" }, blockedBy: [] },
+        { id: "leg3", kind:"eleg", name: "Bein hinten links", icon: "🦵", sub: "Teil", home: { x: 58, y: 62, w: 14, h: 26, r: 4, label: "Bein HL" }, blockedBy: [] },
+        { id: "leg4", kind:"eleg", name: "Bein hinten rechts", icon: "🦵", sub: "Teil", home: { x: 76, y: 66, w: 14, h: 26, r: 4, label: "Bein HR" }, blockedBy: [] },
         { id: "charger_box", kind:"charger_box", name: "Karton Ladegerät", icon: "📦", sub: "Verpackt", home: { x: 6, y: 42, w: 22, h: 16, r: 4, label: "Ladegerät" }, blockedBy: [] },
         { id: "manual", name: "Montageanleitung", icon: "📄", sub: "Anleitung", home: { x: 78, y: 42, w: 16, h: 18, r: 4, label: "Anleitung" }, blockedBy: [], special: "manual" }
       ];
@@ -1274,24 +1274,24 @@
       const add = (a,b,c,resL,resH,resT,msg) => {
         r.push({a,b,c,tool:"any", result:{kind:kindOf(resL,resH,resT), name:nameOf(resL,resH,resT), icon:iconOf(resL,resH,resT), sub:"Zwischenschritt"}, msg});
       };
-      add("body","leg",null,1,0,0,"Bein eingesteckt.");
-      add("body","head",null,0,1,0,"Kopf aufgesteckt.");
-      add("body","tail",null,0,0,1,"Schwanz eingesteckt.");
-      add("body","head","tail",0,1,1,"Kopf und Schwanz montiert.");
-      add("body","head","leg",1,1,0,"Kopf und Bein montiert.");
-      add("body","tail","leg",1,0,1,"Schwanz und Bein montiert.");
-      add("body","leg","leg",2,0,0,"Zwei Beine eingesteckt.");
+      add("ebody","eleg",null,1,0,0,"Bein eingesteckt.");
+      add("ebody","ehead",null,0,1,0,"Kopf aufgesteckt.");
+      add("ebody","etail",null,0,0,1,"Schwanz eingesteckt.");
+      add("ebody","ehead","etail",0,1,1,"Kopf und Schwanz montiert.");
+      add("ebody","ehead","eleg",1,1,0,"Kopf und Bein montiert.");
+      add("ebody","etail","eleg",1,0,1,"Schwanz und Bein montiert.");
+      add("ebody","eleg","eleg",2,0,0,"Zwei Beine eingesteckt.");
       for (let l=0;l<=4;l++) for (let h=0;h<=1;h++) for (let t=0;t<=1;t++) {
         if (l===0&&h===0&&t===0) continue;
         if (l===4&&h===1&&t===1) continue;
         const k = kindOf(l,h,t);
-        if (l<4) add(k,"leg",null,l+1,h,t,"Bein eingesteckt.");
-        if (!h) add(k,"head",null,l,1,t,"Kopf aufgesteckt.");
-        if (!t) add(k,"tail",null,l,h,1,"Schwanz eingesteckt.");
-        if (l<4 && !h) add(k,"leg","head",l+1,1,t,"Bein und Kopf montiert.");
-        if (l<4 && !t) add(k,"leg","tail",l+1,h,1,"Bein und Schwanz montiert.");
-        if (!h && !t) add(k,"head","tail",l,1,1,"Kopf und Schwanz montiert.");
-        if (l<=2) add(k,"leg","leg",l+2,h,t,"Zwei Beine eingesteckt.");
+        if (l<4) add(k,"eleg",null,l+1,h,t,"Bein eingesteckt.");
+        if (!h) add(k,"ehead",null,l,1,t,"Kopf aufgesteckt.");
+        if (!t) add(k,"etail",null,l,h,1,"Schwanz eingesteckt.");
+        if (l<4 && !h) add(k,"eleg","ehead",l+1,1,t,"Bein und Kopf montiert.");
+        if (l<4 && !t) add(k,"eleg","etail",l+1,h,1,"Bein und Schwanz montiert.");
+        if (!h && !t) add(k,"ehead","etail",l,1,1,"Kopf und Schwanz montiert.");
+        if (l<=2) add(k,"eleg","eleg",l+2,h,t,"Zwei Beine eingesteckt.");
       }
       // charging flow
       r.push({ a:"batteries", b:"charger", tool:"any", result:{kind:"charger_loaded", name:"Ladegerät mit Akkus", icon:"🔋", sub:"Zwischenschritt"}, msg:"Akkus ins Ladegerät eingelegt." });
@@ -1301,17 +1301,17 @@
     })();
 
     const ROBOT_ELEC_PART_ICONS = {
-      body: ROBOT_PART_ICONS.body,
-      head: ROBOT_PART_ICONS.head,
-      tail: ROBOT_PART_ICONS.tail,
-      leg: ROBOT_PART_ICONS.leg,
+      ebody: `<svg viewBox="0 0 64 64" width="54" height="44" aria-hidden="true"><rect x="10" y="20" width="38" height="22" rx="6" fill="#9aa3ad" stroke="#66707a" stroke-width="2"/><circle cx="42" cy="31" r="5" fill="#7f8a94" stroke="#5f6973" stroke-width="1.5"/><rect x="16" y="38" width="6" height="4" rx="1" fill="#7f8a94"/><rect x="26" y="38" width="6" height="4" rx="1" fill="#7f8a94"/><rect x="36" y="38" width="6" height="4" rx="1" fill="#7f8a94"/></svg>`,
+      ehead: `<svg viewBox="0 0 64 64" width="48" height="44" aria-hidden="true"><rect x="14" y="20" width="30" height="22" rx="8" fill="#9aa3ad" stroke="#66707a" stroke-width="2"/><polygon points="18,20 22,10 28,20" fill="#8a949e" stroke="#66707a" stroke-width="1.5"/><polygon points="32,20 38,10 42,20" fill="#8a949e" stroke="#66707a" stroke-width="1.5"/><circle cx="26" cy="28" r="3" fill="#fff"/><circle cx="27" cy="28" r="1.5" fill="#333"/><rect x="36" y="30" width="10" height="8" rx="2" fill="#7f8a94" stroke="#5f6973" stroke-width="1.2"/><circle cx="43" cy="34" r="1.5" fill="#333"/></svg>`,
+      etail: `<svg viewBox="0 0 64 64" width="44" height="40" aria-hidden="true"><path d="M18 42 C18 28 28 18 42 14" fill="none" stroke="#66707a" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="14" r="4" fill="#9aa3ad" stroke="#66707a" stroke-width="1.5"/></svg>`,
+      eleg: `<svg viewBox="0 0 64 64" width="30" height="48" aria-hidden="true"><rect x="24" y="10" width="12" height="34" rx="5" fill="#9aa3ad" stroke="#66707a" stroke-width="2"/><rect x="20" y="40" width="20" height="8" rx="3" fill="#7f8a94" stroke="#5f6973" stroke-width="1.5"/></svg>`,
       charger_box: `<svg viewBox="0 0 64 64" width="44" height="40" aria-hidden="true"><path d="M12 14h40l6 10v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V24z" fill="#d8c8a8" stroke="#8a7a5a" stroke-width="2"/><path d="M12 14l4 10h32l4-10" fill="#cdb890" stroke="#8a7a5a" stroke-width="1.5"/><text x="32" y="42" text-anchor="middle" font-size="7" fill="#666" font-family="Segoe UI,sans-serif">LADEGERÄT</text></svg>`,
       charger: `<svg viewBox="0 0 64 64" width="44" height="40" aria-hidden="true"><rect x="14" y="18" width="36" height="24" rx="4" fill="#444" stroke="#222" stroke-width="2"/><rect x="20" y="24" width="10" height="12" rx="2" fill="#222" stroke="#7fd0ff" stroke-width="1.2"/><rect x="34" y="24" width="10" height="12" rx="2" fill="#222" stroke="#7fd0ff" stroke-width="1.2"/><path d="M32 42 L32 52 M26 52 L38 52" stroke="#888" stroke-width="2.5" stroke-linecap="round"/></svg>`,
       batteries: `<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect x="14" y="20" width="14" height="28" rx="3" fill="#4a8a3a" stroke="#2d5a22" stroke-width="1.8"/><rect x="36" y="20" width="14" height="28" rx="3" fill="#4a8a3a" stroke="#2d5a22" stroke-width="1.8"/><rect x="18" y="16" width="6" height="4" rx="1" fill="#bbb"/><rect x="40" y="16" width="6" height="4" rx="1" fill="#bbb"/><text x="21" y="38" text-anchor="middle" font-size="8" fill="#d8f0d0" font-weight="700">+</text><text x="43" y="38" text-anchor="middle" font-size="8" fill="#d8f0d0" font-weight="700">+</text></svg>`,
       charger_loaded: `<svg viewBox="0 0 64 64" width="48" height="42" aria-hidden="true"><rect x="12" y="20" width="40" height="24" rx="4" fill="#444" stroke="#222" stroke-width="2"/><rect x="18" y="24" width="10" height="14" rx="2" fill="#4a8a3a" stroke="#7fd0ff" stroke-width="1.2"/><rect x="32" y="24" width="10" height="14" rx="2" fill="#4a8a3a" stroke="#7fd0ff" stroke-width="1.2"/><path d="M32 44 L32 54 M26 54 L38 54" stroke="#888" stroke-width="2.5" stroke-linecap="round"/></svg>`,
       batteries_charged: `<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><rect x="14" y="20" width="14" height="28" rx="3" fill="#4a8a3a" stroke="#2d5a22" stroke-width="1.8"/><rect x="36" y="20" width="14" height="28" rx="3" fill="#4a8a3a" stroke="#2d5a22" stroke-width="1.8"/><rect x="18" y="16" width="6" height="4" rx="1" fill="#bbb"/><rect x="40" y="16" width="6" height="4" rx="1" fill="#bbb"/><polygon points="23,26 19,35 23,35 20,42 27,33 23,33" fill="#ffe86a"/><polygon points="45,26 41,35 45,35 42,42 49,33 45,33" fill="#ffe86a"/></svg>`,
-      robot_dog_elec: ROBOT_PART_ICONS.robot_dog,
-      robot_dog_elec_ready: ROBOT_PART_ICONS.robot_dog_ready
+      robot_dog_elec: `<svg viewBox="0 0 64 64" width="56" height="48" aria-hidden="true"><path d="M16 38 Q8 30 10 22" fill="none" stroke="#66707a" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="22" r="2.5" fill="#888"/><rect x="16" y="28" width="30" height="16" rx="5" fill="#9aa3ad" stroke="#66707a" stroke-width="2"/><rect x="42" y="22" width="14" height="12" rx="5" fill="#9aa3ad" stroke="#66707a" stroke-width="2"/><polygon points="44,22 46,16 49,22" fill="#8a949e" stroke="#66707a" stroke-width="1"/><polygon points="51,22 53,16 56,22" fill="#8a949e" stroke="#66707a" stroke-width="1"/><circle cx="50" cy="27" r="2" fill="#fff"/><circle cx="50.8" cy="27.2" r="1" fill="#333"/><rect x="54" y="28" width="5" height="4" rx="1.5" fill="#7f8a94"/><rect x="20" y="42" width="4" height="10" rx="1.5" fill="#7f8a94" stroke="#5f6973" stroke-width="1.2"/><rect x="28" y="42" width="4" height="10" rx="1.5" fill="#7f8a94" stroke="#5f6973" stroke-width="1.2"/><rect x="38" y="42" width="4" height="10" rx="1.5" fill="#7f8a94" stroke="#5f6973" stroke-width="1.2"/><rect x="46" y="42" width="4" height="10" rx="1.5" fill="#7f8a94" stroke="#5f6973" stroke-width="1.2"/><circle cx="34" cy="36" r="4" fill="#6f7a84" stroke="#55606a" stroke-width="1.2"/><rect x="31.5" y="34" width="5" height="4" rx="1" fill="#4a8a3a"/></svg>`,
+      robot_dog_elec_ready: `<svg viewBox="0 0 64 64" width="58" height="52" aria-hidden="true"><style>@keyframes wagE{0%,100%{transform:rotate(0deg)}25%{transform:rotate(18deg)}75%{transform:rotate(-10deg)}}@keyframes walkE{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}.wagE{transform-origin:18px 38px;animation:wagE .35s ease-in-out infinite}.walkE{animation:walkE .45s ease-in-out infinite}</style><g class="walkE"><g class="wagE"><path d="M16 38 Q8 30 10 22" fill="none" stroke="#66707a" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="22" r="2.5" fill="#888"/></g><rect x="16" y="28" width="30" height="16" rx="5" fill="#9aa3ad" stroke="#66707a" stroke-width="2"/><rect x="42" y="22" width="14" height="12" rx="5" fill="#9aa3ad" stroke="#66707a" stroke-width="2"/><polygon points="44,22 46,16 49,22" fill="#8a949e" stroke="#66707a" stroke-width="1"/><polygon points="51,22 53,16 56,22" fill="#8a949e" stroke="#66707a" stroke-width="1"/><circle cx="50" cy="27" r="2" fill="#fff"/><circle cx="50.8" cy="27.2" r="1" fill="#333"/><rect x="54" y="28" width="5" height="4" rx="1.5" fill="#7f8a94"/><rect x="20" y="42" width="4" height="10" rx="1.5" fill="#7f8a94" stroke="#5f6973" stroke-width="1.2"/><rect x="28" y="42" width="4" height="10" rx="1.5" fill="#7f8a94" stroke="#5f6973" stroke-width="1.2"/><rect x="38" y="42" width="4" height="10" rx="1.5" fill="#7f8a94" stroke="#5f6973" stroke-width="1.2"/><rect x="46" y="42" width="4" height="10" rx="1.5" fill="#7f8a94" stroke="#5f6973" stroke-width="1.2"/><circle cx="34" cy="36" r="4" fill="#6f7a84" stroke="#55606a" stroke-width="1.2"/><rect x="31.5" y="34" width="5" height="4" rx="1" fill="#4a8a3a"/></g></svg>`
     };
 
     const CHAIR_RECIPES = RECIPES;
