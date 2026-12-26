@@ -212,6 +212,12 @@
     }
 
     /* Table / tools */
+    .park-slot { width: 42px; height: 42px; border: 2px dashed #ccb894; border-radius: 8px; background: #fbf6ee; display:flex; align-items:center; justify-content:center; cursor:pointer; position:relative; overflow:hidden; flex:0 0 auto; }
+    .park-slot.filled { border-style: solid; border-color:#d8c7ad; background:#fff; }
+    .park-slot .park-label { font-size:0.72rem; font-weight:800; color:#a6947f; }
+    .park-slot .icon { font-size:1rem; line-height:1; }
+    .park-slot .icon svg { max-width:34px; max-height:30px; width:auto; height:auto; display:block; }
+    .park-slot .pname { display:none; }
     .table-area {
       min-height: 120px; background: #efe0c6; border: 1px solid #d8c39f; border-radius: 10px;
       padding: 6px; margin-bottom: 8px;
@@ -373,6 +379,10 @@
       <section class="panel carton-panel">
         <div class="panel-head">
           <h2>Karton</h2>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <div class="park-slot empty" id="parkSlot" title="Parkplatz für 1 Teil"><span class="park-label">P</span></div>
+            <button class="btn" id="parkBtn" type="button" style="padding:4px 8px;font-size:0.76rem;min-height:32px;">Parken</button>
+          </div>
         </div>
         <div class="box-area" id="boxArea">
           <div class="celebration" id="celebration" aria-hidden="true"></div>
@@ -1375,6 +1385,7 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
         originalHomes: makeOriginalHomes(),
         table: [null, null, null],
         selectedSlots: [],
+        parked: null,
         stepsDone: 0,
         message: { text: '<strong>Start:</strong> Wähle den <b>Cutter</b> und klicke auf das Paket, um es zu öffnen.', tone: "" }
       };
@@ -1659,6 +1670,7 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       renderStatus();
       renderBox();
       renderSlots();
+      renderPark();
       renderTools();
       renderProgress();
       updateSelInfo();
@@ -1669,6 +1681,33 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       const el = document.getElementById("status");
       el.className = "status" + (state.message.tone ? " " + state.message.tone : "");
       el.innerHTML = state.message.text;
+    }
+
+    function parkSelected() {
+      if (state.phase !== "open") return;
+      if (state.parked) { setMessage("Parkplatz ist belegt. Klicke zuerst auf das geparkte Teil, um es zurückzuholen.", "bad"); return; }
+      if (state.selectedSlots.length !== 1) { setMessage("Wähle genau <b>1 Teil</b> auf dem Tisch aus, um es zu parken.", "bad"); return; }
+      const slotIndex = state.selectedSlots[0];
+      const item = state.table[slotIndex];
+      if (!item) return;
+      state.parked = item;
+      state.table[slotIndex] = null;
+      state.selectedSlots = [];
+      setMessage('„' + item.name + '“ wurde geparkt.', "");
+      render();
+    }
+
+    function unparkToTable() {
+      if (state.phase !== "open") return;
+      if (!state.parked) return;
+      const empty = state.table.findIndex(s => s === null);
+      if (empty === -1) { setMessage("Kein freier Platz auf der Werkbank. Lege erst ein Teil zurück oder kombiniere.", "bad"); return; }
+      const item = state.parked;
+      state.parked = null;
+      state.table[empty] = item;
+      state.selectedSlots = [];
+      setMessage('„' + item.name + '“ zurück auf die Werkbank geholt.', "");
+      render();
     }
 
     function putBackSelected() {
@@ -1815,6 +1854,20 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       });
     }
 
+    function renderPark() {
+      const el = document.getElementById('parkSlot');
+      if (!el) return;
+      const item = state.parked;
+      el.className = 'park-slot' + (item ? ' filled' : ' empty');
+      if (item) {
+        el.innerHTML = '<div class="icon">' + iconFor(item) + '</div>';
+        el.title = 'Geparkt: ' + item.name + ' (klicken zum Zurückholen)';
+      } else {
+        el.innerHTML = '<span class="park-label">P</span>';
+        el.title = 'Parkplatz für 1 Teil';
+      }
+    }
+
     function renderTools() {
       document.querySelectorAll(".tool").forEach(el => {
         const tool = el.dataset.tool;
@@ -1883,6 +1936,10 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       });
 
       document.getElementById("combineBtn").addEventListener("click", tryCombine);
+      const parkBtn = document.getElementById("parkBtn");
+      if (parkBtn) parkBtn.addEventListener("click", parkSelected);
+      const parkSlot = document.getElementById("parkSlot");
+      if (parkSlot) parkSlot.addEventListener("click", unparkToTable);
       document.getElementById("resetBtn").addEventListener("click", resetGame);
 
 
