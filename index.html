@@ -428,7 +428,7 @@
           <div class="tool" data-tool="hammer" role="button" tabindex="0" title="Hammer: Dübel/Nägel">
             <div class="icon">🔨</div>
           </div>
-                <div class="tool" data-tool="steckdose" role="button" tabindex="0" title="Stecker: Lampe einstecken"><div class="icon">🔌</div></div>
+                <div class="tool" data-tool="steckdose" role="button" tabindex="0" title="Steckdose: Lampe einstecken"><div class="icon">🔌</div></div>
         <div class="tool" data-tool="feuerzeug" role="button" tabindex="0" title="Feuerzeug: Maschine anzünden"><div class="icon">🔥</div></div></div>
         </div>
       </div>
@@ -497,6 +497,11 @@
         <button class="select-card" id="selectSteam">
           <h4>🚂 Modell-Dampfmaschine</h4>
           <p>Montagebrett, Kessel, Brennkammer, Kolben – dann Wasser, Kohle und Feuer.</p>
+        </button>
+
+        <button class="select-card" id="selectRobot">
+          <h4>🐕 Roboterhund</h4>
+          <p>Teile zusammenstecken, Aufziehschlüssel einsetzen – dann läuft er.</p>
         </button>
       </div>
       <p class="small" style="margin:10px 0 0;">Tipp: Die Zeit startet erst beim Öffnen des Pakets.</p>
@@ -585,7 +590,7 @@
       schraubenzieher: "Schraubenzieher",
       maulschluessel: "Maulschlüssel",
       hammer: "Hammer",
-      steckdose: "Stecker",
+      steckdose: "Steckdose",
       feuerzeug: "Feuerzeug"
     };
 
@@ -995,6 +1000,50 @@
       machine_on: `<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><style>@keyframes steamPuff{0%{transform:translate(0,0) scale(.5);opacity:.85}100%{transform:translate(-4px,-16px) scale(1.3);opacity:0}}@keyframes wheelSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes rodMove{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}.p1{animation:steamPuff 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}.p2{animation:steamPuff 1.6s ease-out .5s infinite;transform-box:fill-box;transform-origin:center}.p3{animation:steamPuff 1.6s ease-out 1s infinite;transform-box:fill-box;transform-origin:center}.wh{animation:wheelSpin 1s linear infinite;transform-box:fill-box;transform-origin:center}.rod{animation:rodMove .5s ease-in-out infinite}</style><g stroke-linecap="round"><rect x="8" y="40" width="48" height="10" rx="3" fill="#d7b07a" stroke="#7a4e28" stroke-width="1.8"/><circle cx="18" cy="50" r="5" fill="#8a8a8a" stroke="#555" stroke-width="1.5"/><circle cx="18" cy="50" r="1.8" fill="#aaa"/><g class="wh"><circle cx="46" cy="48" r="8" fill="#bdbdbd" stroke="#666" stroke-width="1.8"/><circle cx="46" cy="48" r="2.5" fill="#999"/><line x1="46" y1="40.5" x2="46" y2="55.5" stroke="#888" stroke-width="1.2"/><line x1="38.5" y1="48" x2="53.5" y2="48" stroke="#888" stroke-width="1.2"/></g><ellipse cx="28" cy="32" rx="14" ry="9" fill="#9fd3ff" stroke="#5f7284" stroke-width="1.8"/><rect x="40" y="24" width="14" height="18" rx="3" fill="#8d6a4f" stroke="#5a3d22" stroke-width="1.8"/><rect x="18" y="16" width="6" height="10" rx="1.5" fill="#7a5a43" stroke="#5a3d22" stroke-width="1.2"/><rect x="16" y="13" width="10" height="4" rx="1.5" fill="#666" stroke="#555" stroke-width="1"/><g class="rod"><line x1="30" y1="39" x2="41" y2="46" stroke="#777" stroke-width="2.4"/></g><g fill="#eef7fb" stroke="#b7ceda" stroke-width="0.8"><circle class="p1" cx="21" cy="10" r="3"/><circle class="p2" cx="24" cy="7" r="2.6"/><circle class="p3" cx="19" cy="5" r="2.2"/></g><path d="M44 33l2.5-3 2.5 3-1.8 3h-1.4z" fill="#ffcc66" stroke="#e07a2f" stroke-width="0.8"/></g></svg>`
     };
 
+
+    function makeRobotItems() {
+      return [
+        { id: "body",    kind:"body",   name: "Körper", icon: "🤖", sub: "Roboterteil", home: { x: 30, y: 30, w: 36, h: 24, r: 6, label: "Körper" }, blockedBy: [] },
+        { id: "head",    kind:"head",   name: "Kopf", icon: "🤖", sub: "Roboterteil", home: { x: 70, y: 14, w: 20, h: 18, r: 6, label: "Kopf" }, blockedBy: [] },
+        { id: "leg1",    kind:"leg",    name: "Bein 1", icon: "🦿", sub: "Roboterteil", home: { x: 8, y: 58, w: 10, h: 24, r: 4, label: "Bein 1" }, blockedBy: [] },
+        { id: "leg2",    kind:"leg",    name: "Bein 2", icon: "🦿", sub: "Roboterteil", home: { x: 22, y: 58, w: 10, h: 24, r: 4, label: "Bein 2" }, blockedBy: [] },
+        { id: "leg3",    kind:"leg",    name: "Bein 3", icon: "🦿", sub: "Roboterteil", home: { x: 36, y: 58, w: 10, h: 24, r: 4, label: "Bein 3" }, blockedBy: [] },
+        { id: "leg4",    kind:"leg",    name: "Bein 4", icon: "🦿", sub: "Roboterteil", home: { x: 50, y: 58, w: 10, h: 24, r: 4, label: "Bein 4" }, blockedBy: [] },
+        { id: "tail",    kind:"tail",   name: "Schwanz", icon: "〰️", sub: "Roboterteil", home: { x: 10, y: 18, w: 16, h: 10, r: 5, label: "Schwanz" }, blockedBy: [] },
+        { id: "key_packed", kind:"key_packed", name: "Tüte mit Aufziehschlüssel", icon: "📦", sub: "Verpackt", home: { x: 70, y: 60, w: 16, h: 14, r: 6, label: "Tüte" }, blockedBy: [] },
+        { id: "manual",  name: "Montageanleitung", icon: "📄", sub: "Anleitung", home: { x: 74, y: 40, w: 16, h: 16, r: 4, label: "Anleitung" }, blockedBy: [], special: "manual" }
+      ];
+    }
+
+    const ROBOT_RECIPES = [
+      { a: "key_packed", b: null, tool: "schere", result: { kind: "key", name: "Aufziehschlüssel", icon: "🔑", sub: "Kleinteil" }, msg: "Tüte aufgeschnitten – der Aufziehschlüssel ist da." },
+
+      { a: "body", b: "leg", tool: "any", result: { kind: "body_1", name: "Körper + 1 Bein", icon: "🤖", sub: "Zwischenschritt" }, msg: "Erstes Bein eingesteckt." },
+      { a: "body_1", b: "leg", tool: "any", result: { kind: "body_2", name: "Körper + 2 Beine", icon: "🤖", sub: "Zwischenschritt" }, msg: "Zweites Bein eingesteckt." },
+      { a: "body_2", b: "leg", tool: "any", result: { kind: "body_3", name: "Körper + 3 Beine", icon: "🤖", sub: "Zwischenschritt" }, msg: "Drittes Bein eingesteckt." },
+      { a: "body_3", b: "leg", tool: "any", result: { kind: "body_4", name: "Körper mit 4 Beinen", icon: "🤖", sub: "Zwischenschritt" }, msg: "Alle vier Beine sitzen." },
+
+      { a: "body_4", b: "head", tool: "any", result: { kind: "body_head", name: "Hund ohne Schwanz", icon: "🤖", sub: "Zwischenschritt" }, msg: "Kopf aufgesteckt." },
+      { a: "body_head", b: "tail", tool: "any", result: { kind: "robot_dog", name: "Roboterhund", icon: "🐕", sub: "Zwischenschritt" }, msg: "Schwanz montiert – der Hund ist fast fertig." },
+      { a: "robot_dog", b: "key", tool: "any", result: { kind: "robot_dog_ready", name: "Roboterhund läuft!", icon: `<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><style>@keyframes dogBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@keyframes tailWag{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-25deg)}}@keyframes legA{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-10deg)}}@keyframes legB{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}.dog{animation:dogBob .35s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.tail{animation:tailWag .25s ease-in-out infinite;transform-box:fill-box;transform-origin:14px 30px}.l1,.l3{animation:legA .35s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}.l2,.l4{animation:legB .35s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}</style><g class="dog"><g class="tail"><path d="M14 30 Q8 24 10 18" fill="none" stroke="#9aa3ad" stroke-width="2.4" stroke-linecap="round"/></g><rect x="14" y="26" width="30" height="16" rx="5" fill="#c9d1d8" stroke="#6f7a84" stroke-width="2"/><rect x="38" y="18" width="14" height="12" rx="4" fill="#d7dde2" stroke="#6f7a84" stroke-width="2"/><rect x="50" y="22" width="6" height="5" rx="2" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1.2"/><circle cx="46" cy="22" r="1.3" fill="#333"/><path d="M41 16 L44 10 L47 16 Z" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1"/><path d="M48 16 L51 10 L54 16 Z" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1"/><circle cx="58" cy="24" r="1" fill="#333"/><g class="l1"><rect x="18" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></g><g class="l2"><rect x="25" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></g><g class="l3"><rect x="34" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></g><g class="l4"><rect x="41" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></g><circle cx="32" cy="34" r="3.5" fill="#eef2f5" stroke="#8a949d" stroke-width="1"/><path d="M32 31 L32 37 M29 34 L35 34" stroke="#8a949d" stroke-width="0.8"/><rect x="12" y="34" width="3" height="4" rx="1" fill="#ffd36a" stroke="#c89a2b" stroke-width="0.8"/></g></svg>`, sub: "Fertig!" }, msg: "Aufgezogen – der Roboterhund läuft los und bellt!" }
+    ];
+
+    const ROBOT_PART_ICONS = {
+      body: `<svg viewBox="0 0 64 64" width="48" height="40" aria-hidden="true"><rect x="10" y="20" width="44" height="24" rx="6" fill="#c9d1d8" stroke="#6f7a84" stroke-width="2"/><circle cx="32" cy="32" r="5" fill="#eef2f5" stroke="#8a949d" stroke-width="1.2"/><path d="M32 27 L32 37 M27 32 L37 32" stroke="#8a949d" stroke-width="1"/></svg>`,
+      head: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><rect x="16" y="22" width="28" height="22" rx="6" fill="#d7dde2" stroke="#6f7a84" stroke-width="2"/><rect x="40" y="30" width="10" height="8" rx="3" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1.5"/><circle cx="30" cy="30" r="2.5" fill="#333"/><path d="M22 20 L26 10 L30 20 Z" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1.2"/><path d="M34 20 L38 10 L42 20 Z" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1.2"/><circle cx="50" cy="33" r="1.5" fill="#333"/></svg>`,
+      leg: `<svg viewBox="0 0 24 64" width="20" height="48" aria-hidden="true"><rect x="7" y="8" width="10" height="40" rx="4" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1.8"/><rect x="5" y="42" width="14" height="8" rx="3" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1.5"/></svg>`,
+      tail: `<svg viewBox="0 0 64 64" width="44" height="36" aria-hidden="true"><path d="M46 42 Q28 34 22 18" fill="none" stroke="#9aa3ad" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="16" r="3" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1.2"/></svg>`,
+      key_packed: `<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><path d="M18 14h28l6 10v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V24z" fill="#e7e0d2" stroke="#9a8f77" stroke-width="2"/><path d="M18 14l4 10h20l4-10" fill="#d8ccb5" stroke="#9a8f77" stroke-width="1.5"/><text x="32" y="40" text-anchor="middle" font-size="7" fill="#666" font-family="Segoe UI,sans-serif">SCHLÜSSEL</text></svg>`,
+      key: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="none" stroke="#d1a84a" stroke-width="3"/><circle cx="24" cy="24" r="3" fill="#d1a84a"/><rect x="32" y="21" width="20" height="5" rx="2" fill="#d1a84a"/><rect x="46" y="26" width="3" height="6" rx="1" fill="#d1a84a"/><rect x="41" y="26" width="3" height="5" rx="1" fill="#d1a84a"/></svg>`,
+      body_1: `<svg viewBox="0 0 64 64" width="48" height="44" aria-hidden="true"><rect x="10" y="18" width="44" height="24" rx="6" fill="#c9d1d8" stroke="#6f7a84" stroke-width="2"/><rect x="18" y="40" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></svg>`,
+      body_2: `<svg viewBox="0 0 64 64" width="48" height="44" aria-hidden="true"><rect x="10" y="18" width="44" height="24" rx="6" fill="#c9d1d8" stroke="#6f7a84" stroke-width="2"/><rect x="18" y="40" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/><rect x="28" y="40" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></svg>`,
+      body_3: `<svg viewBox="0 0 64 64" width="48" height="44" aria-hidden="true"><rect x="10" y="18" width="44" height="24" rx="6" fill="#c9d1d8" stroke="#6f7a84" stroke-width="2"/><rect x="18" y="40" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/><rect x="28" y="40" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/><rect x="38" y="40" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></svg>`,
+      body_4: `<svg viewBox="0 0 64 64" width="48" height="44" aria-hidden="true"><rect x="10" y="18" width="44" height="24" rx="6" fill="#c9d1d8" stroke="#6f7a84" stroke-width="2"/><rect x="18" y="40" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/><rect x="28" y="40" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/><rect x="38" y="40" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/><rect x="48" y="40" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></svg>`,
+      body_head: `<svg viewBox="0 0 64 64" width="52" height="48" aria-hidden="true"><rect x="10" y="24" width="36" height="20" rx="6" fill="#c9d1d8" stroke="#6f7a84" stroke-width="2"/><rect x="42" y="18" width="14" height="12" rx="4" fill="#d7dde2" stroke="#6f7a84" stroke-width="2"/><path d="M45 16 L48 10 L51 16 Z" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1"/><circle cx="50" cy="22" r="1.3" fill="#333"/><rect x="18" y="42" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/><rect x="28" y="42" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/><rect x="38" y="42" width="4" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></svg>`,
+      robot_dog: `<svg viewBox="0 0 64 64" width="52" height="48" aria-hidden="true"><path d="M14 30 Q8 24 10 18" fill="none" stroke="#9aa3ad" stroke-width="2.4" stroke-linecap="round"/><rect x="14" y="26" width="30" height="16" rx="5" fill="#c9d1d8" stroke="#6f7a84" stroke-width="2"/><rect x="38" y="18" width="14" height="12" rx="4" fill="#d7dde2" stroke="#6f7a84" stroke-width="2"/><rect x="50" y="22" width="6" height="5" rx="2" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1.2"/><circle cx="46" cy="22" r="1.3" fill="#333"/><path d="M41 16 L44 10 L47 16 Z" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1"/><circle cx="58" cy="24" r="1" fill="#333"/><rect x="18" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/><rect x="25" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/><rect x="34" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/><rect x="41" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></svg>`,
+      robot_dog_ready: `<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><style>@keyframes dogBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@keyframes tailWag{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-25deg)}}@keyframes legA{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-10deg)}}@keyframes legB{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}.dog{animation:dogBob .35s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.tail{animation:tailWag .25s ease-in-out infinite;transform-box:fill-box;transform-origin:14px 30px}.l1,.l3{animation:legA .35s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}.l2,.l4{animation:legB .35s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}</style><g class="dog"><g class="tail"><path d="M14 30 Q8 24 10 18" fill="none" stroke="#9aa3ad" stroke-width="2.4" stroke-linecap="round"/></g><rect x="14" y="26" width="30" height="16" rx="5" fill="#c9d1d8" stroke="#6f7a84" stroke-width="2"/><rect x="38" y="18" width="14" height="12" rx="4" fill="#d7dde2" stroke="#6f7a84" stroke-width="2"/><rect x="50" y="22" width="6" height="5" rx="2" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1.2"/><circle cx="46" cy="22" r="1.3" fill="#333"/><path d="M41 16 L44 10 L47 16 Z" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1"/><path d="M48 16 L51 10 L54 16 Z" fill="#b8c2ca" stroke="#6f7a84" stroke-width="1"/><circle cx="58" cy="24" r="1" fill="#333"/><g class="l1"><rect x="18" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></g><g class="l2"><rect x="25" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></g><g class="l3"><rect x="34" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></g><g class="l4"><rect x="41" y="40" width="3.5" height="10" rx="1.5" fill="#9aa3ad" stroke="#6f7a84" stroke-width="1"/></g><circle cx="32" cy="34" r="3.5" fill="#eef2f5" stroke="#8a949d" stroke-width="1"/><path d="M32 31 L32 37 M29 34 L35 34" stroke="#8a949d" stroke-width="0.8"/><rect x="12" y="34" width="3" height="4" rx="1" fill="#ffd36a" stroke="#c89a2b" stroke-width="0.8"/></g></svg>`
+    };
+
     const CHAIR_RECIPES = RECIPES;
     const CHAIR_TOTAL = CHAIR_RECIPES.length;
     const CHAIR_PART_ICONS = PART_ICONS;
@@ -1070,6 +1119,16 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
         icons: STEAM_PART_ICONS,
         manualParts: ['1× Montagebrett', '1× Kessel', '1× Brennkammer', '1× Dampfkolben mit Antriebsrad', '1× Wasserflasche', '1× Kohle', '3× Schrauben-Tütchen'],
         manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild von der fertigen Dampfmaschine"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><rect x="28" y="138" width="164" height="24" rx="5" fill="#d7b07a" stroke="#7a4e28" stroke-width="2.5"/><circle cx="62" cy="160" r="14" fill="#8a8a8a" stroke="#555" stroke-width="2.5"/><circle cx="62" cy="160" r="4" fill="#aaa"/><line x1="62" y1="146" x2="62" y2="174" stroke="#888" stroke-width="1.5"/><line x1="48" y1="160" x2="76" y2="160" stroke="#888" stroke-width="1.5"/><circle cx="156" cy="154" r="24" fill="#bdbdbd" stroke="#666" stroke-width="3"/><circle cx="156" cy="154" r="7" fill="#999" stroke="#777" stroke-width="1.5"/><line x1="156" y1="130" x2="156" y2="178" stroke="#8a8a8a" stroke-width="2"/><line x1="132" y1="154" x2="180" y2="154" stroke="#8a8a8a" stroke-width="2"/><ellipse cx="96" cy="112" rx="40" ry="26" fill="#a9bfd3" stroke="#5f7284" stroke-width="3"/><ellipse cx="96" cy="112" rx="28" ry="16" fill="#c3d7e8" stroke="#8ea7bd" stroke-width="1.5"/><rect x="136" y="90" width="38" height="48" rx="6" fill="#8d6a4f" stroke="#5a3d22" stroke-width="3"/><rect x="144" y="100" width="22" height="14" rx="2" fill="#6f523c"/><path d="M150 112c2-5 5-6 6-10 2 4 5 5 6 10" fill="#ffb24a" stroke="#e07a2f" stroke-width="1.5"/><rect x="62" y="64" width="16" height="28" rx="3" fill="#7a5a43" stroke="#5a3d22" stroke-width="2.5"/><rect x="56" y="56" width="28" height="10" rx="3" fill="#666" stroke="#555" stroke-width="2"/><rect x="40" y="116" width="24" height="14" rx="4" fill="#bfc7cf" stroke="#777" stroke-width="2"/><line x1="104" y1="130" x2="145" y2="150" stroke="#777" stroke-width="5" stroke-linecap="round"/><circle cx="145" cy="150" r="3.5" fill="#999" stroke="#777" stroke-width="1"/><g fill="#eef7fb" stroke="#b7ceda" stroke-width="1.2"><ellipse cx="70" cy="44" rx="8" ry="6"/><ellipse cx="60" cy="30" rx="10" ry="7"/><ellipse cx="74" cy="18" rx="8" ry="6"/></g><text x="110" y="188" text-anchor="middle" font-size="11" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertige Dampfmaschine</text></svg>'
+      },
+      robot: {
+        id: 'robot',
+        name: 'Roboterhund',
+        makeItems: makeRobotItems,
+        recipes: ROBOT_RECIPES,
+        total: ROBOT_RECIPES.length,
+        icons: ROBOT_PART_ICONS,
+        manualParts: ['1× Körper', '1× Kopf', '4× Beine', '1× Schwanz', '1× Tüte mit Aufziehschlüssel'],
+        manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild vom fertigen Roboterhund"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><path d="M58 108 Q40 88 46 70" fill="none" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round"/><rect x="58" y="96" width="92" height="46" rx="14" fill="#c9d1d8" stroke="#6f7a84" stroke-width="3"/><rect x="132" y="74" width="44" height="34" rx="10" fill="#d7dde2" stroke="#6f7a84" stroke-width="3"/><rect x="170" y="86" width="18" height="14" rx="5" fill="#b8c2ca" stroke="#6f7a84" stroke-width="2"/><circle cx="156" cy="86" r="4" fill="#333"/><path d="M140 70 L148 50 L156 70 Z" fill="#b8c2ca" stroke="#6f7a84" stroke-width="2"/><path d="M158 70 L166 50 L174 70 Z" fill="#b8c2ca" stroke="#6f7a84" stroke-width="2"/><circle cx="186" cy="92" r="2.5" fill="#333"/><rect x="72" y="138" width="10" height="28" rx="4" fill="#9aa3ad" stroke="#6f7a84" stroke-width="2"/><rect x="94" y="138" width="10" height="28" rx="4" fill="#9aa3ad" stroke="#6f7a84" stroke-width="2"/><rect x="118" y="138" width="10" height="28" rx="4" fill="#9aa3ad" stroke="#6f7a84" stroke-width="2"/><rect x="140" y="138" width="10" height="28" rx="4" fill="#9aa3ad" stroke="#6f7a84" stroke-width="2"/><circle cx="112" cy="118" r="10" fill="#eef2f5" stroke="#8a949d" stroke-width="2"/><path d="M112 108 L112 128 M102 118 L122 118" stroke="#8a949d" stroke-width="1.5"/><rect x="52" y="118" width="8" height="10" rx="2" fill="#ffd36a" stroke="#c89a2b" stroke-width="1.5"/><text x="110" y="188" text-anchor="middle" font-size="11" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertiger Roboterhund</text></svg>'
       }
     };
     let activeLevelId = 'chair';
@@ -1658,6 +1717,33 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
         document.getElementById("selectOverlay").classList.remove("show");
         try { applyLevel("steam"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
       });
+
+      document.getElementById("selectRobot").addEventListener("click", () => {
+        document.getElementById("selectOverlay").classList.remove("show");
+        try { applyLevel("robot"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
+      });
+    }
+
+    function playBark() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const now = ctx.currentTime;
+        [0, 0.22, 0.44].forEach((t, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(260 - i * 30, now + t);
+          o.frequency.exponentialRampToValueAtTime(90, now + t + 0.12);
+          g.gain.setValueAtTime(0.0001, now + t);
+          g.gain.exponentialRampToValueAtTime(0.18, now + t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + t + 0.15);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + t); o.stop(now + t + 0.16);
+        });
+        setTimeout(() => { try { ctx.close(); } catch(e){} }, 1200);
+      } catch(e) {}
     }
 
     function showCelebration() {
@@ -1666,6 +1752,7 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       const item = state.finalItem;
       const icon = item ? iconFor(item) : "";
       const name = item ? escapeHtml(item.name) : "Fertig!";
+      if (item && item.kind === "robot_dog_ready") { playBark(); }
       el.innerHTML = '<div class="big-item">' + icon + '</div><div class="done-label">🎉 ' + name + '</div><button id="closeCelebBtn" style="margin-top:14px;background:#7a4a22;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.2);z-index:5;">Schließen</button>';
       const colors = ["#ffcc33","#ff6b6b","#7bd88f","#6ec6ff","#ff9fd3","#fff176","#c792ea","#ff8a65"];
       function burst(count, delayBase) {
