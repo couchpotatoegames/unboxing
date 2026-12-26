@@ -452,6 +452,7 @@
           <h2>Werkbank</h2>
           <button class="primary" id="combineBtn" disabled>Kombinieren</button>
           <span class="timer-inline" aria-live="polite">⏱ <span id="timer">00:00.0</span></span>
+          <span class="timer-inline" id="bestInline" title="Bestzeit für dieses Objekt">🏆 –</span>
         </div>
         <div class="table-area">
           <div class="slots" id="slots">
@@ -1928,6 +1929,7 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       renderProgress();
       updateSelInfo();
       renderWin();
+      renderBestInline();
     }
 
     function renderStatus() {
@@ -2339,6 +2341,13 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       });
     }
 
+    function renderBestInline() {
+      const el = document.getElementById('bestInline');
+      if (!el) return;
+      const best = getBest(activeLevelId);
+      el.textContent = best ? ('🏆 ' + formatTime(best.ms) + ' (' + (best.name||'---') + ')') : '🏆 –';
+    }
+
     function showCelebration() {
       const el = document.getElementById("celebration");
       if (!el) return;
@@ -2355,11 +2364,11 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
         + '<div class="done-label">🎉 ' + name + '</div>'
         + '<div style="margin-top:8px;font-size:0.95rem;color:#6b4c2f;text-align:center;">Deine Zeit: <b>' + formatTime(state.timerMs) + '</b></div>'
         + '<div id="bestLine" style="margin-top:4px;font-size:0.85rem;color:#7a5a42;text-align:center;">' + (isNew ? '🏆 Neuer Rekord! ' : '') + bestLine + '</div>'
-        + '<div style="margin-top:10px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5;">'
+        + (isNew ? ('<div style="margin-top:10px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5;">'
         +   '<input id="hsName" type="text" maxlength="20" placeholder="Dein Name" value="' + escapeHtml(lastName) + '" style="padding:8px 10px;border-radius:10px;border:1px solid #d8c7ad;font-size:0.95rem;min-width:140px;max-width:220px;">'
         +   '<button id="saveHsBtn" style="background:#3f7a57;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-size:0.9rem;font-weight:800;cursor:pointer;">Speichern</button>'
         + '</div>'
-        + '<div id="hsSavedMsg" style="margin-top:6px;font-size:0.8rem;color:#3f7a57;min-height:1.2em;text-align:center;"></div>'
+        + '<div id="hsSavedMsg" style="margin-top:6px;font-size:0.8rem;color:#3f7a57;min-height:1.2em;text-align:center;"></div>') : '<div id="hsSavedMsg" style="margin-top:6px;font-size:0.8rem;color:#7a5a42;min-height:1.2em;text-align:center;">Kein neuer Rekord.</div>')
         + '<button id="closeCelebBtn" style="margin-top:12px;background:#7a4a22;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.2);z-index:5;">Schließen</button>';
       const colors = ["#ffcc33","#ff6b6b","#7bd88f","#6ec6ff","#ff9fd3","#fff176","#c792ea","#ff8a65"];
       function burst(count, delayBase) {
