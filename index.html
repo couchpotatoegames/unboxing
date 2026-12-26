@@ -1362,16 +1362,16 @@
 
     function makeGrillItems() {
       return [
-        { id: "bowl", kind:"bowl", name: "Feuerschale", icon: "🥣", sub: "Teil", home: { x: 28, y: 34, w: 44, h: 22, r: 6, label: "Feuerschale" }, blockedBy: ["windschutz","rost"] },
-        { id: "leg1", kind:"grill_leg", name: "Bein 1", icon: "🦵", sub: "Bein", home: { x: 12, y: 60, w: 10, h: 28, r: 3, label: "Bein 1" }, blockedBy: [] },
-        { id: "leg2", kind:"grill_leg", name: "Bein 2", icon: "🦵", sub: "Bein", home: { x: 28, y: 64, w: 10, h: 28, r: 3, label: "Bein 2" }, blockedBy: [] },
-        { id: "leg3", kind:"grill_leg", name: "Bein 3", icon: "🦵", sub: "Bein", home: { x: 44, y: 64, w: 10, h: 28, r: 3, label: "Bein 3" }, blockedBy: [] },
-        { id: "screws1", kind:"screws_packed", name: "Schraubenpäckchen 1", icon: "📦", sub: "Verpackt", home: { x: 60, y: 62, w: 14, h: 12, r: 5, label: "Schrauben 1" }, blockedBy: [] },
-        { id: "screws2", kind:"screws_packed", name: "Schraubenpäckchen 2", icon: "📦", sub: "Verpackt", home: { x: 76, y: 62, w: 14, h: 12, r: 5, label: "Schrauben 2" }, blockedBy: [] },
-        { id: "screws3", kind:"screws_packed", name: "Schraubenpäckchen 3", icon: "📦", sub: "Verpackt", home: { x: 68, y: 76, w: 14, h: 12, r: 5, label: "Schrauben 3" }, blockedBy: [] },
-        { id: "windschutz", kind:"windschutz", name: "Windschutz", icon: "🛡️", sub: "Teil", home: { x: 10, y: 10, w: 34, h: 20, r: 4, label: "Windschutz" }, blockedBy: [] },
-        { id: "rost", kind:"rost", name: "Grillrost", icon: "▦", sub: "Teil", home: { x: 52, y: 10, w: 34, h: 20, r: 4, label: "Rost" }, blockedBy: [] },
-        { id: "coal", kind:"coal", name: "Kohle", icon: "⬛", sub: "Brennstoff", home: { x: 10, y: 38, w: 14, h: 12, r: 4, label: "Kohle" }, blockedBy: [] },
+        { id: "bowl", kind:"bowl", name: "Feuerschale", icon: "🥣", sub: "Teil", home: { x: 24, y: 24, w: 52, h: 26, r: 6, label: "Feuerschale" }, blockedBy: [] },
+        { id: "windschutz", kind:"windschutz", name: "Windschutz", icon: "🛡️", sub: "Teil", home: { x: 28, y: 28, w: 30, h: 18, r: 4, label: "Windschutz" }, blockedBy: ["bowl"] },
+        { id: "rost", kind:"rost", name: "Grillrost", icon: "▦", sub: "Teil", home: { x: 44, y: 36, w: 28, h: 14, r: 4, label: "Rost" }, blockedBy: ["bowl"] },
+        { id: "leg1", kind:"grill_leg", name: "Bein 1", icon: "🦵", sub: "Bein", home: { x: 10, y: 60, w: 10, h: 28, r: 3, label: "Bein 1" }, blockedBy: [] },
+        { id: "leg2", kind:"grill_leg", name: "Bein 2", icon: "🦵", sub: "Bein", home: { x: 26, y: 64, w: 10, h: 28, r: 3, label: "Bein 2" }, blockedBy: [] },
+        { id: "leg3", kind:"grill_leg", name: "Bein 3", icon: "🦵", sub: "Bein", home: { x: 42, y: 64, w: 10, h: 28, r: 3, label: "Bein 3" }, blockedBy: [] },
+        { id: "screws1", kind:"screws_packed", name: "Schraubenpäckchen 1", icon: "📦", sub: "Verpackt", home: { x: 58, y: 62, w: 14, h: 12, r: 5, label: "Schrauben 1" }, blockedBy: [] },
+        { id: "screws2", kind:"screws_packed", name: "Schraubenpäckchen 2", icon: "📦", sub: "Verpackt", home: { x: 74, y: 62, w: 14, h: 12, r: 5, label: "Schrauben 2" }, blockedBy: [] },
+        { id: "screws3", kind:"screws_packed", name: "Schraubenpäckchen 3", icon: "📦", sub: "Verpackt", home: { x: 66, y: 76, w: 14, h: 12, r: 5, label: "Schrauben 3" }, blockedBy: [] },
+        { id: "coal", kind:"coal", name: "Kohle", icon: "⬛", sub: "Brennstoff", home: { x: 10, y: 28, w: 14, h: 12, r: 4, label: "Kohle" }, blockedBy: [] },
         { id: "manual", name: "Montageanleitung", icon: "📄", sub: "Anleitung", home: { x: 78, y: 38, w: 16, h: 18, r: 4, label: "Anleitung" }, blockedBy: [], special: "manual" }
       ];
     }
