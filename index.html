@@ -484,55 +484,79 @@
         <button class="select-card" id="selectChair">
           <h4>🪑 Stuhl</h4>
           <p>Einfacher Einstieg. Mit Beinen, Muttern und Schrauben.</p>
+        
+          <div class="hs-line" data-hs="chair" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
         <button class="select-card" id="selectBookshelf">
           <h4>📚 Bücherregal</h4>
           <p>Etwas mehr Teile. Mit Dübeln, Schrauben und Einlegeboden.</p>
+        
+          <div class="hs-line" data-hs="bookshelf" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
         <button class="select-card" id="selectCoatrack">
           <h4>🧥 Garderobenständer</h4>
           <p>Ganz einfach. Teile nur zusammenstecken.</p>
+        
+          <div class="hs-line" data-hs="coatrack" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
         <button class="select-card" id="selectCoatrack2">
           <h4>🧥 Garderobenständer II</h4>
           <p>Dreibein-Fuß mit Muttern, dann Stange, Kopf und Haken.</p>
+        
+          <div class="hs-line" data-hs="coatrack2" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
         <button class="select-card" id="selectLamp">
           <h4>💡 Stehlampe</h4>
           <p>Zusammenstecken, Kabel anschrauben, einstecken.</p>
+        
+          <div class="hs-line" data-hs="lamp" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
         <button class="select-card" id="selectLamp2">
           <h4>💡 Stehlampe II</h4>
           <p>Mit Dreibein-Fuß wie beim Garderobenständer II.</p>
+        
+          <div class="hs-line" data-hs="lamp2" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
         <button class="select-card" id="selectSteam">
           <h4>🚂 Modell-Dampfmaschine</h4>
           <p>Montagebrett, Kessel, Brennkammer, Kolben – dann Wasser, Kohle und Feuer.</p>
+        
+          <div class="hs-line" data-hs="steam" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
 
         <button class="select-card" id="selectRobot">
           <h4>🐕 Roboterhund Sissi</h4>
           <p>Teile zusammenstecken, Aufziehschlüssel einsetzen – dann läuft Sissi.</p>
+        
+          <div class="hs-line" data-hs="robot" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
 
         <button class="select-card" id="selectStereo">
           <h4>🎶 Stereoanlage</h4>
           <p>Verstärker, Plattenspieler, CD-Player, Boxen und Kabel verbinden.</p>
+        
+          <div class="hs-line" data-hs="stereo" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
 
         <button class="select-card" id="selectRobotElec">
           <h4>🐕⚡ Roboterhund Elektro</h4>
           <p>Hund zusammenbauen, Ladegerät-Karton öffnen, Akkus laden und einsetzen.</p>
+        
+          <div class="hs-line" data-hs="robot_elec" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
 
         <button class="select-card" id="selectTable">
           <h4>🪑 Tisch</h4>
           <p>Einfach: Tischplatte, 4 Beine und Muttern montieren.</p>
+        
+          <div class="hs-line" data-hs="table" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
 
         <button class="select-card" id="selectGrill">
           <h4>🔥 Grill</h4>
           <p>Feuerschale, Beine, Windschutz, Rost – dann Kohle und Feuer.</p>
+        
+          <div class="hs-line" data-hs="grill" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
       </div>
       <p class="small" style="margin:10px 0 0;">Tipp: Die Zeit startet erst beim Öffnen des Pakets.</p>
@@ -2190,6 +2214,7 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       });
 
       document.getElementById("chooseObjectBtn").addEventListener("click", () => {
+        renderHighscoresOnSelect();
         document.getElementById("selectOverlay").classList.add("show");
       });
       document.getElementById("selectChair").addEventListener("click", () => {
@@ -2291,6 +2316,29 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       } catch(e) {}
     }
 
+    const HS_KEY = 'unboxing_highscores_v1';
+    const HS_NAME_KEY = 'unboxing_player_name_v1';
+    function loadHighscores(){ try { return JSON.parse(localStorage.getItem(HS_KEY)||'{}'); } catch(e){ return {}; } }
+    function saveHighscores(hs){ try { localStorage.setItem(HS_KEY, JSON.stringify(hs)); } catch(e){} }
+    function getBest(levelId){ const hs=loadHighscores(); return hs[levelId]||null; }
+    function setBest(levelId, name, ms){
+      const hs=loadHighscores();
+      const prev=hs[levelId];
+      if(!prev || ms < prev.ms){ hs[levelId]={name:(name||'---').trim()||'---', ms}; saveHighscores(hs); return true; }
+      return false;
+    }
+    function getLastName(){ try { return localStorage.getItem(HS_NAME_KEY)||''; } catch(e){ return ''; } }
+    function setLastName(name){ try { localStorage.setItem(HS_NAME_KEY, name||''); } catch(e){} }
+
+    function renderHighscoresOnSelect() {
+      const hs = loadHighscores();
+      document.querySelectorAll('.hs-line[data-hs]').forEach(el => {
+        const id = el.dataset.hs;
+        const best = hs[id];
+        el.textContent = best ? ('🏆 Bestzeit: ' + formatTime(best.ms) + ' – ' + (best.name||'---')) : '🏆 Noch keine Bestzeit';
+      });
+    }
+
     function showCelebration() {
       const el = document.getElementById("celebration");
       if (!el) return;
@@ -2299,7 +2347,20 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       const name = item ? escapeHtml(item.name) : "Fertig!";
       if (item && (item.kind === "robot_dog_ready" || item.kind === "robot_dog_elec_ready")) { playBark(); }
       if (item && item.kind === "stereo_on") { playStereoMusic(); }
-      el.innerHTML = '<div class="big-item">' + icon + '</div><div class="done-label">🎉 ' + name + '</div><button id="closeCelebBtn" style="margin-top:14px;background:#7a4a22;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.2);z-index:5;">Schließen</button>';
+      const best = getBest(activeLevelId);
+      const lastName = getLastName();
+      const isNew = !best || state.timerMs < best.ms;
+      const bestLine = best ? ('Bestzeit: <b>' + formatTime(best.ms) + '</b> (' + escapeHtml(best.name||'---') + ')') : 'Noch keine Bestzeit.';
+      el.innerHTML = '<div class="big-item">' + icon + '</div>'
+        + '<div class="done-label">🎉 ' + name + '</div>'
+        + '<div style="margin-top:8px;font-size:0.95rem;color:#6b4c2f;text-align:center;">Deine Zeit: <b>' + formatTime(state.timerMs) + '</b></div>'
+        + '<div id="bestLine" style="margin-top:4px;font-size:0.85rem;color:#7a5a42;text-align:center;">' + (isNew ? '🏆 Neuer Rekord! ' : '') + bestLine + '</div>'
+        + '<div style="margin-top:10px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5;">'
+        +   '<input id="hsName" type="text" maxlength="20" placeholder="Dein Name" value="' + escapeHtml(lastName) + '" style="padding:8px 10px;border-radius:10px;border:1px solid #d8c7ad;font-size:0.95rem;min-width:140px;max-width:220px;">'
+        +   '<button id="saveHsBtn" style="background:#3f7a57;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-size:0.9rem;font-weight:800;cursor:pointer;">Speichern</button>'
+        + '</div>'
+        + '<div id="hsSavedMsg" style="margin-top:6px;font-size:0.8rem;color:#3f7a57;min-height:1.2em;text-align:center;"></div>'
+        + '<button id="closeCelebBtn" style="margin-top:12px;background:#7a4a22;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.2);z-index:5;">Schließen</button>';
       const colors = ["#ffcc33","#ff6b6b","#7bd88f","#6ec6ff","#ff9fd3","#fff176","#c792ea","#ff8a65"];
       function burst(count, delayBase) {
         for (let i = 0; i < count; i++) {
@@ -2322,6 +2383,20 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       burst(28, 0);
       setTimeout(() => { if (el.classList.contains("show")) burst(24, 0); }, 450);
       setTimeout(() => { if (el.classList.contains("show")) burst(22, 0); }, 900);
+      const saveBtn = document.getElementById("saveHsBtn");
+      if (saveBtn) saveBtn.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        const inp = document.getElementById('hsName');
+        const nm = (inp ? inp.value : '').trim() || '---';
+        setLastName(nm);
+        const wasBest = setBest(activeLevelId, nm, state.timerMs);
+        const bestNow = getBest(activeLevelId);
+        const bestLineEl = document.getElementById('bestLine');
+        if (bestLineEl && bestNow) bestLineEl.innerHTML = (wasBest ? '🏆 Neuer Rekord! ' : '') + 'Bestzeit: <b>' + formatTime(bestNow.ms) + '</b> (' + escapeHtml(bestNow.name||'---') + ')';
+        const msg = document.getElementById('hsSavedMsg');
+        if (msg) msg.textContent = wasBest ? 'Rekord gespeichert!' : 'Bestzeit bleibt bestehen (dein Name wurde nicht als Rekord gespeichert).';
+        renderHighscoresOnSelect();
+      });
       const closeBtn = document.getElementById("closeCelebBtn");
       if (closeBtn) closeBtn.addEventListener("click", function(ev){ ev.stopPropagation(); hideCelebration(); });
       el.onclick = function(ev){ if (ev.target === el) hideCelebration(); };
@@ -2345,6 +2420,7 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
     // --- Init ---------------------------------------------------------------
     resetGame();
     bindEvents();
+    renderHighscoresOnSelect();
   </script>
 </body>
 </html>
