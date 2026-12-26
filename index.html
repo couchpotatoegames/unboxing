@@ -519,6 +519,11 @@
           <h4>🎶 Stereoanlage</h4>
           <p>Verstärker, Plattenspieler, CD-Player, Boxen und Kabel verbinden.</p>
         </button>
+
+        <button class="select-card" id="selectRobotElec">
+          <h4>🐕⚡ Roboterhund Elektro</h4>
+          <p>Hund zusammenbauen, Ladegerät-Karton öffnen, Akkus laden und einsetzen.</p>
+        </button>
       </div>
       <p class="small" style="margin:10px 0 0;">Tipp: Die Zeit startet erst beim Öffnen des Pakets.</p>
     </div>
@@ -1236,6 +1241,79 @@
       stereo_on: `<svg viewBox="0 0 64 64" width="60" height="56" aria-hidden="true"><style>@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}@keyframes noteFloat{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-12px);opacity:0}}.eq1,.eq2,.eq3{transform-box:fill-box;transform-origin:bottom;animation:eq .6s ease-in-out infinite}.eq2{animation-delay:.15s}.eq3{animation-delay:.3s}.n1{animation:noteFloat 1.4s ease-out infinite}.n2{animation:noteFloat 1.4s ease-out .6s infinite}</style><rect x="2" y="26" width="9" height="26" rx="2" fill="#3a2f2a" stroke="#2a1f1a" stroke-width="1.2"/><rect x="53" y="26" width="9" height="26" rx="2" fill="#3a2f2a" stroke="#2a1f1a" stroke-width="1.2"/><rect x="14" y="36" width="36" height="14" rx="3" fill="#3a3a3a" stroke="#222" stroke-width="1.5"/><rect x="14" y="22" width="17" height="12" rx="2" fill="#d8c8a8" stroke="#8a7a5a" stroke-width="1.2"/><circle cx="22" cy="28" r="4" fill="#333"/><rect x="33" y="22" width="17" height="12" rx="2" fill="#4a4a4a" stroke="#222" stroke-width="1.2"/><rect class="eq1" x="35" y="25" width="2.5" height="6" rx="1" fill="#7dff9a"/><rect class="eq2" x="39" y="25" width="2.5" height="6" rx="1" fill="#7fd0ff"/><rect class="eq3" x="43" y="25" width="2.5" height="6" rx="1" fill="#ffd36a"/><text class="n1" x="26" y="14" font-size="10" fill="#7a4e28">♪</text><text class="n2" x="40" y="10" font-size="10" fill="#7a4e28">♫</text></svg>`
     };
 
+
+    function makeRobotElecItems() {
+      return [
+        { id: "body", kind:"body", name: "Hundekörper", icon: "🤖", sub: "Teil", home: { x: 30, y: 30, w: 40, h: 24, r: 4, label: "Körper" }, blockedBy: ["head","tail","leg1","leg2","leg3","leg4"] },
+        { id: "head", kind:"head", name: "Hundekopf", icon: "🐶", sub: "Teil", home: { x: 60, y: 10, w: 28, h: 20, r: 4, label: "Kopf" }, blockedBy: [] },
+        { id: "tail", kind:"tail", name: "Schwanz", icon: "〰️", sub: "Teil", home: { x: 6, y: 16, w: 20, h: 14, r: 4, label: "Schwanz" }, blockedBy: [] },
+        { id: "leg1", kind:"leg", name: "Bein vorne links", icon: "🦵", sub: "Teil", home: { x: 10, y: 62, w: 14, h: 26, r: 4, label: "Bein VL" }, blockedBy: [] },
+        { id: "leg2", kind:"leg", name: "Bein vorne rechts", icon: "🦵", sub: "Teil", home: { x: 28, y: 66, w: 14, h: 26, r: 4, label: "Bein VR" }, blockedBy: [] },
+        { id: "leg3", kind:"leg", name: "Bein hinten links", icon: "🦵", sub: "Teil", home: { x: 58, y: 62, w: 14, h: 26, r: 4, label: "Bein HL" }, blockedBy: [] },
+        { id: "leg4", kind:"leg", name: "Bein hinten rechts", icon: "🦵", sub: "Teil", home: { x: 76, y: 66, w: 14, h: 26, r: 4, label: "Bein HR" }, blockedBy: [] },
+        { id: "charger_box", kind:"charger_box", name: "Karton Ladegerät", icon: "📦", sub: "Verpackt", home: { x: 6, y: 42, w: 22, h: 16, r: 4, label: "Ladegerät" }, blockedBy: [] },
+        { id: "manual", name: "Montageanleitung", icon: "📄", sub: "Anleitung", home: { x: 78, y: 42, w: 16, h: 18, r: 4, label: "Anleitung" }, blockedBy: [], special: "manual" }
+      ];
+    }
+
+    const ROBOT_ELEC_RECIPES = (() => {
+      const r = [];
+      // charger box opened with cutter -> charger + batteries
+      r.push({ a: "charger_box", b: null, tool: "cutter", result: { kind: "charger", name: "Ladegerät", icon: "🔌", sub: "Gerät" }, spawn: [{ kind: "batteries", name: "Akkus", icon: "🔋", sub: "Energie" }], msg: "Karton geöffnet – Ladegerät und Akkus sind da." });
+
+      const kindOf = (l,h,t) => (l===4&&h&&t) ? "robot_dog_elec" : `rbe_l${l}_h${h?1:0}_t${t?1:0}`;
+      const nameOf = (l,h,t) => {
+        if (l===4&&h&&t) return "Roboterhund Elektro (ohne Akku)";
+        const parts = [];
+        if (h) parts.push("Kopf");
+        if (t) parts.push("Schwanz");
+        if (l>0) parts.push(l===4?"4 Beine":(l+" Bein"+(l>1?"e":"")));
+        return "Körper" + (parts.length ? " + " + parts.join(" + ") : "");
+      };
+      const iconOf = (l,h,t) => (l===4&&h&&t) ? "🐕" : "🤖";
+      const add = (a,b,c,resL,resH,resT,msg) => {
+        r.push({a,b,c,tool:"any", result:{kind:kindOf(resL,resH,resT), name:nameOf(resL,resH,resT), icon:iconOf(resL,resH,resT), sub:"Zwischenschritt"}, msg});
+      };
+      add("body","leg",null,1,0,0,"Bein eingesteckt.");
+      add("body","head",null,0,1,0,"Kopf aufgesteckt.");
+      add("body","tail",null,0,0,1,"Schwanz eingesteckt.");
+      add("body","head","tail",0,1,1,"Kopf und Schwanz montiert.");
+      add("body","head","leg",1,1,0,"Kopf und Bein montiert.");
+      add("body","tail","leg",1,0,1,"Schwanz und Bein montiert.");
+      add("body","leg","leg",2,0,0,"Zwei Beine eingesteckt.");
+      for (let l=0;l<=4;l++) for (let h=0;h<=1;h++) for (let t=0;t<=1;t++) {
+        if (l===0&&h===0&&t===0) continue;
+        if (l===4&&h===1&&t===1) continue;
+        const k = kindOf(l,h,t);
+        if (l<4) add(k,"leg",null,l+1,h,t,"Bein eingesteckt.");
+        if (!h) add(k,"head",null,l,1,t,"Kopf aufgesteckt.");
+        if (!t) add(k,"tail",null,l,h,1,"Schwanz eingesteckt.");
+        if (l<4 && !h) add(k,"leg","head",l+1,1,t,"Bein und Kopf montiert.");
+        if (l<4 && !t) add(k,"leg","tail",l+1,h,1,"Bein und Schwanz montiert.");
+        if (!h && !t) add(k,"head","tail",l,1,1,"Kopf und Schwanz montiert.");
+        if (l<=2) add(k,"leg","leg",l+2,h,t,"Zwei Beine eingesteckt.");
+      }
+      // charging flow
+      r.push({ a:"batteries", b:"charger", tool:"any", result:{kind:"charger_loaded", name:"Ladegerät mit Akkus", icon:"🔋", sub:"Zwischenschritt"}, msg:"Akkus ins Ladegerät eingelegt." });
+      r.push({ a:"charger_loaded", b:null, tool:"steckdose", result:{kind:"batteries_charged", name:"Geladene Akkus", icon:"🔋", sub:"Geladen"}, msg:"Ladegerät war am Strom – Akkus sind geladen!" });
+      r.push({ a:"robot_dog_elec", b:"batteries_charged", tool:"any", result:{kind:"robot_dog_elec_ready", name:"Roboterhund Elektro läuft!", icon:"🐕", sub:"Fertig!"}, msg:"Akkus eingesetzt – Roboterhund Elektro läuft los!" });
+      return r;
+    })();
+
+    const ROBOT_ELEC_PART_ICONS = {
+      body: ROBOT_PART_ICONS.body,
+      head: ROBOT_PART_ICONS.head,
+      tail: ROBOT_PART_ICONS.tail,
+      leg: ROBOT_PART_ICONS.leg,
+      charger_box: `<svg viewBox="0 0 64 64" width="44" height="40" aria-hidden="true"><path d="M12 14h40l6 10v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V24z" fill="#d8c8a8" stroke="#8a7a5a" stroke-width="2"/><path d="M12 14l4 10h32l4-10" fill="#cdb890" stroke="#8a7a5a" stroke-width="1.5"/><text x="32" y="42" text-anchor="middle" font-size="7" fill="#666" font-family="Segoe UI,sans-serif">LADEGERÄT</text></svg>`,
+      charger: `<svg viewBox="0 0 64 64" width="44" height="40" aria-hidden="true"><rect x="14" y="18" width="36" height="24" rx="4" fill="#444" stroke="#222" stroke-width="2"/><rect x="20" y="24" width="10" height="12" rx="2" fill="#222" stroke="#7fd0ff" stroke-width="1.2"/><rect x="34" y="24" width="10" height="12" rx="2" fill="#222" stroke="#7fd0ff" stroke-width="1.2"/><path d="M32 42 L32 52 M26 52 L38 52" stroke="#888" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      batteries: `<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect x="14" y="20" width="14" height="28" rx="3" fill="#4a8a3a" stroke="#2d5a22" stroke-width="1.8"/><rect x="36" y="20" width="14" height="28" rx="3" fill="#4a8a3a" stroke="#2d5a22" stroke-width="1.8"/><rect x="18" y="16" width="6" height="4" rx="1" fill="#bbb"/><rect x="40" y="16" width="6" height="4" rx="1" fill="#bbb"/><text x="21" y="38" text-anchor="middle" font-size="8" fill="#d8f0d0" font-weight="700">+</text><text x="43" y="38" text-anchor="middle" font-size="8" fill="#d8f0d0" font-weight="700">+</text></svg>`,
+      charger_loaded: `<svg viewBox="0 0 64 64" width="48" height="42" aria-hidden="true"><rect x="12" y="20" width="40" height="24" rx="4" fill="#444" stroke="#222" stroke-width="2"/><rect x="18" y="24" width="10" height="14" rx="2" fill="#4a8a3a" stroke="#7fd0ff" stroke-width="1.2"/><rect x="32" y="24" width="10" height="14" rx="2" fill="#4a8a3a" stroke="#7fd0ff" stroke-width="1.2"/><path d="M32 44 L32 54 M26 54 L38 54" stroke="#888" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      batteries_charged: `<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><rect x="14" y="20" width="14" height="28" rx="3" fill="#4a8a3a" stroke="#2d5a22" stroke-width="1.8"/><rect x="36" y="20" width="14" height="28" rx="3" fill="#4a8a3a" stroke="#2d5a22" stroke-width="1.8"/><rect x="18" y="16" width="6" height="4" rx="1" fill="#bbb"/><rect x="40" y="16" width="6" height="4" rx="1" fill="#bbb"/><polygon points="23,26 19,35 23,35 20,42 27,33 23,33" fill="#ffe86a"/><polygon points="45,26 41,35 45,35 42,42 49,33 45,33" fill="#ffe86a"/></svg>`,
+      robot_dog_elec: ROBOT_PART_ICONS.robot_dog,
+      robot_dog_elec_ready: ROBOT_PART_ICONS.robot_dog_ready
+    };
+
     const CHAIR_RECIPES = RECIPES;
     const CHAIR_TOTAL = CHAIR_RECIPES.length;
     const CHAIR_PART_ICONS = PART_ICONS;
@@ -1339,6 +1417,24 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
           '6. Mit der Steckdose einschalten'
         ],
         manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild von der fertigen Stereoanlage"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><rect x="18" y="96" width="28" height="74" rx="5" fill="#3a2f2a" stroke="#2a1f1a" stroke-width="2"/><circle cx="32" cy="118" r="8" fill="#555" stroke="#777" stroke-width="1.5"/><circle cx="32" cy="148" r="12" fill="#555" stroke="#777" stroke-width="1.5"/><circle cx="32" cy="148" r="4" fill="#777"/><rect x="174" y="96" width="28" height="74" rx="5" fill="#3a2f2a" stroke="#2a1f1a" stroke-width="2"/><circle cx="188" cy="118" r="8" fill="#555" stroke="#777" stroke-width="1.5"/><circle cx="188" cy="148" r="12" fill="#555" stroke="#777" stroke-width="1.5"/><circle cx="188" cy="148" r="4" fill="#777"/><rect x="58" y="122" width="104" height="44" rx="5" fill="#3a3a3a" stroke="#222" stroke-width="2.5"/><circle cx="84" cy="144" r="14" fill="#555" stroke="#777" stroke-width="2"/><circle cx="84" cy="144" r="4" fill="#888"/><rect x="118" y="132" width="30" height="8" rx="2" fill="#7fd0ff"/><rect x="118" y="148" width="12" height="10" rx="2" fill="#888"/><rect x="136" y="148" width="12" height="10" rx="2" fill="#888"/><rect x="58" y="84" width="50" height="34" rx="4" fill="#d8c8a8" stroke="#8a7a5a" stroke-width="2"/><circle cx="82" cy="101" r="12" fill="#333" stroke="#111" stroke-width="1.5"/><circle cx="82" cy="101" r="3" fill="#caa"/><line x1="100" y1="90" x2="90" y2="98" stroke="#888" stroke-width="2.5" stroke-linecap="round"/><rect x="112" y="84" width="50" height="34" rx="4" fill="#4a4a4a" stroke="#222" stroke-width="2"/><rect x="120" y="96" width="20" height="6" rx="2" fill="#88d7ff"/><circle cx="150" cy="101" r="8" fill="#666" stroke="#888" stroke-width="1.5"/><circle cx="150" cy="101" r="2" fill="#aaa"/><path d="M110 166 C120 182, 150 182, 170 190" fill="none" stroke="#444" stroke-width="3"/><text x="110" y="194" text-anchor="middle" font-size="11" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertige Stereoanlage</text></svg>'
+      },
+      robot_elec: {
+        id: 'robot_elec',
+        name: 'Roboterhund Elektro',
+        makeItems: makeRobotElecItems,
+        recipes: ROBOT_ELEC_RECIPES,
+        total: ROBOT_ELEC_RECIPES.length,
+        icons: ROBOT_ELEC_PART_ICONS,
+        manualParts: [
+          '1× Hundekörper, 1× Hundekopf, 1× Schwanz, 4× Beine',
+          '1× Karton Ladegerät (darin: Ladegerät + Akkus)',
+          '1. Hund zusammenstecken (Reihenfolge egal, ohne Werkzeug)',
+          '2. Karton Ladegerät mit Cutter öffnen',
+          '3. Akkus ins Ladegerät legen',
+          '4. Ladegerät mit Akkus an die Steckdose anschließen',
+          '5. Geladene Akkus in den Roboterhund einsetzen (ohne Werkzeug)'
+        ],
+        manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild vom fertigen Roboterhund Elektro"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><path d="M58 108 Q40 88 46 70" fill="none" stroke="#2a2a2a" stroke-width="7" stroke-linecap="round"/><circle cx="46" cy="70" r="6" fill="#3a3a3a" stroke="#555" stroke-width="1"/><circle cx="40" cy="78" r="5" fill="#2f2f2f" stroke="#555" stroke-width="1"/><rect x="58" y="96" width="92" height="46" rx="16" fill="#2f2f2f" stroke="#555" stroke-width="2.5"/><g fill="#3b3b3b" stroke="#5a5a5a" stroke-width="0.8"><circle cx="68" cy="96" r="7"/><circle cx="84" cy="93" r="7.5"/><circle cx="100" cy="93" r="7.5"/><circle cx="116" cy="94" r="7"/><circle cx="132" cy="96" r="7"/><circle cx="146" cy="104" r="6.5"/><circle cx="60" cy="110" r="6"/><circle cx="70" cy="142" r="6"/><circle cx="88" cy="144" r="6.5"/><circle cx="106" cy="144" r="6.5"/><circle cx="124" cy="143" r="6"/><circle cx="140" cy="140" r="6"/></g><rect x="132" y="74" width="44" height="34" rx="14" fill="#2f2f2f" stroke="#555" stroke-width="2.5"/><g fill="#3b3b3b" stroke="#5a5a5a" stroke-width="0.8"><circle cx="138" cy="74" r="6.5"/><circle cx="152" cy="72" r="7"/><circle cx="166" cy="74" r="6.5"/><circle cx="174" cy="84" r="6"/><circle cx="174" cy="98" r="5.5"/></g><path d="M140 74 C136 62 144 52 150 62 Z" fill="#2a2a2a" stroke="#555" stroke-width="1.5"/><path d="M160 72 C166 58 176 62 170 74 Z" fill="#2a2a2a" stroke="#555" stroke-width="1.5"/><rect x="170" y="86" width="18" height="14" rx="5" fill="#4a4a4a" stroke="#666" stroke-width="1.5"/><circle cx="156" cy="86" r="4.5" fill="#fff"/><circle cx="157.5" cy="86.2" r="2.2" fill="#111"/><circle cx="186" cy="92" r="2.8" fill="#111"/><rect x="72" y="138" width="10" height="28" rx="4" fill="#7a7a7a" stroke="#555" stroke-width="2"/><rect x="94" y="138" width="10" height="28" rx="4" fill="#7a7a7a" stroke="#555" stroke-width="2"/><rect x="118" y="138" width="10" height="28" rx="4" fill="#7a7a7a" stroke="#555" stroke-width="2"/><rect x="140" y="138" width="10" height="28" rx="4" fill="#7a7a7a" stroke="#555" stroke-width="2"/><circle cx="112" cy="118" r="10" fill="#555" stroke="#777" stroke-width="2"/><rect x="106" y="112" width="12" height="12" rx="2" fill="#4a8a3a" stroke="#2d5a22" stroke-width="1.2"/><text x="112" y="121" text-anchor="middle" font-size="8" fill="#d8f0d0" font-weight="700">+</text><text x="110" y="188" text-anchor="middle" font-size="11" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertiger Roboterhund Elektro</text></svg>'
       }
     };
     let activeLevelId = 'chair';
@@ -1581,6 +1677,14 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
           kind: single.result.kind
         };
         state.table[i1] = newItem;
+        if (single.spawn && single.spawn.length) {
+          for (const sp of single.spawn) {
+            const extra = { id: "asm_"+sp.kind+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6), name: sp.name, icon: sp.icon, sub: sp.sub, kind: sp.kind };
+            const empty = state.table.findIndex((s,idx) => s===null && idx!==i1);
+            if (empty !== -1) state.table[empty] = extra;
+            else state.boxItems.push({ ...extra, home: {x:10+Math.random()*30,y:10+Math.random()*30,w:18,h:18,r:4,label:sp.name}, blockedBy:[] });
+          }
+        }
         state.selectedSlots = [];
         state.stepsDone++;
         if (single.result.sub === "Fertig!") {
@@ -1999,6 +2103,11 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
         document.getElementById("selectOverlay").classList.remove("show");
         try { applyLevel("stereo"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
       });
+
+      document.getElementById("selectRobotElec").addEventListener("click", () => {
+        document.getElementById("selectOverlay").classList.remove("show");
+        try { applyLevel("robot_elec"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
+      });
     }
 
     function playBark() {
@@ -2052,7 +2161,7 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       const item = state.finalItem;
       const icon = item ? iconFor(item) : "";
       const name = item ? escapeHtml(item.name) : "Fertig!";
-      if (item && item.kind === "robot_dog_ready") { playBark(); }
+      if (item && (item.kind === "robot_dog_ready" || item.kind === "robot_dog_elec_ready")) { playBark(); }
       if (item && item.kind === "stereo_on") { playStereoMusic(); }
       el.innerHTML = '<div class="big-item">' + icon + '</div><div class="done-label">🎉 ' + name + '</div><button id="closeCelebBtn" style="margin-top:14px;background:#7a4a22;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.2);z-index:5;">Schließen</button>';
       const colors = ["#ffcc33","#ff6b6b","#7bd88f","#6ec6ff","#ff9fd3","#fff176","#c792ea","#ff8a65"];
