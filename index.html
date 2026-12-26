@@ -1005,10 +1005,10 @@
       return [
         { id: "body",    kind:"body",   name: "Körper", icon: "🤖", sub: "Roboterteil", home: { x: 30, y: 30, w: 36, h: 24, r: 6, label: "Körper" }, blockedBy: [] },
         { id: "head",    kind:"head",   name: "Kopf", icon: "🤖", sub: "Roboterteil", home: { x: 70, y: 14, w: 20, h: 18, r: 6, label: "Kopf" }, blockedBy: [] },
-        { id: "leg1",    kind:"leg",    name: "Bein 1", icon: "🦿", sub: "Roboterteil", home: { x: 8, y: 58, w: 10, h: 24, r: 4, label: "Bein 1" }, blockedBy: [] },
-        { id: "leg2",    kind:"leg",    name: "Bein 2", icon: "🦿", sub: "Roboterteil", home: { x: 22, y: 58, w: 10, h: 24, r: 4, label: "Bein 2" }, blockedBy: [] },
-        { id: "leg3",    kind:"leg",    name: "Bein 3", icon: "🦿", sub: "Roboterteil", home: { x: 36, y: 58, w: 10, h: 24, r: 4, label: "Bein 3" }, blockedBy: [] },
-        { id: "leg4",    kind:"leg",    name: "Bein 4", icon: "🦿", sub: "Roboterteil", home: { x: 50, y: 58, w: 10, h: 24, r: 4, label: "Bein 4" }, blockedBy: [] },
+        { id: "leg1",    kind:"leg",    name: "Bein 1", icon: "🦿", sub: "Roboterteil", home: { x: 10, y: 62, w: 10, h: 24, r: 4, label: "Bein 1" }, blockedBy: ["leg2","leg3","leg4"] },
+        { id: "leg2",    kind:"leg",    name: "Bein 2", icon: "🦿", sub: "Roboterteil", home: { x: 12, y: 56, w: 10, h: 24, r: 4, label: "Bein 2" }, blockedBy: ["leg3","leg4"] },
+        { id: "leg3",    kind:"leg",    name: "Bein 3", icon: "🦿", sub: "Roboterteil", home: { x: 14, y: 50, w: 10, h: 24, r: 4, label: "Bein 3" }, blockedBy: ["leg4"] },
+        { id: "leg4",    kind:"leg",    name: "Bein 4", icon: "🦿", sub: "Roboterteil", home: { x: 16, y: 44, w: 10, h: 24, r: 4, label: "Bein 4" }, blockedBy: [] },
         { id: "tail",    kind:"tail",   name: "Schwanz", icon: "〰️", sub: "Roboterteil", home: { x: 10, y: 18, w: 16, h: 10, r: 5, label: "Schwanz" }, blockedBy: [] },
         { id: "key_packed", kind:"key_packed", name: "Tüte mit Aufziehschlüssel", icon: "📦", sub: "Verpackt", home: { x: 70, y: 60, w: 16, h: 14, r: 6, label: "Tüte" }, blockedBy: [] },
         { id: "manual",  name: "Montageanleitung", icon: "📄", sub: "Anleitung", home: { x: 74, y: 40, w: 16, h: 16, r: 4, label: "Anleitung" }, blockedBy: [], special: "manual" }
