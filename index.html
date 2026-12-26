@@ -1091,6 +1091,8 @@
         { id: "spk_cable2", kind:"spk_cable", name: "Boxenkabel 2", icon: "〰️", sub: "Kabel", home: { x: 72, y: 58, w: 16, h: 10, r: 5, label: "Kabel 2" }, blockedBy: ["speaker2"] },
         { id: "conn1", kind:"conn_cable", name: "Verbindungskabel 1", icon: "〰️", sub: "Kabel", home: { x: 28, y: 58, w: 18, h: 10, r: 5, label: "Verb. 1" }, blockedBy: [] },
         { id: "conn2", kind:"conn_cable", name: "Verbindungskabel 2", icon: "〰️", sub: "Kabel", home: { x: 50, y: 58, w: 18, h: 10, r: 5, label: "Verb. 2" }, blockedBy: [] },
+        { id: "clamps1_packed", kind:"clamps_packed", name: "Tüte Klemmen 1", icon: "📦", sub: "Verpackt", home: { x: 24, y: 44, w: 12, h: 10, r: 5, label: "Klemmen 1" }, blockedBy: [] },
+        { id: "clamps2_packed", kind:"clamps_packed", name: "Tüte Klemmen 2", icon: "📦", sub: "Verpackt", home: { x: 62, y: 44, w: 12, h: 10, r: 5, label: "Klemmen 2" }, blockedBy: [] },
         { id: "power_cable", kind:"power_cable", name: "Stromkabel", icon: "🔌", sub: "Kabel", home: { x: 34, y: 74, w: 20, h: 10, r: 5, label: "Strom" }, blockedBy: [] },
         { id: "screws_packed", kind:"screws_packed", name: "Schraubenpäckchen", icon: "📦", sub: "Verpackt", home: { x: 58, y: 72, w: 14, h: 12, r: 6, label: "Schrauben" }, blockedBy: ["power_cable"] },
         { id: "manual", name: "Montageanleitung", icon: "📄", sub: "Anleitung", home: { x: 76, y: 72, w: 16, h: 18, r: 4, label: "Anleitung" }, blockedBy: [], special: "manual" }
@@ -1099,10 +1101,11 @@
 
     const STEREO_RECIPES = [
       { a: "screws_packed", b: null, tool: "schere", result: { kind: "screws", name: "Schrauben", icon: "🔩", sub: "Kleinteile" }, msg: "Schraubenpäckchen aufgeschnitten." },
+      { a: "clamps_packed", b: null, tool: "schere", result: { kind: "clamps", name: "Klemmen", icon: "🧷", sub: "Kleinteile" }, msg: "Tüte geöffnet – Klemmen sind bereit." },
 
-      { a: "speaker", b: "spk_cable", tool: "any", result: { kind: "speaker_wired", name: "Box mit Kabel", icon: "🔊", sub: "Zwischenschritt" }, msg: "Boxenkabel an der Box mit Klemmen gesteckt." },
-      { a: "amp", b: "speaker_wired", tool: "any", result: { kind: "amp_1", name: "Verstärker + 1 Box", icon: "📻", sub: "Zwischenschritt" }, msg: "Erste Box am Verstärker angeklemmt (gesteckt)." },
-      { a: "amp_1", b: "speaker_wired", tool: "any", result: { kind: "amp_speakers", name: "Verstärker + Boxen", icon: "📻", sub: "Zwischenschritt" }, msg: "Zweite Box am Verstärker angeklemmt (gesteckt)." },
+      { a: "speaker", b: "spk_cable", c: "clamps", tool: "any", result: { kind: "speaker_wired", name: "Box mit Kabel", icon: "🔊", sub: "Zwischenschritt" }, msg: "Boxenkabel mit Klemmen an der Box gesteckt." },
+      { a: "amp", b: "speaker_wired", tool: "any", result: { kind: "amp_1", name: "Verstärker + 1 Box", icon: "📻", sub: "Zwischenschritt" }, msg: "Erste Box am Verstärker angeschlossen." },
+      { a: "amp_1", b: "speaker_wired", tool: "any", result: { kind: "amp_speakers", name: "Verstärker + Boxen", icon: "📻", sub: "Zwischenschritt" }, msg: "Zweite Box am Verstärker angeschlossen." },
 
       { a: "amp_speakers", b: "turntable", c: "conn_cable", tool: "any", result: { kind: "amp_speakers_tt", name: "Anlage mit Plattenspieler", icon: "📻", sub: "Zwischenschritt" }, msg: "Plattenspieler mit Verbindungskabel am Verstärker verbunden." },
       { a: "amp_speakers", b: "cdplayer", c: "conn_cable", tool: "any", result: { kind: "amp_speakers_cd", name: "Anlage mit CD-Player", icon: "📻", sub: "Zwischenschritt" }, msg: "CD-Player mit Verbindungskabel am Verstärker verbunden." },
@@ -1120,6 +1123,8 @@
       speaker: `<svg viewBox="0 0 64 64" width="34" height="48" aria-hidden="true"><rect x="16" y="8" width="32" height="48" rx="4" fill="#3a2f2a" stroke="#2a1f1a" stroke-width="2"/><circle cx="32" cy="24" r="6" fill="#555" stroke="#777" stroke-width="1.5"/><circle cx="32" cy="42" r="9" fill="#555" stroke="#777" stroke-width="1.5"/><circle cx="32" cy="42" r="3" fill="#777"/></svg>`,
       spk_cable: `<svg viewBox="0 0 64 64" width="44" height="32" aria-hidden="true"><path d="M10 32 C18 10, 30 54, 40 28 S54 20, 56 32" fill="none" stroke="#cc3333" stroke-width="3" stroke-linecap="round"/><path d="M10 38 C18 16, 30 60, 40 34 S54 26, 56 38" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/></svg>`,
       conn_cable: `<svg viewBox="0 0 64 64" width="44" height="32" aria-hidden="true"><path d="M8 30 C18 12, 30 50, 42 28 S54 20, 58 30" fill="none" stroke="#2a86c8" stroke-width="3" stroke-linecap="round"/><circle cx="8" cy="30" r="2.5" fill="#ddd" stroke="#999" stroke-width="1"/><circle cx="58" cy="30" r="2.5" fill="#ddd" stroke="#999" stroke-width="1"/></svg>`,
+      clamps_packed: `<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><path d="M18 14h28l6 10v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V24z" fill="#e7e0d2" stroke="#9a8f77" stroke-width="2"/><path d="M18 14l4 10h20l4-10" fill="#d8ccb5" stroke="#9a8f77" stroke-width="1.5"/><text x="32" y="40" text-anchor="middle" font-size="7" fill="#666" font-family="Segoe UI,sans-serif">KLEMMEN</text></svg>`,
+      clamps: `<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><rect x="14" y="20" width="10" height="24" rx="2" fill="#d44" stroke="#a22" stroke-width="1.5"/><rect x="40" y="20" width="10" height="24" rx="2" fill="#444" stroke="#222" stroke-width="1.5"/><rect x="24" y="26" width="16" height="4" rx="1" fill="#bbb" stroke="#888" stroke-width="1"/></svg>`,
       power_cable: `<svg viewBox="0 0 64 64" width="44" height="32" aria-hidden="true"><path d="M8 36 C20 10, 36 54, 50 28" fill="none" stroke="#444" stroke-width="3.5" stroke-linecap="round"/><rect x="46" y="18" width="10" height="12" rx="2" fill="#ddd" stroke="#999" stroke-width="1.5"/><line x1="49" y1="18" x2="49" y2="14" stroke="#999" stroke-width="1.5"/><line x1="53" y1="18" x2="53" y2="14" stroke="#999" stroke-width="1.5"/></svg>`,
       screws_packed: `<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><path d="M18 14h28l6 10v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V24z" fill="#e7e0d2" stroke="#9a8f77" stroke-width="2"/><path d="M18 14l4 10h20l4-10" fill="#d8ccb5" stroke="#9a8f77" stroke-width="1.5"/><text x="32" y="40" text-anchor="middle" font-size="7" fill="#666" font-family="Segoe UI,sans-serif">SCHRAUBEN</text></svg>`,
       screws: `<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><g fill="#b9b9bf" stroke="#777" stroke-width="1"><rect x="18" y="18" width="5" height="10" rx="1"/><rect x="30" y="18" width="5" height="10" rx="1"/><rect x="42" y="18" width="5" height="10" rx="1"/></g></svg>`,
@@ -1227,10 +1232,10 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
         total: STEREO_RECIPES.length,
         icons: STEREO_PART_ICONS,
         manualParts: [
-          '1× Verstärker, 1× Plattenspieler, 1× CD-Player, 2× Boxen, 2× Boxenkabel, 2× Verbindungskabel, 1× Stromkabel, 1× Schraubenpäckchen',
-          '1. Schraubenpäckchen mit Schere öffnen',
-          '2. Box + Boxenkabel verbinden (Klemmen stecken) – 2×',
-          '3. Kabel-Boxen am Verstärker anklemmen (stecken) – 2×',
+          '1× Verstärker, 1× Plattenspieler, 1× CD-Player, 2× Boxen, 2× Boxenkabel, 2× Verbindungskabel, 2× Tüte Klemmen, 1× Stromkabel, 1× Schraubenpäckchen',
+          '1. Schraubenpäckchen und Klemmen-Tüten mit Schere öffnen',
+          '2. Box + Boxenkabel + Klemmen kombinieren (stecken) – 2×',
+          '3. Kabel-Boxen am Verstärker anschließen – 2×',
           '4. Plattenspieler und CD-Player je mit Verbindungskabel am Verstärker verbinden (ohne Werkzeug, Reihenfolge egal)',
           '5. Stromkabel + Schrauben mit Schraubenzieher am Verstärker befestigen',
           '6. Mit der Steckdose einschalten'
