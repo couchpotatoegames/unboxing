@@ -379,8 +379,7 @@
       <section class="panel carton-panel">
         <div class="panel-head">
           <h2>Karton</h2>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <div class="park-slot empty" id="parkSlot" title="Parkplatz für 1 Teil"><span class="park-label">P</span></div>
+          <div id="parkWrap" style="display:none;gap:6px;align-items:center;">
             <button class="btn" id="parkBtn" type="button" style="padding:4px 8px;font-size:0.76rem;min-height:32px;">Parken</button>
           </div>
         </div>
@@ -1855,16 +1854,27 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
     }
 
     function renderPark() {
-      const el = document.getElementById('parkSlot');
-      if (!el) return;
+      const wrap = document.getElementById('parkWrap');
+      const btn = document.getElementById('parkBtn');
+      if (!wrap || !btn) return;
+      const show = (activeLevelId === 'stereo');
+      wrap.style.display = show ? 'flex' : 'none';
+      if (!show) return;
       const item = state.parked;
-      el.className = 'park-slot' + (item ? ' filled' : ' empty');
       if (item) {
-        el.innerHTML = '<div class="icon">' + iconFor(item) + '</div>';
-        el.title = 'Geparkt: ' + item.name + ' (klicken zum Zurückholen)';
+        btn.textContent = '↩ ' + item.name;
+        btn.title = 'Geparktes Teil zurück auf die Werkbank';
+        btn.style.maxWidth = '220px';
+        btn.style.overflow = 'hidden';
+        btn.style.textOverflow = 'ellipsis';
+        btn.style.whiteSpace = 'nowrap';
       } else {
-        el.innerHTML = '<span class="park-label">P</span>';
-        el.title = 'Parkplatz für 1 Teil';
+        btn.textContent = 'Parken';
+        btn.title = 'Ausgewähltes Teil parken';
+        btn.style.maxWidth = '';
+        btn.style.overflow = '';
+        btn.style.textOverflow = '';
+        btn.style.whiteSpace = '';
       }
     }
 
@@ -1937,9 +1947,10 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
 
       document.getElementById("combineBtn").addEventListener("click", tryCombine);
       const parkBtn = document.getElementById("parkBtn");
-      if (parkBtn) parkBtn.addEventListener("click", parkSelected);
-      const parkSlot = document.getElementById("parkSlot");
-      if (parkSlot) parkSlot.addEventListener("click", unparkToTable);
+      if (parkBtn) parkBtn.addEventListener("click", () => {
+        if (state.parked) unparkToTable();
+        else parkSelected();
+      });
       document.getElementById("resetBtn").addEventListener("click", resetGame);
 
 
