@@ -556,8 +556,13 @@
         <button class="select-card" id="selectGrill">
           <h4>🔥 Grill</h4>
           <p>Feuerschale, Beine, Windschutz, Rost – dann Kohle und Feuer.</p>
-        
           <div class="hs-line" data-hs="grill" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
+        </button>
+
+        <button class="select-card" id="selectFSM">
+          <h4>🍝 Spaghettimonster</h4>
+          <p>Sockel, Fleischbällchen, Augenstiele und Nudelarme – einfach zusammenstecken.</p>
+          <div class="hs-line" data-hs="fsm" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
       </div>
       <p class="small" style="margin:10px 0 0;">Tipp: Die Zeit startet erst beim Öffnen des Pakets.</p>
@@ -1432,6 +1437,58 @@
       grill_done: `<svg viewBox="0 0 64 64" width="58" height="56" aria-hidden="true"><style>@keyframes flameG{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(1.15) translateY(-2px)}}.flg{transform-origin:32px 30px;animation:flameG .5s ease-in-out infinite}</style><g class="flg"><path d="M26 30 Q24 22 32 14 Q40 22 38 30 Q36 26 32 24 Q28 26 26 30 Z" fill="#ff8a3a"/><path d="M29 30 Q28 26 32 20 Q36 26 35 30 Q34 28 32 27 Q30 28 29 30 Z" fill="#ffd36a"/></g><path d="M18 10 Q32 2 46 10 L46 20 L18 20 Z" fill="#cfd6dd" opacity="0.45" stroke="#888" stroke-width="1.5"/><rect x="18" y="14" width="28" height="6" rx="2" fill="none" stroke="#888" stroke-width="1.2"/><path d="M16 24h32l-5 14a5 5 0 0 1-5 3H26a5 5 0 0 1-5-3z" fill="#555" stroke="#333" stroke-width="2"/><ellipse cx="26" cy="35" rx="5" ry="3" fill="#333"/><ellipse cx="36" cy="34" rx="6" ry="3.5" fill="#222"/><rect x="14" y="21" width="36" height="5" rx="2" fill="#666" stroke="#333" stroke-width="1.2"/><rect x="18" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="30" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/><rect x="42" y="41" width="5" height="16" rx="2" fill="#777" stroke="#444" stroke-width="1.2"/></svg>`
     };
 
+
+    function makeFSMItems() {
+      return [
+        { id: "base", kind:"fsm_base", name: "Sockel", icon: "🪵", sub: "Teil", home: { x: 30, y: 66, w: 40, h: 16, r: 4, label: "Sockel" }, blockedBy: [] },
+        { id: "body", kind:"fsm_body", name: "Fleischbällchen-Körper", icon: "🟤", sub: "Teil", home: { x: 30, y: 38, w: 34, h: 24, r: 8, label: "Körper" }, blockedBy: [] },
+        { id: "eye1", kind:"fsm_eye", name: "Augenstiel 1", icon: "👁️", sub: "Teil", home: { x: 10, y: 18, w: 14, h: 26, r: 4, label: "Auge 1" }, blockedBy: [] },
+        { id: "eye2", kind:"fsm_eye", name: "Augenstiel 2", icon: "👁️", sub: "Teil", home: { x: 76, y: 18, w: 14, h: 26, r: 4, label: "Auge 2" }, blockedBy: [] },
+        { id: "tent1", kind:"fsm_tent", name: "Nudelarm 1", icon: "🍝", sub: "Teil", home: { x: 8, y: 48, w: 18, h: 12, r: 4, label: "Nudel 1" }, blockedBy: [] },
+        { id: "tent2", kind:"fsm_tent", name: "Nudelarm 2", icon: "🍝", sub: "Teil", home: { x: 74, y: 48, w: 18, h: 12, r: 4, label: "Nudel 2" }, blockedBy: [] },
+        { id: "tent3", kind:"fsm_tent", name: "Nudelarm 3", icon: "🍝", sub: "Teil", home: { x: 10, y: 74, w: 18, h: 12, r: 4, label: "Nudel 3" }, blockedBy: [] },
+        { id: "tent4", kind:"fsm_tent", name: "Nudelarm 4", icon: "🍝", sub: "Teil", home: { x: 72, y: 74, w: 18, h: 12, r: 4, label: "Nudel 4" }, blockedBy: [] },
+        { id: "manual", name: "Montageanleitung", icon: "📄", sub: "Anleitung", home: { x: 44, y: 8, w: 16, h: 18, r: 4, label: "Anleitung" }, blockedBy: [], special: "manual" }
+      ];
+    }
+
+    const FSM_RECIPES = (() => {
+      const r = [];
+      // base + body
+      r.push({ a:"fsm_base", b:"fsm_body", tool:"any", result:{kind:"fsm_core", name:"Sockel + Fleischbällchen", icon:"🟤", sub:"Zwischenschritt"}, msg:"Körper auf den Sockel gesetzt." });
+      const kindOf = (eyes, tents) => (eyes===2 && tents===4) ? "fsm_done" : `fsm_e${eyes}_t${tents}`;
+      const nameOf = (eyes, tents) => {
+        if (eyes===2 && tents===4) return "Spaghettimonster-Modell";
+        const parts = [];
+        if (eyes>0) parts.push(eyes+" Auge"+(eyes>1?"n":""));
+        if (tents>0) parts.push(tents+" Nudelarm"+(tents>1?"e":""));
+        return "Monster (" + parts.join(" + ") + ")";
+      };
+      const res = (eyes,tents) => {
+        if (eyes===2 && tents===4) return {kind:"fsm_done", name:"Spaghettimonster-Modell fertig!", icon:"🍝", sub:"Fertig!"};
+        return {kind:kindOf(eyes,tents), name:nameOf(eyes,tents), icon:"🍝", sub:"Zwischenschritt"};
+      };
+      const add = (a,b,c,eyes,tents,msg) => r.push({a,b,c,tool:"any", result:res(eyes,tents), msg});
+      for (let e=0;e<=2;e++) for (let t=0;t<=4;t++) {
+        if (e===2 && t===4) continue;
+        const a = (e===0 && t===0) ? "fsm_core" : kindOf(e,t);
+        if (e<2) add(a,"fsm_eye",null,e+1,t,"Augenstiel angebracht.");
+        if (t<4) add(a,"fsm_tent",null,e,t+1,"Nudelarm angebracht.");
+        if (e<2 && t<4) add(a,"fsm_eye","fsm_tent",e+1,t+1,"Auge und Nudelarm angebracht.");
+        if (e===0) add(a,"fsm_eye","fsm_eye",2,t,"Beide Augenstiele angebracht.");
+        if (t<=2) add(a,"fsm_tent","fsm_tent",e,t+2,"Zwei Nudelarme angebracht.");
+      }
+      return r;
+    })();
+
+    const FSM_PART_ICONS = {
+      fsm_base: `<svg viewBox="0 0 64 64" width="54" height="36" aria-hidden="true"><ellipse cx="32" cy="44" rx="22" ry="8" fill="#c89a63" stroke="#8a5a2f" stroke-width="2"/><rect x="24" y="20" width="16" height="24" rx="4" fill="#b07a42" stroke="#8a5a2f" stroke-width="2"/></svg>`,
+      fsm_body: `<svg viewBox="0 0 64 64" width="52" height="48" aria-hidden="true"><circle cx="32" cy="34" r="18" fill="#8b4a2a" stroke="#5a2d18" stroke-width="2.5"/><circle cx="26" cy="28" r="3" fill="#a65a36" opacity="0.6"/><circle cx="38" cy="40" r="4" fill="#a65a36" opacity="0.5"/></svg>`,
+      fsm_eye: `<svg viewBox="0 0 64 64" width="34" height="52" aria-hidden="true"><line x1="32" y1="52" x2="32" y2="20" stroke="#e6d8a8" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="16" r="10" fill="#fff" stroke="#bbb" stroke-width="2"/><circle cx="35" cy="17" r="4" fill="#6b4a2a"/><circle cx="36.5" cy="15.5" r="1.5" fill="#111"/></svg>`,
+      fsm_tent: `<svg viewBox="0 0 64 64" width="52" height="36" aria-hidden="true"><path d="M6 30 C14 10, 24 50, 34 24 S54 10, 58 28" fill="none" stroke="#e8d38a" stroke-width="4" stroke-linecap="round"/><path d="M8 38 C16 18, 26 58, 36 32 S52 18, 58 36" fill="none" stroke="#d8c06a" stroke-width="3" stroke-linecap="round"/></svg>`,
+      fsm_core: `<svg viewBox="0 0 64 64" width="54" height="52" aria-hidden="true"><ellipse cx="32" cy="52" rx="20" ry="6" fill="#c89a63" stroke="#8a5a2f" stroke-width="2"/><rect x="26" y="36" width="12" height="16" rx="3" fill="#b07a42" stroke="#8a5a2f" stroke-width="1.5"/><circle cx="32" cy="26" r="16" fill="#8b4a2a" stroke="#5a2d18" stroke-width="2.5"/></svg>`,
+      fsm_done: `<svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true"><style>@keyframes wiggleFSM{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}.wfsm{transform-origin:32px 40px;animation:wiggleFSM .8s ease-in-out infinite}</style><g class="wfsm"><ellipse cx="32" cy="54" rx="20" ry="5" fill="#c89a63" stroke="#8a5a2f" stroke-width="1.8"/><rect x="27" y="40" width="10" height="14" rx="3" fill="#b07a42" stroke="#8a5a2f" stroke-width="1.2"/><circle cx="32" cy="30" r="15" fill="#8b4a2a" stroke="#5a2d18" stroke-width="2.2"/><line x1="26" y1="18" x2="20" y2="6" stroke="#e6d8a8" stroke-width="3" stroke-linecap="round"/><line x1="38" y1="18" x2="44" y2="6" stroke="#e6d8a8" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="5" r="5" fill="#fff" stroke="#bbb" stroke-width="1.2"/><circle cx="22" cy="5.5" r="2" fill="#6b4a2a"/><circle cx="44" cy="5" r="5" fill="#fff" stroke="#bbb" stroke-width="1.2"/><circle cx="42" cy="5.5" r="2" fill="#6b4a2a"/><path d="M18 30 C10 24, 8 34, 4 28" fill="none" stroke="#e8d38a" stroke-width="2.5" stroke-linecap="round"/><path d="M18 36 C10 38, 8 46, 4 44" fill="none" stroke="#d8c06a" stroke-width="2.5" stroke-linecap="round"/><path d="M46 30 C54 24, 58 34, 62 28" fill="none" stroke="#e8d38a" stroke-width="2.5" stroke-linecap="round"/><path d="M46 36 C54 40, 58 48, 62 46" fill="none" stroke="#d8c06a" stroke-width="2.5" stroke-linecap="round"/></g></svg>`
+    };
     const CHAIR_RECIPES = RECIPES;
     const CHAIR_TOTAL = CHAIR_RECIPES.length;
     const CHAIR_PART_ICONS = PART_ICONS;
@@ -1586,6 +1643,20 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
           '6. Mit dem Feuerzeug anzünden'
         ],
         manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild vom fertigen Grill"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><path d="M85 62 Q110 44 135 62 L135 78 L85 78 Z" fill="#cfd6dd" opacity="0.55" stroke="#888" stroke-width="2"/><rect x="88" y="70" width="44" height="10" rx="2" fill="none" stroke="#888" stroke-width="1.5"/><line x1="98" y1="70" x2="98" y2="80" stroke="#888" stroke-width="1"/><line x1="110" y1="70" x2="110" y2="80" stroke="#888" stroke-width="1"/><line x1="122" y1="70" x2="122" y2="80" stroke="#888" stroke-width="1"/><path d="M100 92 Q96 78 110 64 Q124 78 120 92 Q116 84 110 80 Q104 84 100 92 Z" fill="#ff8a3a"/><path d="M104 92 Q102 84 110 74 Q118 84 116 92 Q114 88 110 86 Q106 88 104 92 Z" fill="#ffd36a"/><path d="M70 96h80l-12 34a10 10 0 0 1-10 8H92a10 10 0 0 1-10-8z" fill="#555" stroke="#333" stroke-width="2.5"/><rect x="66" y="90" width="88" height="10" rx="3" fill="#666" stroke="#333" stroke-width="2"/><rect x="80" y="138" width="10" height="40" rx="3" fill="#777" stroke="#444" stroke-width="1.8"/><rect x="106" y="138" width="10" height="40" rx="3" fill="#777" stroke="#444" stroke-width="1.8"/><rect x="132" y="138" width="10" height="40" rx="3" fill="#777" stroke="#444" stroke-width="1.8"/><text x="110" y="192" text-anchor="middle" font-size="12" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertiger Grill</text></svg>'
+      },
+      fsm: {
+        id: 'fsm',
+        name: 'Spaghettimonster-Modell',
+        makeItems: makeFSMItems,
+        recipes: FSM_RECIPES,
+        total: FSM_RECIPES.length,
+        icons: FSM_PART_ICONS,
+        manualParts: [
+          '1× Sockel, 1× Fleischbällchen-Körper, 2× Augenstiele, 4× Nudelarme',
+          '1. Sockel + Fleischbällchen-Körper zusammensetzen',
+          '2. Augenstiele und Nudelarme anbringen (ohne Werkzeug, Reihenfolge egal)'
+        ],
+        manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild vom fertigen Spaghettimonster-Modell"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><ellipse cx="110" cy="156" rx="52" ry="12" fill="#c89a63" stroke="#8a5a2f" stroke-width="2.5"/><rect x="96" y="118" width="28" height="38" rx="6" fill="#b07a42" stroke="#8a5a2f" stroke-width="2"/><circle cx="110" cy="88" r="34" fill="#8b4a2a" stroke="#5a2d18" stroke-width="3"/><line x1="96" y1="58" x2="78" y2="28" stroke="#e6d8a8" stroke-width="6" stroke-linecap="round"/><line x1="124" y1="58" x2="142" y2="28" stroke="#e6d8a8" stroke-width="6" stroke-linecap="round"/><circle cx="76" cy="24" r="11" fill="#fff" stroke="#bbb" stroke-width="2"/><circle cx="80" cy="25" r="4.5" fill="#6b4a2a"/><circle cx="82" cy="23" r="1.8" fill="#111"/><circle cx="144" cy="24" r="11" fill="#fff" stroke="#bbb" stroke-width="2"/><circle cx="140" cy="25" r="4.5" fill="#6b4a2a"/><circle cx="138" cy="23" r="1.8" fill="#111"/><path d="M78 90 C52 78, 40 100, 24 92" fill="none" stroke="#e8d38a" stroke-width="5" stroke-linecap="round"/><path d="M78 104 C52 108, 44 128, 26 122" fill="none" stroke="#d8c06a" stroke-width="5" stroke-linecap="round"/><path d="M142 90 C168 78, 180 100, 196 92" fill="none" stroke="#e8d38a" stroke-width="5" stroke-linecap="round"/><path d="M142 104 C168 108, 176 128, 194 122" fill="none" stroke="#d8c06a" stroke-width="5" stroke-linecap="round"/><text x="110" y="190" text-anchor="middle" font-size="12" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertiges Spaghettimonster-Modell</text></svg>'
       }
     };
     let activeLevelId = 'chair';
@@ -2270,6 +2341,11 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       document.getElementById("selectGrill").addEventListener("click", () => {
         document.getElementById("selectOverlay").classList.remove("show");
         try { applyLevel("grill"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
+      });
+
+      document.getElementById("selectFSM").addEventListener("click", () => {
+        document.getElementById("selectOverlay").classList.remove("show");
+        try { applyLevel("fsm"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
       });
     }
 
