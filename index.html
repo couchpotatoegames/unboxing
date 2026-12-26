@@ -564,6 +564,12 @@
           <p>Sockel, Fleischbällchen, Augenstiele und Nudelarme – einfach zusammenstecken.</p>
           <div class="hs-line" data-hs="fsm" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
+
+        <button class="select-card" id="selectTRex">
+          <h4>🦖 T-Rex-Figur</h4>
+          <p>Körper, Kopf, Schwanz, Beine und Arme zusammenstecken.</p>
+          <div class="hs-line" data-hs="trex" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
+        </button>
       </div>
       <p class="small" style="margin:10px 0 0;">Tipp: Die Zeit startet erst beim Öffnen des Pakets.</p>
     </div>
@@ -1489,6 +1495,78 @@
       fsm_core: `<svg viewBox="0 0 64 64" width="54" height="52" aria-hidden="true"><ellipse cx="32" cy="52" rx="20" ry="6" fill="#c89a63" stroke="#8a5a2f" stroke-width="2"/><rect x="26" y="36" width="12" height="16" rx="3" fill="#b07a42" stroke="#8a5a2f" stroke-width="1.5"/><circle cx="32" cy="26" r="16" fill="#8b4a2a" stroke="#5a2d18" stroke-width="2.5"/></svg>`,
       fsm_done: `<svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true"><style>@keyframes wiggleFSM{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}.wfsm{transform-origin:32px 40px;animation:wiggleFSM .8s ease-in-out infinite}</style><g class="wfsm"><ellipse cx="32" cy="54" rx="20" ry="5" fill="#c89a63" stroke="#8a5a2f" stroke-width="1.8"/><rect x="27" y="40" width="10" height="14" rx="3" fill="#b07a42" stroke="#8a5a2f" stroke-width="1.2"/><circle cx="32" cy="30" r="15" fill="#8b4a2a" stroke="#5a2d18" stroke-width="2.2"/><line x1="26" y1="18" x2="20" y2="6" stroke="#e6d8a8" stroke-width="3" stroke-linecap="round"/><line x1="38" y1="18" x2="44" y2="6" stroke="#e6d8a8" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="5" r="5" fill="#fff" stroke="#bbb" stroke-width="1.2"/><circle cx="22" cy="5.5" r="2" fill="#6b4a2a"/><circle cx="44" cy="5" r="5" fill="#fff" stroke="#bbb" stroke-width="1.2"/><circle cx="42" cy="5.5" r="2" fill="#6b4a2a"/><path d="M18 30 C10 24, 8 34, 4 28" fill="none" stroke="#e8d38a" stroke-width="2.5" stroke-linecap="round"/><path d="M18 36 C10 38, 8 46, 4 44" fill="none" stroke="#d8c06a" stroke-width="2.5" stroke-linecap="round"/><path d="M46 30 C54 24, 58 34, 62 28" fill="none" stroke="#e8d38a" stroke-width="2.5" stroke-linecap="round"/><path d="M46 36 C54 40, 58 48, 62 46" fill="none" stroke="#d8c06a" stroke-width="2.5" stroke-linecap="round"/></g></svg>`
     };
+
+    function makeTRexItems() {
+      return [
+        { id: "body", kind:"trex_body", name: "T-Rex-Körper", icon: "🦖", sub: "Teil", home: { x: 30, y: 34, w: 40, h: 24, r: 4, label: "Körper" }, blockedBy: [] },
+        { id: "head", kind:"trex_head", name: "T-Rex-Kopf", icon: "🦖", sub: "Teil", home: { x: 64, y: 10, w: 28, h: 22, r: 4, label: "Kopf" }, blockedBy: [] },
+        { id: "tail", kind:"trex_tail", name: "Schwanz", icon: "🦎", sub: "Teil", home: { x: 6, y: 18, w: 26, h: 16, r: 4, label: "Schwanz" }, blockedBy: [] },
+        { id: "leg1", kind:"trex_leg", name: "Bein links", icon: "🦵", sub: "Teil", home: { x: 18, y: 64, w: 16, h: 28, r: 4, label: "Bein L" }, blockedBy: [] },
+        { id: "leg2", kind:"trex_leg", name: "Bein rechts", icon: "🦵", sub: "Teil", home: { x: 40, y: 66, w: 16, h: 28, r: 4, label: "Bein R" }, blockedBy: [] },
+        { id: "arm1", kind:"trex_arm", name: "Arm links", icon: "💪", sub: "Teil", home: { x: 10, y: 44, w: 14, h: 14, r: 4, label: "Arm L" }, blockedBy: [] },
+        { id: "arm2", kind:"trex_arm", name: "Arm rechts", icon: "💪", sub: "Teil", home: { x: 74, y: 44, w: 14, h: 14, r: 4, label: "Arm R" }, blockedBy: [] },
+        { id: "manual", name: "Montageanleitung", icon: "📄", sub: "Anleitung", home: { x: 76, y: 72, w: 16, h: 18, r: 4, label: "Anleitung" }, blockedBy: [], special: "manual" }
+      ];
+    }
+
+    const TREX_RECIPES = (() => {
+      const r = [];
+      const kindOf = (h,t,l,a) => (h&&t&&l===2&&a===2) ? "trex_done" : `trex_h${h?1:0}_t${t?1:0}_l${l}_a${a}`;
+      const nameOf = (h,t,l,a) => {
+        if (h&&t&&l===2&&a===2) return "T-Rex-Figur fertig!";
+        const parts = ["Körper"];
+        if (h) parts.push("Kopf");
+        if (t) parts.push("Schwanz");
+        if (l>0) parts.push(l+" Bein"+(l>1?"e":""));
+        if (a>0) parts.push(a+" Arm"+(a>1?"e":""));
+        return "T-Rex ("+parts.join(" + ")+")";
+      };
+      const res = (h,t,l,a) => {
+        if (h&&t&&l===2&&a===2) return {kind:"trex_done", name:"T-Rex-Figur fertig!", icon:"🦖", sub:"Fertig!"};
+        return {kind:kindOf(h,t,l,a), name:nameOf(h,t,l,a), icon:"🦖", sub:"Zwischenschritt"};
+      };
+      const add = (base,b,c,h,t,l,a,msg) => r.push({a:base,b,c,tool:"any", result:res(h,t,l,a), msg});
+      // start from body
+      add("trex_body","trex_head",null,1,0,0,0,"Kopf montiert.");
+      add("trex_body","trex_tail",null,0,1,0,0,"Schwanz montiert.");
+      add("trex_body","trex_leg",null,0,0,1,0,"Bein montiert.");
+      add("trex_body","trex_arm",null,0,0,0,1,"Arm montiert.");
+      add("trex_body","trex_head","trex_tail",1,1,0,0,"Kopf und Schwanz montiert.");
+      add("trex_body","trex_head","trex_leg",1,0,1,0,"Kopf und Bein montiert.");
+      add("trex_body","trex_head","trex_arm",1,0,0,1,"Kopf und Arm montiert.");
+      add("trex_body","trex_tail","trex_leg",0,1,1,0,"Schwanz und Bein montiert.");
+      add("trex_body","trex_tail","trex_arm",0,1,0,1,"Schwanz und Arm montiert.");
+      add("trex_body","trex_leg","trex_leg",0,0,2,0,"Beide Beine montiert.");
+      add("trex_body","trex_arm","trex_arm",0,0,0,2,"Beide Arme montiert.");
+      add("trex_body","trex_leg","trex_arm",0,0,1,1,"Bein und Arm montiert.");
+      for (let h=0;h<=1;h++) for (let t=0;t<=1;t++) for (let l=0;l<=2;l++) for (let a=0;a<=2;a++) {
+        if (h===0&&t===0&&l===0&&a===0) continue;
+        if (h===1&&t===1&&l===2&&a===2) continue;
+        const k = kindOf(h,t,l,a);
+        if (!h) add(k,"trex_head",null,1,t,l,a,"Kopf montiert.");
+        if (!t) add(k,"trex_tail",null,h,1,l,a,"Schwanz montiert.");
+        if (l<2) add(k,"trex_leg",null,h,t,l+1,a,"Bein montiert.");
+        if (a<2) add(k,"trex_arm",null,h,t,l,a+1,"Arm montiert.");
+        if (!h && !t) add(k,"trex_head","trex_tail",1,1,l,a,"Kopf und Schwanz montiert.");
+        if (!h && l<2) add(k,"trex_head","trex_leg",1,t,l+1,a,"Kopf und Bein montiert.");
+        if (!h && a<2) add(k,"trex_head","trex_arm",1,t,l,a+1,"Kopf und Arm montiert.");
+        if (!t && l<2) add(k,"trex_tail","trex_leg",h,1,l+1,a,"Schwanz und Bein montiert.");
+        if (!t && a<2) add(k,"trex_tail","trex_arm",h,1,l,a+1,"Schwanz und Arm montiert.");
+        if (l<2 && a<2) add(k,"trex_leg","trex_arm",h,t,l+1,a+1,"Bein und Arm montiert.");
+        if (l===0) add(k,"trex_leg","trex_leg",h,t,2,a,"Beide Beine montiert.");
+        if (a===0) add(k,"trex_arm","trex_arm",h,t,l,2,"Beide Arme montiert.");
+      }
+      return r;
+    })();
+
+    const TREX_PART_ICONS = {
+      trex_body: `<svg viewBox="0 0 64 64" width="54" height="44" aria-hidden="true"><ellipse cx="30" cy="34" rx="20" ry="14" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><ellipse cx="30" cy="38" rx="12" ry="8" fill="#8fbe78" opacity="0.7"/></svg>`,
+      trex_head: `<svg viewBox="0 0 64 64" width="48" height="42" aria-hidden="true"><path d="M14 38 L14 22 Q16 14 28 14 L44 18 L48 28 L40 34 L20 38 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><circle cx="26" cy="24" r="3" fill="#fff"/><circle cx="27" cy="24" r="1.5" fill="#222"/><path d="M34 30 L46 28" stroke="#3f6a32" stroke-width="1.5"/><path d="M20 38 L24 32 L28 38 L32 32 L36 38" fill="#fff" stroke="#3f6a32" stroke-width="1"/></svg>`,
+      trex_tail: `<svg viewBox="0 0 64 64" width="52" height="34" aria-hidden="true"><path d="M10 34 Q22 10 54 18 L48 28 Q28 24 18 40 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/></svg>`,
+      trex_leg: `<svg viewBox="0 0 64 64" width="30" height="50" aria-hidden="true"><path d="M24 10 L38 10 L40 34 L46 44 L42 48 L30 48 L26 40 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><path d="M34 48 L46 48 L48 54 L32 54 Z" fill="#5a8a45" stroke="#3f6a32" stroke-width="1.5"/></svg>`,
+      trex_arm: `<svg viewBox="0 0 64 64" width="34" height="28" aria-hidden="true"><path d="M10 12 Q24 8 42 14 L38 22 Q24 18 12 22 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><path d="M42 14 L50 10 M42 16 L52 16" stroke="#3f6a32" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      trex_done: `<svg viewBox="0 0 64 64" width="60" height="56" aria-hidden="true"><style>@keyframes trexB{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}.trexB{animation:trexB .6s ease-in-out infinite}</style><g class="trexB"><path d="M8 38 Q18 22 38 26 L44 30 Q30 30 18 42 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><ellipse cx="34" cy="34" rx="14" ry="10" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><ellipse cx="34" cy="37" rx="8" ry="5" fill="#8fbe78" opacity="0.7"/><path d="M44 28 L46 20 Q48 14 56 14 L60 18 L58 24 L50 28 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><circle cx="54" cy="19" r="2" fill="#fff"/><circle cx="54.8" cy="19" r="1" fill="#222"/><path d="M54 24 L60 22" stroke="#3f6a32" stroke-width="1"/><path d="M40 34 L48 36 L46 39 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.2"/><path d="M28 42 L24 56 L18 58 L30 58 L34 44 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><path d="M38 42 L40 56 L36 58 L48 58 L44 42 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/></g></svg>`
+    };
     const CHAIR_RECIPES = RECIPES;
     const CHAIR_TOTAL = CHAIR_RECIPES.length;
     const CHAIR_PART_ICONS = PART_ICONS;
@@ -1657,6 +1735,19 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
           '2. Augenstiele und Nudelarme anbringen (ohne Werkzeug, Reihenfolge egal)'
         ],
         manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild vom fertigen Spaghettimonster-Modell"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><ellipse cx="110" cy="156" rx="52" ry="12" fill="#c89a63" stroke="#8a5a2f" stroke-width="2.5"/><rect x="96" y="118" width="28" height="38" rx="6" fill="#b07a42" stroke="#8a5a2f" stroke-width="2"/><circle cx="110" cy="88" r="34" fill="#8b4a2a" stroke="#5a2d18" stroke-width="3"/><line x1="96" y1="58" x2="78" y2="28" stroke="#e6d8a8" stroke-width="6" stroke-linecap="round"/><line x1="124" y1="58" x2="142" y2="28" stroke="#e6d8a8" stroke-width="6" stroke-linecap="round"/><circle cx="76" cy="24" r="11" fill="#fff" stroke="#bbb" stroke-width="2"/><circle cx="80" cy="25" r="4.5" fill="#6b4a2a"/><circle cx="82" cy="23" r="1.8" fill="#111"/><circle cx="144" cy="24" r="11" fill="#fff" stroke="#bbb" stroke-width="2"/><circle cx="140" cy="25" r="4.5" fill="#6b4a2a"/><circle cx="138" cy="23" r="1.8" fill="#111"/><path d="M78 90 C52 78, 40 100, 24 92" fill="none" stroke="#e8d38a" stroke-width="5" stroke-linecap="round"/><path d="M78 104 C52 108, 44 128, 26 122" fill="none" stroke="#d8c06a" stroke-width="5" stroke-linecap="round"/><path d="M142 90 C168 78, 180 100, 196 92" fill="none" stroke="#e8d38a" stroke-width="5" stroke-linecap="round"/><path d="M142 104 C168 108, 176 128, 194 122" fill="none" stroke="#d8c06a" stroke-width="5" stroke-linecap="round"/><text x="110" y="190" text-anchor="middle" font-size="12" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertiges Spaghettimonster-Modell</text></svg>'
+      },
+      trex: {
+        id: 'trex',
+        name: 'T-Rex-Figur',
+        makeItems: makeTRexItems,
+        recipes: TREX_RECIPES,
+        total: TREX_RECIPES.length,
+        icons: TREX_PART_ICONS,
+        manualParts: [
+          '1× Körper, 1× Kopf, 1× Schwanz, 2× Beine, 2× Arme',
+          'Alle Teile ohne Werkzeug zusammenstecken (Reihenfolge egal).'
+        ],
+        manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild von der fertigen T-Rex-Figur"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><path d="M40 118 Q70 70 126 82 L146 96 Q100 96 64 132 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2.5"/><ellipse cx="120" cy="108" rx="38" ry="26" fill="#6a9a55" stroke="#3f6a32" stroke-width="2.5"/><ellipse cx="120" cy="118" rx="22" ry="14" fill="#8fbe78" opacity="0.7"/><path d="M148 88 L156 60 Q162 42 186 44 L200 56 L194 74 L166 90 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2.5"/><circle cx="180" cy="58" r="5" fill="#fff"/><circle cx="182" cy="58" r="2.5" fill="#222"/><path d="M178 74 L198 68" stroke="#3f6a32" stroke-width="2"/><path d="M164 78 L178 66 L184 78 L190 66 L196 78" fill="#fff" stroke="#3f6a32" stroke-width="1.2"/><path d="M138 108 L160 114 L154 124 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><path d="M100 130 L88 170 L72 176 L104 176 L116 134 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2.5"/><path d="M132 130 L140 170 L128 176 L160 176 L150 132 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2.5"/><text x="110" y="194" text-anchor="middle" font-size="12" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertige T-Rex-Figur</text></svg>'
       }
     };
     let activeLevelId = 'chair';
@@ -2346,6 +2437,11 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       document.getElementById("selectFSM").addEventListener("click", () => {
         document.getElementById("selectOverlay").classList.remove("show");
         try { applyLevel("fsm"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
+      });
+
+      document.getElementById("selectTRex").addEventListener("click", () => {
+        document.getElementById("selectOverlay").classList.remove("show");
+        try { applyLevel("trex"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
       });
     }
 
