@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
@@ -7,18 +7,18 @@
   <style>
     :root { --bg:#f4efe6; --panel:#fffaf2; --ink:#3b2f2f; --muted:#7a6a5f; --line:#dccfb7; --accent:#b86b2b; }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background: linear-gradient(180deg, #f7f2e8 0%, #efe6d3 100%); padding:12px; }
-    .wrap { max-width: 860px; margin: 0 auto; background: rgba(255,250,242,0.95); border:1px solid rgba(90,60,30,0.12); border-radius:16px; padding:14px; box-shadow:0 6px 18px rgba(60,40,20,0.08); }
-    .top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background: linear-gradient(180deg, #f7f2e8 0%, #efe6d3 100%); padding:12px; overflow-x:hidden; }
+    .wrap { max-width: 860px; width:100%; margin: 0 auto; background: rgba(255,250,242,0.95); border:1px solid rgba(90,60,30,0.12); border-radius:16px; padding:14px; box-shadow:0 6px 18px rgba(60,40,20,0.08); overflow:hidden; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
     h1 { margin:0; font-size:1.4rem; color:#5a3d22; }
-    .close { background:#7a4a22; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:0.95rem; font-weight:700; cursor:pointer; text-decoration:none; }
+    .close { background:#7a4a22; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:0.95rem; font-weight:700; cursor:pointer; text-decoration:none; white-space:nowrap; }
     .grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
-    .box { background:#fffaf3; border:1px solid #eadfcb; border-radius:12px; padding:12px; }
+    .box { background:#fffaf3; border:1px solid #eadfcb; border-radius:12px; padding:12px; min-width:0; }
     .box h2 { margin:0 0 8px; font-size:1rem; color:#6b4a2a; }
     ul { margin:0; padding-left:18px; line-height:1.45; }
-    li { margin:4px 0; }
-    p { margin:10px 0 0; color:var(--muted); font-size:0.92rem; }
-    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    li { margin:4px 0; overflow-wrap:break-word; }
+    p { margin:10px 0 0; color:var(--muted); font-size:0.92rem; overflow-wrap:break-word; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } body { padding:8px; } .wrap { padding:10px; } h1 { font-size:1.2rem; } }
   </style>
 </head>
 <body>
