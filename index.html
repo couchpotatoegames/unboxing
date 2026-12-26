@@ -2023,6 +2023,29 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       } catch(e) {}
     }
 
+    function playStereoMusic() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const now = ctx.currentTime + 0.05;
+        const notes = [392, 494, 587, 784, 587, 494, 523, 659, 784, 1047, 784, 659, 587, 494, 523, 392];
+        notes.forEach((f, i) => {
+          const t = now + i * 0.18;
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = i % 3 === 0 ? 'triangle' : 'sine';
+          o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.10, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + 0.17);
+        });
+        setTimeout(() => { try { ctx.close(); } catch(e){} }, 4000);
+      } catch(e) {}
+    }
+
     function showCelebration() {
       const el = document.getElementById("celebration");
       if (!el) return;
@@ -2030,6 +2053,7 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       const icon = item ? iconFor(item) : "";
       const name = item ? escapeHtml(item.name) : "Fertig!";
       if (item && item.kind === "robot_dog_ready") { playBark(); }
+      if (item && item.kind === "stereo_on") { playStereoMusic(); }
       el.innerHTML = '<div class="big-item">' + icon + '</div><div class="done-label">🎉 ' + name + '</div><button id="closeCelebBtn" style="margin-top:14px;background:#7a4a22;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.2);z-index:5;">Schließen</button>';
       const colors = ["#ffcc33","#ff6b6b","#7bd88f","#6ec6ff","#ff9fd3","#fff176","#c792ea","#ff8a65"];
       function burst(count, delayBase) {
