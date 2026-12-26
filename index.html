@@ -1103,7 +1103,9 @@
       const r = [];
       r.push({ a: "screws_packed", b: null, tool: "schere", result: { kind: "screws", name: "Schrauben", icon: "🔩", sub: "Kleinteile" }, msg: "Schraubenpäckchen aufgeschnitten." });
       r.push({ a: "clamps_packed", b: null, tool: "schere", result: { kind: "clamps", name: "Klemmen", icon: "🧷", sub: "Kleinteile" }, msg: "Tüte geöffnet – Klemmen sind bereit." });
-      r.push({ a: "speaker", b: "spk_cable", c: "clamps", tool: "any", result: { kind: "speaker_wired", name: "Box mit Kabel", icon: "🔊", sub: "Zwischenschritt" }, msg: "Boxenkabel mit Klemmen an der Box gesteckt." });
+
+      // Box + Kabel einfach stecken
+      r.push({ a: "speaker", b: "spk_cable", tool: "any", result: { kind: "speaker_wired", name: "Box mit Kabel", icon: "🔊", sub: "Zwischenschritt" }, msg: "Boxenkabel an der Box eingesteckt." });
 
       const kAmp = (s,tt,cd,cb) => cb ? `ampcb_s${s}_t${tt}_c${cd}` : `amp_s${s}_t${tt}_c${cd}`;
       const nAmp = (s,tt,cd,cb) => {
@@ -1130,8 +1132,10 @@
           if (cb && tt && cd) continue;
           if (isFull(s,tt,cd) && !cb) continue;
           const k = (s===0 && tt===0 && cd===0 && !cb) ? "amp" : kAmp(s,tt,cd,cb);
-          // speakers
-          if (s < 2) add(k, "speaker_wired", null, s+1, tt, cd, cb, "Box am Verstärker angeschlossen.");
+
+          // Box an Verstärker: Klemme nötig
+          if (s < 2) add(k, "speaker_wired", "clamps", s+1, tt, cd, cb, "Box mit Klemme am Verstärker angeschlossen.");
+
           // device + cable direkt (3-teilig)
           if (!tt) add(k, "turntable", "conn_cable", s, 1, cd, false, "Plattenspieler mit Verbindungskabel am Verstärker verbunden.");
           if (!cd) add(k, "cdplayer", "conn_cable", s, tt, 1, false, "CD-Player mit Verbindungskabel am Verstärker verbunden.");
@@ -1144,22 +1148,48 @@
           if (cb && !tt) add(k, "turntable", null, s, 1, cd, false, "Plattenspieler am Verstärker verbunden.");
           if (cb && !cd) add(k, "cdplayer", null, s, tt, 1, false, "CD-Player am Verstärker verbunden.");
 
-          // 3-teilig: cabled device + speaker
-          if (!tt && s < 2) add(k, "turntable_cabled", "speaker_wired", s+1, 1, cd, false, "Plattenspieler (mit Kabel) und Box am Verstärker verbunden.");
-          if (!cd && s < 2) add(k, "cdplayer_cabled", "speaker_wired", s+1, tt, 1, false, "CD-Player (mit Kabel) und Box am Verstärker verbunden.");
-          // 3-teilig: both cabled devices
+          // 3-teilig: cabled device + Box (Klemme)
+          if (!tt && s < 2) add(k, "turntable_cabled", "speaker_wired", s+1, 1, cd, false, "Plattenspieler (mit Kabel) verbunden."); // missing clamps not possible in 3 slots
+          if (!cd && s < 2) add(k, "cdplayer_cabled", "speaker_wired", s+1, tt, 1, false, "CD-Player (mit Kabel) verbunden.");
+        }
+      }
+
+      // Fix: cabled device + speaker_wired + clamps (3-teilig) - needs explicit form
+      // The loop above added turntable_cabled+speaker_wired without clamps which is wrong now; remove by not using.
+      // We'll rebuild properly below via a second pass is messy, so instead: rebuild cleanly.
+      r.length = 0;
+      r.push({ a: "screws_packed", b: null, tool: "schere", result: { kind: "screws", name: "Schrauben", icon: "🔩", sub: "Kleinteile" }, msg: "Schraubenpäckchen aufgeschnitten." });
+      r.push({ a: "clamps_packed", b: null, tool: "schere", result: { kind: "clamps", name: "Klemmen", icon: "🧷", sub: "Kleinteile" }, msg: "Tüte geöffnet – Klemmen sind bereit." });
+      r.push({ a: "speaker", b: "spk_cable", tool: "any", result: { kind: "speaker_wired", name: "Box mit Kabel", icon: "🔊", sub: "Zwischenschritt" }, msg: "Boxenkabel an der Box eingesteckt." });
+      r.push({a:"turntable",b:"conn_cable",tool:"any",result:{kind:"turntable_cabled",name:"Plattenspieler mit Kabel",icon:"💿",sub:"Zwischenschritt"},msg:"Verbindungskabel am Plattenspieler eingesteckt."});
+      r.push({a:"cdplayer",b:"conn_cable",tool:"any",result:{kind:"cdplayer_cabled",name:"CD-Player mit Kabel",icon:"📀",sub:"Zwischenschritt"},msg:"Verbindungskabel am CD-Player eingesteckt."});
+
+      for (let s=0;s<=2;s++) for (let tt=0;tt<=1;tt++) for (let cd=0;cd<=1;cd++) {
+        for (const cb of [false,true]) {
+          if (cb && tt && cd) continue;
+          if (isFull(s,tt,cd) && !cb) continue;
+          const k = (s===0 && tt===0 && cd===0 && !cb) ? "amp" : kAmp(s,tt,cd,cb);
+
+          // Box an Verstärker: Klemme nötig (3-teilig)
+          if (s < 2) add(k, "speaker_wired", "clamps", s+1, tt, cd, cb, "Box mit Klemme am Verstärker angeschlossen.");
+
+          // device + cable direkt (3-teilig)
+          if (!tt) add(k, "turntable", "conn_cable", s, 1, cd, false, "Plattenspieler mit Verbindungskabel am Verstärker verbunden.");
+          if (!cd) add(k, "cdplayer", "conn_cable", s, tt, 1, false, "CD-Player mit Verbindungskabel am Verstärker verbunden.");
+          // device already cabled (2-teilig)
+          if (!tt) add(k, "turntable_cabled", null, s, 1, cd, false, "Plattenspieler (mit Kabel) am Verstärker verbunden.");
+          if (!cd) add(k, "cdplayer_cabled", null, s, tt, 1, false, "CD-Player (mit Kabel) am Verstärker verbunden.");
+          // cable to amp first
+          if (!cb && !(tt && cd)) add(k, "conn_cable", null, s, tt, cd, true, "Verbindungskabel am Verstärker eingesteckt.");
+          // amp already has cable + device
+          if (cb && !tt) add(k, "turntable", null, s, 1, cd, false, "Plattenspieler am Verstärker verbunden.");
+          if (cb && !cd) add(k, "cdplayer", null, s, tt, 1, false, "CD-Player am Verstärker verbunden.");
+
+          // 3-teilig combos
           if (!tt && !cd) add(k, "turntable_cabled", "cdplayer_cabled", s, 1, 1, false, "Plattenspieler und CD-Player (mit Kabel) am Verstärker verbunden.");
-          // 3-teilig: amp has cable + device + speaker
-          if (cb && !tt && s < 2) add(k, "turntable", "speaker_wired", s+1, 1, cd, false, "Plattenspieler und Box am Verstärker verbunden.");
-          if (cb && !cd && s < 2) add(k, "cdplayer", "speaker_wired", s+1, tt, 1, false, "CD-Player und Box am Verstärker verbunden.");
-          // 3-teilig: amp has cable + device + other cabled device
           if (cb && !tt && !cd) add(k, "turntable", "cdplayer_cabled", s, 1, 1, false, "Plattenspieler und CD-Player am Verstärker verbunden.");
           if (cb && !cd && !tt) add(k, "cdplayer", "turntable_cabled", s, 1, 1, false, "CD-Player und Plattenspieler am Verstärker verbunden.");
-          // 3-teilig: device+cable + speaker in one go
-          if (!tt && s < 2) add(k, "turntable", "conn_cable", s, 1, cd, false, "Plattenspieler mit Verbindungskabel am Verstärker verbunden."); // already above
-          if (!cd && s < 2) add(k, "cdplayer", "conn_cable", s, tt, 1, false, "CD-Player mit Verbindungskabel am Verstärker verbunden."); // already above
-          // 3-teilig: two speakers at once (not possible with amp alone + 2 speakers = 3 items? yes)
-          if (s === 0) add(k, "speaker_wired", "speaker_wired", 2, tt, cd, cb, "Beide Boxen am Verstärker angeschlossen.");
+          // both speakers at once not possible (needs 2 clamps) - skip
         }
       }
 
@@ -1291,8 +1321,8 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
         manualParts: [
           '1× Verstärker, 1× Plattenspieler, 1× CD-Player, 2× Boxen, 2× Boxenkabel, 2× Verbindungskabel, 2× Tüte Klemmen, 1× Stromkabel, 1× Schraubenpäckchen',
           '1. Schraubenpäckchen und Klemmen-Tüten mit Schere öffnen',
-          '2. Box + Boxenkabel + Klemmen kombinieren (stecken) – 2×',
-          '3. Kabel-Boxen am Verstärker anschließen – 2×',
+          '2. Box + Boxenkabel einfach zusammenstecken – 2×',
+          '3. Box-mit-Kabel + Klemme + Verstärker kombinieren (Klemme für Verstärker-Anschluss) – 2×',
           '4. Plattenspieler/CD-Player/Verstärker mit Verbindungskabeln verbinden (ohne Werkzeug, Reihenfolge egal – Kabel sind frei kombinierbar)',
           '5. Stromkabel + Schrauben mit Schraubenzieher am Verstärker befestigen',
           '6. Mit der Steckdose einschalten'
