@@ -321,8 +321,9 @@
       .title p { display: none; }
       .status { font-size: 0.84rem; padding: 7px 8px; }
     }
-    .celebration { display:none; position:fixed; inset:0; z-index:200; pointer-events:auto; align-items:center; justify-content:center; flex-direction:column; background: rgba(40,30,20,0.35); cursor:pointer; }
+    .celebration { display:none; position:fixed; inset:0; z-index:200; pointer-events:auto; align-items:center; justify-content:center; flex-direction:column; background: rgba(40,30,20,0.35); cursor:pointer; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:16px 10px; box-sizing:border-box; }
     .celebration.show { display:flex; }
+    @media (max-height: 700px) { .celebration.show { justify-content:flex-start; } }
     .celebration .big-item { width:min(520px, 80vw); height:min(520px, 60vh); display:flex; align-items:center; justify-content:center; background: radial-gradient(circle at 30% 30%, #fffdf8, #f0e2c8); border:4px solid #d8b985; border-radius:28px; box-shadow:0 16px 40px rgba(0,0,0,0.28); animation: popIn 500ms ease-out; position:relative; z-index:2; padding:16px; }
     .celebration .big-item svg { width:100%; height:100%; max-width:440px; max-height:440px; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.18)); }
     .celebration .done-label { margin-top:16px; background:rgba(255,250,242,0.97); color:#5a3d22; font-weight:900; padding:12px 22px; border-radius:999px; border:2px solid #d8b985; font-size:1.4rem; z-index:2; box-shadow:0 6px 16px rgba(0,0,0,0.12); }
