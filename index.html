@@ -577,6 +577,12 @@
           <p>Stamm, viele Zweige, Spitze und Lichterkette – Schritt für Schritt aufbauen.</p>
           <div class="hs-line" data-hs="xmas" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
         </button>
+
+        <button class="select-card" id="selectDoll">
+          <h4>🫧 Sexpuppe</h4>
+          <p>Puppe, Pumpe, Kabel und Schrauben – anstecken, aufpumpen, fertig.</p>
+          <div class="hs-line" data-hs="doll" style="margin-top:6px;font-size:0.74rem;color:#8a6a4f;"></div>
+        </button>
       </div>
       <p class="small" style="margin:10px 0 0;">Tipp: Die Zeit startet erst beim Öffnen des Pakets.</p>
     </div>
@@ -1677,6 +1683,34 @@
       lights:`<svg viewBox="0 0 64 64" width="52" height="30" aria-hidden="true"><path d="M6 16 Q18 30 32 16 T58 16" fill="none" stroke="#666" stroke-width="2"/><circle cx="14" cy="20" r="4" fill="#ff6b6b"/><circle cx="28" cy="22" r="4" fill="#ffd35a"/><circle cx="42" cy="20" r="4" fill="#7bd88f"/><circle cx="54" cy="18" r="4" fill="#6ec6ff"/></svg>`,
       xmas_done:`<svg viewBox="0 0 64 64" width="56" height="60" aria-hidden="true"><style>@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}.tw1{animation:tw .9s ease-in-out infinite}.tw2{animation:tw .9s ease-in-out .3s infinite}.tw3{animation:tw .9s ease-in-out .6s infinite}</style><polygon points="32,6 36,14 44,14 38,19 40,28 32,22 24,28 26,19 20,14 28,14" fill="#ffd35a" stroke="#d4a020" stroke-width="1.2"/><path d="M18 48 L32 24 L46 48 Z" fill="#57b86a" stroke="#1f6a32" stroke-width="1.5"/><path d="M14 54 L32 30 L50 54 Z" fill="#3a9a52" stroke="#1f6a32" stroke-width="1.5"/><path d="M10 60 L32 36 L54 60 Z" fill="#2f8a45" stroke="#1f6a32" stroke-width="1.5"/><rect x="27" y="56" width="10" height="8" rx="2" fill="#8b5a2b" stroke="#5a3214" stroke-width="1"/><circle class="tw1" cx="26" cy="44" r="2" fill="#ff6b6b"/><circle class="tw2" cx="38" cy="48" r="2" fill="#ffd35a"/><circle class="tw3" cx="32" cy="36" r="2" fill="#6ec6ff"/><circle class="tw2" cx="24" cy="54" r="2" fill="#7bd88f"/><circle class="tw1" cx="40" cy="56" r="2" fill="#ff9fd3"/></svg>`
     };
+
+    function makeDollItems() {
+      return [
+        { id: "doll", kind:"doll", name: "Puppe (leer)", icon: "🧍", sub: "Teil", home: { x: 18, y: 16, w: 30, h: 44, r: 6, label: "Puppe" }, blockedBy: [] },
+        { id: "pump", kind:"pump", name: "Pumpe", icon: "🫧", sub: "Gerät", home: { x: 56, y: 22, w: 28, h: 20, r: 4, label: "Pumpe" }, blockedBy: [] },
+        { id: "cable", kind:"pump_cable", name: "Kabel für Pumpe", icon: "🔌", sub: "Kabel", home: { x: 56, y: 48, w: 28, h: 12, r: 4, label: "Kabel" }, blockedBy: [] },
+        { id: "screws_packed", kind:"screws_packed", name: "Schraubenpäckchen", icon: "📦", sub: "Verpackt", home: { x: 60, y: 66, w: 18, h: 14, r: 5, label: "Schrauben" }, blockedBy: [] },
+        { id: "manual", name: "Montageanleitung", icon: "📄", sub: "Anleitung", home: { x: 10, y: 68, w: 16, h: 18, r: 4, label: "Anleitung" }, blockedBy: [], special: "manual" }
+      ];
+    }
+
+    const DOLL_RECIPES = [
+      { a: "screws_packed", b: null, tool: "schere", result: { kind: "screws", name: "Schrauben", icon: "🔩", sub: "Kleinteile" }, msg: "Schraubenpäckchen aufgeschnitten." },
+      { a: "pump", b: "pump_cable", c: "screws", tool: "schraubenzieher", result: { kind: "pump_wired", name: "Pumpe mit Kabel", icon: "🫧", sub: "Zwischenschritt" }, msg: "Kabel mit Schrauben an der Pumpe befestigt." },
+      { a: "pump_wired", b: "doll", tool: "any", result: { kind: "doll_connected", name: "Puppe angeschlossen", icon: "🧍", sub: "Zwischenschritt" }, msg: "Pumpe an die Puppe angesteckt." },
+      { a: "doll_connected", b: null, tool: "steckdose", result: { kind: "doll_done", name: "Puppe aufgepumpt!", icon: "🧍", sub: "Fertig!" }, msg: "Aufgepumpt – fertig!" }
+    ];
+
+    const DOLL_PART_ICONS = {
+      doll: `<svg viewBox="0 0 64 64" width="44" height="56" aria-hidden="true"><circle cx="32" cy="14" r="7" fill="#f2d2b6" stroke="#c89a7a" stroke-width="1.8"/><path d="M24 22 C20 30 20 40 24 50 L40 50 C44 40 44 30 40 22 Z" fill="#f2d2b6" stroke="#c89a7a" stroke-width="1.8"/><line x1="24" y1="30" x2="14" y2="40" stroke="#c89a7a" stroke-width="2" stroke-linecap="round"/><line x1="40" y1="30" x2="50" y2="40" stroke="#c89a7a" stroke-width="2" stroke-linecap="round"/><line x1="28" y1="50" x2="26" y2="60" stroke="#c89a7a" stroke-width="2" stroke-linecap="round"/><line x1="36" y1="50" x2="38" y2="60" stroke="#c89a7a" stroke-width="2" stroke-linecap="round"/></svg>`,
+      pump: `<svg viewBox="0 0 64 64" width="48" height="40" aria-hidden="true"><rect x="12" y="24" width="30" height="18" rx="5" fill="#7aa7d8" stroke="#4f7aa8" stroke-width="2"/><rect x="42" y="28" width="10" height="10" rx="2" fill="#9bbfe6" stroke="#4f7aa8" stroke-width="1.5"/><path d="M18 24 L18 16 L30 16 L30 24" fill="none" stroke="#4f7aa8" stroke-width="2"/></svg>`,
+      pump_cable: `<svg viewBox="0 0 64 64" width="44" height="32" aria-hidden="true"><path d="M8 36 C20 10, 36 54, 50 28" fill="none" stroke="#444" stroke-width="3.5" stroke-linecap="round"/><rect x="46" y="18" width="10" height="12" rx="2" fill="#ddd" stroke="#999" stroke-width="1.5"/><line x1="49" y1="18" x2="49" y2="14" stroke="#999" stroke-width="1.5"/><line x1="53" y1="18" x2="53" y2="14" stroke="#999" stroke-width="1.5"/></svg>`,
+      screws_packed: `<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><path d="M18 14h28l6 10v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V24z" fill="#e7e0d2" stroke="#9a8f77" stroke-width="2"/><path d="M18 14l4 10h20l4-10" fill="#d8ccb5" stroke="#9a8f77" stroke-width="1.5"/><text x="32" y="40" text-anchor="middle" font-size="7" fill="#666" font-family="Segoe UI,sans-serif">SCHRAUBEN</text></svg>`,
+      screws: `<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><g fill="#b9b9bf" stroke="#777" stroke-width="1"><rect x="18" y="18" width="5" height="10" rx="1"/><rect x="30" y="18" width="5" height="10" rx="1"/><rect x="42" y="18" width="5" height="10" rx="1"/></g></svg>`,
+      pump_wired: `<svg viewBox="0 0 64 64" width="52" height="42" aria-hidden="true"><rect x="10" y="24" width="28" height="18" rx="5" fill="#7aa7d8" stroke="#4f7aa8" stroke-width="2"/><rect x="38" y="28" width="8" height="10" rx="2" fill="#9bbfe6" stroke="#4f7aa8" stroke-width="1.5"/><path d="M24 42 C30 52, 44 52, 54 44" fill="none" stroke="#444" stroke-width="2.5"/></svg>`,
+      doll_connected: `<svg viewBox="0 0 64 64" width="52" height="56" aria-hidden="true"><circle cx="26" cy="14" r="7" fill="#f2d2b6" stroke="#c89a7a" stroke-width="1.8"/><path d="M18 22 C14 30 14 40 18 50 L34 50 C38 40 38 30 34 22 Z" fill="#f2d2b6" stroke="#c89a7a" stroke-width="1.8"/><rect x="42" y="34" width="16" height="12" rx="4" fill="#7aa7d8" stroke="#4f7aa8" stroke-width="1.5"/><path d="M42 40 L34 40" stroke="#666" stroke-width="2"/></svg>`,
+      doll_done: `<svg viewBox="0 0 64 64" width="52" height="58" aria-hidden="true"><style>@keyframes popD{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}.popD{transform-origin:32px 36px;animation:popD 1s ease-in-out infinite}</style><g class="popD"><circle cx="32" cy="12" r="7" fill="#f2d2b6" stroke="#c89a7a" stroke-width="1.8"/><path d="M22 20 C16 30 16 42 22 52 L42 52 C48 42 48 30 42 20 Z" fill="#f6d8c4" stroke="#c89a7a" stroke-width="1.8"/><line x1="22" y1="28" x2="12" y2="38" stroke="#c89a7a" stroke-width="2" stroke-linecap="round"/><line x1="42" y1="28" x2="52" y2="38" stroke="#c89a7a" stroke-width="2" stroke-linecap="round"/><line x1="28" y1="52" x2="26" y2="62" stroke="#c89a7a" stroke-width="2" stroke-linecap="round"/><line x1="36" y1="52" x2="38" y2="62" stroke="#c89a7a" stroke-width="2" stroke-linecap="round"/></g></svg>`
+    };
     const CHAIR_RECIPES = RECIPES;
     const CHAIR_TOTAL = CHAIR_RECIPES.length;
     const CHAIR_PART_ICONS = PART_ICONS;
@@ -1874,6 +1908,22 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
           '4. Lichterkette anbringen'
         ],
         manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild vom fertigen Weihnachtsbaum"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><polygon points="110,18 122,40 146,40 128,54 134,76 110,60 86,76 92,54 74,40 98,40" fill="#ffd35a" stroke="#d4a020" stroke-width="2"/><path d="M70 150 L110 82 L150 150 Z" fill="#2f8a45" stroke="#1f6a32" stroke-width="2"/><path d="M62 136 L110 72 L158 136 Z" fill="#3a9a52" stroke="#1f6a32" stroke-width="2"/><path d="M56 120 L110 60 L164 120 Z" fill="#47a85d" stroke="#1f6a32" stroke-width="2"/><rect x="100" y="150" width="20" height="24" rx="4" fill="#8b5a2b" stroke="#5a3214" stroke-width="2"/><path d="M70 120 Q90 132 110 120 T150 120" fill="none" stroke="#666" stroke-width="2"/><circle cx="86" cy="128" r="4" fill="#ff6b6b"/><circle cx="110" cy="132" r="4" fill="#ffd35a"/><circle cx="134" cy="126" r="4" fill="#6ec6ff"/><circle cx="110" cy="98" r="4" fill="#7bd88f"/><text x="110" y="192" text-anchor="middle" font-size="12" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertiger Weihnachtsbaum</text></svg>'
+      },
+      doll: {
+        id: 'doll',
+        name: 'Sexpuppe',
+        makeItems: makeDollItems,
+        recipes: DOLL_RECIPES,
+        total: DOLL_RECIPES.length,
+        icons: DOLL_PART_ICONS,
+        manualParts: [
+          '1× Figur (leer), 1× Pumpe, 1× Kabel für Pumpe, 1× Schraubenpäckchen',
+          '1. Schraubenpäckchen mit Schere öffnen',
+          '2. Kabel mit Schrauben und Schraubenzieher an der Pumpe befestigen',
+          '3. Pumpe an die Figur anstecken',
+          '4. Mit Steckdose aufpumpen'
+        ],
+        manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild von der fertigen Aufblasfigur"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><circle cx="100" cy="50" r="18" fill="#f2d2b6" stroke="#c89a7a" stroke-width="2.5"/><path d="M76 68 C62 92 62 126 76 150 L124 150 C138 126 138 92 124 68 Z" fill="#f6d8c4" stroke="#c89a7a" stroke-width="2.5"/><line x1="76" y1="86" x2="52" y2="112" stroke="#c89a7a" stroke-width="3" stroke-linecap="round"/><line x1="124" y1="86" x2="148" y2="112" stroke="#c89a7a" stroke-width="3" stroke-linecap="round"/><line x1="90" y1="150" x2="84" y2="182" stroke="#c89a7a" stroke-width="3" stroke-linecap="round"/><line x1="110" y1="150" x2="116" y2="182" stroke="#c89a7a" stroke-width="3" stroke-linecap="round"/><rect x="150" y="118" width="34" height="24" rx="6" fill="#7aa7d8" stroke="#4f7aa8" stroke-width="2"/><path d="M150 130 L124 130" stroke="#666" stroke-width="3"/><text x="110" y="196" text-anchor="middle" font-size="12" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertige Aufblasfigur</text></svg>'
       }
     };
     let activeLevelId = 'chair';
@@ -2573,6 +2623,11 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       document.getElementById("selectXmas").addEventListener("click", () => {
         document.getElementById("selectOverlay").classList.remove("show");
         try { applyLevel("xmas"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
+      });
+
+      document.getElementById("selectDoll").addEventListener("click", () => {
+        document.getElementById("selectOverlay").classList.remove("show");
+        try { applyLevel("doll"); } catch(e) { setMessage("Fehler beim Laden: " + e.message, "bad"); }
       });
     }
 
