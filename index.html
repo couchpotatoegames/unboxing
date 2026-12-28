@@ -1623,21 +1623,21 @@
           m:  [1,2].map(i => `b_m_${s*2+i}`),
           s:  [`b_s_${s+1}`]
         };
-        // Alle wirklich übereinander in einem vertikalen Stapel (gleiche Position, kleine Offsets).
-        // Zweige liegen hochkant (vertikal) im Karton.
-        const baseY = 16;
+        // Alle wirklich übereinander in einem vertikalen Stapel, aber mit Versatz,
+        // damit jede Lage sichtbar bleibt und nach Freilegen klickbar ist.
+        const baseY = 8;
         // Build in bottom-to-top render order (S first, XL last) so top is visually on top.
-        // S: 1 unten
+        // S: 1 unten (etwas seitlich herausstehend, damit sichtbar/klickbar)
         items.push({
           id: ids.s[0], kind:"b_s", name:`Kurzer Zweig ${ids.s[0].split('_').pop()}`, icon:"🌿", sub:"Zweig",
-          home: { x: baseX + 9, y: baseY + 16, w: 10, h: 16, r:3, label:"K1" },
+          home: { x: baseX + (s===0 ? 0 : 18), y: baseY + 42, w: 10, h: 18, r:3, label:"K1" },
           blockedBy: []
         });
         // M: 2 nebeneinander (gleiche Lage, unter L)
         ids.m.forEach((id, idx) => {
           items.push({
             id, kind:"b_m", name:`Mittlerer Zweig ${id.split('_').pop()}`, icon:"🌿", sub:"Zweig",
-            home: { x: baseX + 6 + idx*9, y: baseY + 10, w: 8, h: 20, r:3, label:`M${idx+1}` },
+            home: { x: baseX + 5 + idx*10, y: baseY + 28, w: 9, h: 18, r:3, label:`M${idx+1}` },
             blockedBy: []
           });
         });
@@ -1646,7 +1646,7 @@
           const blockedBy = ids.l.slice(idx+1);
           items.push({
             id, kind:"b_l", name:`Langer Zweig ${id.split('_').pop()}`, icon:"🌿", sub:"Zweig",
-            home: { x: baseX + 8 + idx*1.0, y: baseY + 5 + idx*1.0, w: 9, h: 28, r:3, label:`L${idx+1}` },
+            home: { x: baseX + 7 + idx*1.2, y: baseY + 14 + idx*1.2, w: 9, h: 24, r:3, label:`L${idx+1}` },
             blockedBy
           });
         });
@@ -1655,7 +1655,7 @@
           const blockedBy = ids.xl.slice(idx+1); // only higher in same pile
           items.push({
             id, kind:"b_xl", name:`Sehr langer Zweig ${id.split('_').pop()}`, icon:"🌿", sub:"Zweig",
-            home: { x: baseX + 8 + idx*1.0, y: baseY + idx*1.0, w: 10, h: 36, r:3, label:`XL${idx+1}` },
+            home: { x: baseX + 7 + idx*1.2, y: baseY + idx*1.2, w: 10, h: 30, r:3, label:`XL${idx+1}` },
             blockedBy
           });
         });
@@ -1675,7 +1675,7 @@
       }
 
       items.push({ id:"topper", kind:"topper", name:"Spitze", icon:"⭐", sub:"Teil", home:{x:76,y:10,w:12,h:12,r:4,label:"Spitze"}, blockedBy:[] });
-      items.push({ id:"lights", kind:"lights", name:"Lichterkette", icon:"💡", sub:"Deko", home:{x:74,y:30,w:20,h:10,r:4,label:"Lichter"}, blockedBy:[] });
+      items.push({ id:"lights", kind:"lights", name:"Lichterkette", icon:"💡", sub:"Deko", home:{x:70,y:28,w:28,h:14,r:4,label:"Lichter"}, blockedBy:[] });
       items.push({ id:"manual", name:"Montageanleitung", icon:"📄", sub:"Anleitung", home:{x:74,y:44,w:14,h:14,r:4,label:"Anleitung"}, blockedBy:[], special:"manual" });
       return items;
     }
