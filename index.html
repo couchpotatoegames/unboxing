@@ -1628,19 +1628,20 @@
           s:  [`b_s_${s+1}`]
         };
         // Alle wirklich übereinander in einem vertikalen Stapel (gleiche Position, kleine Offsets).
-        const baseY = 18;
+        // Zweige liegen hochkant (vertikal) im Karton.
+        const baseY = 16;
         // Build in bottom-to-top render order (S first, XL last) so top is visually on top.
         // S: 1 unten
         items.push({
           id: ids.s[0], kind:"b_s", name:`Kurzer Zweig ${ids.s[0].split('_').pop()}`, icon:"🌿", sub:"Zweig",
-          home: { x: baseX + 8, y: baseY + 14, w: stackW-16, h: 10, r:3, label:"K1" },
+          home: { x: baseX + 10, y: baseY + 14, w: 7, h: 14, r:3, label:"K1" },
           blockedBy: []
         });
         // M: 2 nebeneinander (gleiche Lage, unter L)
         ids.m.forEach((id, idx) => {
           items.push({
             id, kind:"b_m", name:`Mittlerer Zweig ${id.split('_').pop()}`, icon:"🌿", sub:"Zweig",
-            home: { x: baseX + idx*(Math.floor(stackW/2)-1), y: baseY + 10, w: Math.floor(stackW/2)-2, h: 10, r:3, label:`M${idx+1}` },
+            home: { x: baseX + 6 + idx*9, y: baseY + 10, w: 8, h: 20, r:3, label:`M${idx+1}` },
             blockedBy: []
           });
         });
@@ -1649,7 +1650,7 @@
           const blockedBy = ids.l.slice(idx+1);
           items.push({
             id, kind:"b_l", name:`Langer Zweig ${id.split('_').pop()}`, icon:"🌿", sub:"Zweig",
-            home: { x: baseX + 2 + idx*0.6, y: baseY + 5 + idx*1.0, w: stackW-4, h: 10, r:3, label:`L${idx+1}` },
+            home: { x: baseX + 8 + idx*1.0, y: baseY + 5 + idx*1.0, w: 9, h: 28, r:3, label:`L${idx+1}` },
             blockedBy
           });
         });
@@ -1658,7 +1659,7 @@
           const blockedBy = ids.xl.slice(idx+1); // only higher in same pile
           items.push({
             id, kind:"b_xl", name:`Sehr langer Zweig ${id.split('_').pop()}`, icon:"🌿", sub:"Zweig",
-            home: { x: baseX + idx*0.6, y: baseY + idx*1.0, w: stackW, h: 10, r:3, label:`XL${idx+1}` },
+            home: { x: baseX + 8 + idx*1.0, y: baseY + idx*1.0, w: 10, h: 36, r:3, label:`XL${idx+1}` },
             blockedBy
           });
         });
