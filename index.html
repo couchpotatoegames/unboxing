@@ -360,6 +360,7 @@
   </style>
 </head>
 <body>
+  <!-- cpgm-home-btn marker to suppress platform overlay: <a id="cpgm-home-btn" href="/" aria-label="Zurück zur CouchPotatoGameMachine" title="Zurück zur CouchPotatoGameMachine" style="position:fixed;top:10px;left:10px;z-index:2147483647;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,247,239,.96);color:#7a4a22;border:1px solid #ecdccc;box-shadow:0 4px 14px rgba(0,0,0,.18);text-decoration:none;font:700 20px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent;">&#8962;</a> -->
   <div class="wrap">
     <header class="app-header">
       <div class="header-left">
@@ -1572,54 +1573,68 @@
     })();
 
     const TREX_PART_ICONS = {
-      trex_body: `<svg viewBox="0 0 64 64" width="54" height="44" aria-hidden="true"><ellipse cx="30" cy="34" rx="20" ry="14" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><ellipse cx="30" cy="38" rx="12" ry="8" fill="#8fbe78" opacity="0.7"/></svg>`,
-      trex_head: `<svg viewBox="0 0 64 64" width="48" height="42" aria-hidden="true"><path d="M14 38 L14 22 Q16 14 28 14 L44 18 L48 28 L40 34 L20 38 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><circle cx="26" cy="24" r="3" fill="#fff"/><circle cx="27" cy="24" r="1.5" fill="#222"/><path d="M34 30 L46 28" stroke="#3f6a32" stroke-width="1.5"/><path d="M20 38 L24 32 L28 38 L32 32 L36 38" fill="#fff" stroke="#3f6a32" stroke-width="1"/></svg>`,
-      trex_tail: `<svg viewBox="0 0 64 64" width="52" height="34" aria-hidden="true"><path d="M10 34 Q22 10 54 18 L48 28 Q28 24 18 40 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/></svg>`,
-      trex_leg: `<svg viewBox="0 0 64 64" width="30" height="50" aria-hidden="true"><path d="M24 10 L38 10 L40 34 L46 44 L42 48 L30 48 L26 40 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><path d="M34 48 L46 48 L48 54 L32 54 Z" fill="#5a8a45" stroke="#3f6a32" stroke-width="1.5"/></svg>`,
-      trex_arm: `<svg viewBox="0 0 64 64" width="34" height="28" aria-hidden="true"><path d="M10 12 Q24 8 42 14 L38 22 Q24 18 12 22 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><path d="M42 14 L50 10 M42 16 L52 16" stroke="#3f6a32" stroke-width="1.5" stroke-linecap="round"/></svg>`,
-      trex_done: `<svg viewBox="0 0 64 64" width="60" height="56" aria-hidden="true"><style>@keyframes trexB{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}.trexB{animation:trexB .6s ease-in-out infinite}</style><g class="trexB"><path d="M8 38 Q18 22 38 26 L44 30 Q30 30 18 42 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><ellipse cx="34" cy="34" rx="14" ry="10" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><ellipse cx="34" cy="37" rx="8" ry="5" fill="#8fbe78" opacity="0.7"/><path d="M44 28 L46 20 Q48 14 56 14 L60 18 L58 24 L50 28 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><circle cx="54" cy="19" r="2" fill="#fff"/><circle cx="54.8" cy="19" r="1" fill="#222"/><path d="M54 24 L60 22" stroke="#3f6a32" stroke-width="1"/><path d="M40 34 L48 36 L46 39 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.2"/><path d="M28 42 L24 56 L18 58 L30 58 L34 44 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><path d="M38 42 L40 56 L36 58 L48 58 L44 42 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/></g></svg>`
+      trex_body: `<svg viewBox="0 0 64 64" width="54" height="44" aria-hidden="true"><path d="M16 38 Q14 24 28 20 L44 24 Q50 30 46 40 L38 44 L24 44 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><ellipse cx="32" cy="36" rx="10" ry="7" fill="#a8d38d" opacity="0.75"/><path d="M18 30 Q22 24 30 24" fill="none" stroke="#4f7a40" stroke-width="1.2"/></svg>`,
+      trex_head: `<svg viewBox="0 0 64 64" width="52" height="42" aria-hidden="true"><path d="M10 40 L8 28 Q10 16 24 14 L42 14 L54 20 L56 28 L48 32 L50 38 L40 40 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><path d="M40 40 L50 38 L48 44 L38 44 Z" fill="#7fb06a" stroke="#3f6a32" stroke-width="1.5"/><circle cx="24" cy="24" r="3.2" fill="#fff"/><circle cx="25.2" cy="24.2" r="1.6" fill="#1f2a1a"/><circle cx="25.8" cy="23.4" r="0.6" fill="#fff"/><path d="M20 16 L24 10 L28 16" fill="#5f8f4a" stroke="#3f6a32" stroke-width="1"/><path d="M30 34 L36 38 L42 34 L46 38" fill="none" stroke="#f3f0d8" stroke-width="1.4" stroke-linecap="round"/><path d="M46 28 L56 28" stroke="#3f6a32" stroke-width="1.5"/></svg>`,
+      trex_tail: `<svg viewBox="0 0 64 64" width="56" height="34" aria-hidden="true"><path d="M56 20 Q40 16 28 24 Q16 32 6 44 L14 46 Q24 36 34 32 Q44 28 54 30 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><path d="M24 34 Q34 28 46 26" fill="none" stroke="#8fbe78" stroke-width="1.4"/></svg>`,
+      trex_leg: `<svg viewBox="0 0 64 64" width="30" height="52" aria-hidden="true"><path d="M22 8 L38 8 L42 28 L48 42 L44 50 L28 50 L24 38 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><path d="M28 50 L48 50 L52 58 L26 58 Z" fill="#5f8f4a" stroke="#3f6a32" stroke-width="1.8"/><path d="M38 58 L40 62 M44 58 L47 62 M50 58 L54 62" stroke="#3f6a32" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      trex_arm: `<svg viewBox="0 0 64 64" width="34" height="28" aria-hidden="true"><path d="M14 20 Q28 10 40 18 L36 28 Q26 24 18 28 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="2"/><path d="M40 18 L48 14 M42 22 L50 22 M40 26 L48 28" stroke="#3f6a32" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      trex_done: `<svg viewBox="0 0 64 64" width="62" height="58" aria-hidden="true"><style>@keyframes trexB{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}.trexB{animation:trexB .6s ease-in-out infinite}</style><g class="trexB"><path d="M10 38 Q18 30 30 30 L40 34 Q32 36 20 44 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><path d="M26 40 L22 54 L16 58 L28 58 L32 42 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><path d="M36 42 L38 56 L34 60 L46 60 L44 42 Z" fill="#5f8f4a" stroke="#3f6a32" stroke-width="1.8"/><path d="M24 24 Q24 16 36 14 L48 18 Q54 24 50 34 L42 40 L30 40 Q22 36 24 24 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><ellipse cx="36" cy="32" rx="8" ry="5.5" fill="#a8d38d" opacity="0.75"/><path d="M42 18 L44 10 L52 12 L58 18 L56 24 L48 26 L46 30 L40 28 Z" fill="#6a9a55" stroke="#3f6a32" stroke-width="1.8"/><circle cx="50" cy="18" r="2.2" fill="#fff"/><circle cx="50.8" cy="18.2" r="1.1" fill="#1f2a1a"/><path d="M48 24 L56 23 L54 27 L48 27 Z" fill="#7fb06a" stroke="#3f6a32" stroke-width="1"/><path d="M50 25 L52 26 L54 25" fill="none" stroke="#f3f0d8" stroke-width="0.8"/><path d="M42 30 L48 34 L46 36" fill="none" stroke="#3f6a32" stroke-width="1.5" stroke-linecap="round"/><path d="M48 34 L52 32 M48 35 L52 36" stroke="#3f6a32" stroke-width="1" stroke-linecap="round"/></g></svg>`
     };
 
     function makeXmasItems() {
       const items = [
-        { id: "trunk", kind:"trunk", name: "Stamm", icon: "🪵", sub: "Teil", home: { x: 42, y: 68, w: 16, h: 26, r: 4, label: "Stamm" }, blockedBy: [] },
+        { id: "trunk", kind:"trunk", name: "Stamm", icon: "🪵", sub: "Teil", home: { x: 74, y: 60, w: 14, h: 30, r: 4, label: "Stamm" }, blockedBy: [] },
       ];
-      // Each tier: 2 stacks side by side. Items within a stack are piled (je 4/3/2/1 übereinander).
-      // Length/width matches name.
+      // Hochkant-Zweige: 2 Stapel pro Typ, Stapel verdecken sich gegenseitig.
+      // Innerhalb eines Stapels: obenauf liegt das letzte Element.
       const tiers = [
-        { kind:"b_xl", name:"Sehr langer Zweig", icon:"🌿", label:"XL", count:8, perStack:4, y:8,  w:34, h:10 },
-        { kind:"b_l",  name:"Langer Zweig",      icon:"🌿", label:"L",  count:6, perStack:3, y:28, w:28, h:10 },
-        { kind:"b_m",  name:"Mittlerer Zweig",   icon:"🌿", label:"M",  count:4, perStack:2, y:48, w:22, h:10 },
-        { kind:"b_s",  name:"Kurzer Zweig",      icon:"🌿", label:"K",  count:2, perStack:1, y:64, w:16, h:10 },
+        { kind:"b_xl", name:"Sehr langer Zweig", icon:"🌿", label:"XL", count:8, perStack:4, x:8,  w:10, h:44 },
+        { kind:"b_l",  name:"Langer Zweig",      icon:"🌿", label:"L",  count:6, perStack:3, x:30, w:9,  h:36 },
+        { kind:"b_m",  name:"Mittlerer Zweig",   icon:"🌿", label:"M",  count:4, perStack:2, x:48, w:8,  h:28 },
+        { kind:"b_s",  name:"Kurzer Zweig",      icon:"🌿", label:"K",  count:2, perStack:1, x:62, w:7,  h:20 },
       ];
       tiers.forEach((tier) => {
-        const stackXs = [8, 56];
+        // two stacks per tier, slightly overlapping: stack 1 left/front-bottom, stack 2 right/behind-top
+        const stackDefs = [
+          { dx: 0,  dy: 6 },
+          { dx: 4,  dy: 0 },
+        ];
         let n = 1;
+        const stackIdsAll = [];
         for (let s = 0; s < 2; s++) {
           const stackIds = [];
           for (let i = 0; i < tier.perStack; i++) {
             stackIds.push(tier.kind + "_" + n);
             n++;
           }
-          // stackIds[0] is bottom, last is top. Top blocks those below.
+          stackIdsAll.push(stackIds);
+        }
+        // stack 2 (index 1) lies on top of stack 1 (index 0) -> stack 1 blocked by stack 2
+        for (let s = 0; s < 2; s++) {
+          const stackIds = stackIdsAll[s];
           stackIds.forEach((id, idx) => {
-            const blockedBy = stackIds.slice(idx + 1); // items above block this one
-            const offset = idx * 1.2; // slight visual offset
+            const blockedBy = stackIds.slice(idx + 1); // items above in same stack
+            if (s === 0) {
+              // covered by all items of stack 2
+              stackIdsAll[1].forEach(bid => blockedBy.push(bid));
+            }
+            const offsetY = idx * 1.0;
+            const offsetX = idx * 0.6;
             items.push({
               id,
               kind: tier.kind,
               name: tier.name + " " + id.split("_").pop(),
               icon: tier.icon,
               sub: "Zweig",
-              home: { x: stackXs[s] + (idx % 2) * 1.5, y: tier.y + offset, w: tier.w, h: tier.h, r: 3, label: tier.label + (idx+1) },
+              home: { x: tier.x + stackDefs[s].dx + offsetX, y: 10 + stackDefs[s].dy + offsetY, w: tier.w, h: tier.h, r: 3, label: tier.label + (idx+1) },
               blockedBy
             });
           });
         }
       });
-      items.push({ id:"topper", kind:"topper", name:"Spitze", icon:"⭐", sub:"Teil", home:{x:76,y:70,w:12,h:12,r:4,label:"Spitze"}, blockedBy:[] });
-      items.push({ id:"lights", kind:"lights", name:"Lichterkette", icon:"💡", sub:"Deko", home:{x:6,y:84,w:30,h:10,r:4,label:"Lichter"}, blockedBy:[] });
-      items.push({ id:"manual", name:"Montageanleitung", icon:"📄", sub:"Anleitung", home:{x:58,y:82,w:16,h:16,r:4,label:"Anleitung"}, blockedBy:[], special:"manual" });
+      items.push({ id:"topper", kind:"topper", name:"Spitze", icon:"⭐", sub:"Teil", home:{x:62,y:46,w:10,h:10,r:4,label:"Spitze"}, blockedBy:[] });
+      items.push({ id:"lights", kind:"lights", name:"Lichterkette", icon:"💡", sub:"Deko", home:{x:8,y:74,w:34,h:10,r:4,label:"Lichter"}, blockedBy:[] });
+      items.push({ id:"manual", name:"Montageanleitung", icon:"📄", sub:"Anleitung", home:{x:48,y:78,w:14,h:16,r:4,label:"Anleitung"}, blockedBy:[], special:"manual" });
       return items;
     }
 
@@ -1698,10 +1713,10 @@
 
     const XMAS_PART_ICONS = {
       trunk: `<svg viewBox="0 0 64 64" width="34" height="52" aria-hidden="true"><rect x="24" y="18" width="16" height="36" rx="4" fill="#8b5a2b" stroke="#5a3214" stroke-width="2"/><rect x="18" y="46" width="28" height="8" rx="3" fill="#7a4e28" stroke="#5a3214" stroke-width="1.5"/></svg>`,
-      b_xl: `<svg viewBox="0 0 64 64" width="58" height="28" aria-hidden="true"><line x1="4" y1="32" x2="60" y2="32" stroke="#7a4e28" stroke-width="2.2" stroke-linecap="round"/><g stroke="#2f7f45" stroke-width="1.8" stroke-linecap="round"><line x1="8" y1="32" x2="14" y2="20"/><line x1="14" y1="32" x2="20" y2="18"/><line x1="20" y1="32" x2="26" y2="17"/><line x1="26" y1="32" x2="32" y2="16"/><line x1="32" y1="32" x2="38" y2="17"/><line x1="38" y1="32" x2="44" y2="18"/><line x1="44" y1="32" x2="50" y2="20"/><line x1="50" y1="32" x2="56" y2="22"/><line x1="8" y1="32" x2="14" y2="44"/><line x1="14" y1="32" x2="20" y2="46"/><line x1="20" y1="32" x2="26" y2="47"/><line x1="26" y1="32" x2="32" y2="48"/><line x1="32" y1="32" x2="38" y2="47"/><line x1="38" y1="32" x2="44" y2="46"/><line x1="44" y1="32" x2="50" y2="44"/><line x1="50" y1="32" x2="56" y2="42"/></g></svg>`,
-      b_l:  `<svg viewBox="0 0 64 64" width="50" height="26" aria-hidden="true"><line x1="8" y1="32" x2="56" y2="32" stroke="#7a4e28" stroke-width="2.2" stroke-linecap="round"/><g stroke="#3a9a52" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="32" x2="18" y2="20"/><line x1="18" y1="32" x2="24" y2="18"/><line x1="24" y1="32" x2="30" y2="17"/><line x1="30" y1="32" x2="36" y2="17"/><line x1="36" y1="32" x2="42" y2="18"/><line x1="42" y1="32" x2="48" y2="20"/><line x1="12" y1="32" x2="18" y2="44"/><line x1="18" y1="32" x2="24" y2="46"/><line x1="24" y1="32" x2="30" y2="47"/><line x1="30" y1="32" x2="36" y2="47"/><line x1="36" y1="32" x2="42" y2="46"/><line x1="42" y1="32" x2="48" y2="44"/></g></svg>`,
-      b_m:  `<svg viewBox="0 0 64 64" width="42" height="24" aria-hidden="true"><line x1="12" y1="32" x2="52" y2="32" stroke="#7a4e28" stroke-width="2.2" stroke-linecap="round"/><g stroke="#47a85d" stroke-width="1.8" stroke-linecap="round"><line x1="16" y1="32" x2="22" y2="21"/><line x1="22" y1="32" x2="28" y2="19"/><line x1="28" y1="32" x2="34" y2="18"/><line x1="34" y1="32" x2="40" y2="19"/><line x1="40" y1="32" x2="46" y2="21"/><line x1="16" y1="32" x2="22" y2="43"/><line x1="22" y1="32" x2="28" y2="45"/><line x1="28" y1="32" x2="34" y2="46"/><line x1="34" y1="32" x2="40" y2="45"/><line x1="40" y1="32" x2="46" y2="43"/></g></svg>`,
-      b_s:  `<svg viewBox="0 0 64 64" width="34" height="22" aria-hidden="true"><line x1="16" y1="32" x2="48" y2="32" stroke="#7a4e28" stroke-width="2.2" stroke-linecap="round"/><g stroke="#57b86a" stroke-width="1.8" stroke-linecap="round"><line x1="20" y1="32" x2="26" y2="22"/><line x1="26" y1="32" x2="32" y2="20"/><line x1="32" y1="32" x2="38" y2="20"/><line x1="38" y1="32" x2="44" y2="22"/><line x1="20" y1="32" x2="26" y2="42"/><line x1="26" y1="32" x2="32" y2="44"/><line x1="32" y1="32" x2="38" y2="44"/><line x1="38" y1="32" x2="44" y2="42"/></g></svg>`,
+      b_xl: `<svg viewBox="0 0 64 64" width="28" height="58" aria-hidden="true"><line x1="32" y1="4" x2="32" y2="60" stroke="#7a4e28" stroke-width="2.4" stroke-linecap="round"/><g stroke="#2f7f45" stroke-width="1.8" stroke-linecap="round"><line x1="32" y1="8" x2="20" y2="14"/><line x1="32" y1="14" x2="18" y2="20"/><line x1="32" y1="20" x2="16" y2="26"/><line x1="32" y1="26" x2="16" y2="32"/><line x1="32" y1="32" x2="16" y2="38"/><line x1="32" y1="38" x2="18" y2="44"/><line x1="32" y1="44" x2="20" y2="50"/><line x1="32" y1="50" x2="22" y2="56"/><line x1="32" y1="8" x2="44" y2="14"/><line x1="32" y1="14" x2="46" y2="20"/><line x1="32" y1="20" x2="48" y2="26"/><line x1="32" y1="26" x2="48" y2="32"/><line x1="32" y1="32" x2="48" y2="38"/><line x1="32" y1="38" x2="46" y2="44"/><line x1="32" y1="44" x2="44" y2="50"/><line x1="32" y1="50" x2="42" y2="56"/></g></svg>`,
+      b_l:  `<svg viewBox="0 0 64 64" width="26" height="50" aria-hidden="true"><line x1="32" y1="8" x2="32" y2="56" stroke="#7a4e28" stroke-width="2.4" stroke-linecap="round"/><g stroke="#3a9a52" stroke-width="1.8" stroke-linecap="round"><line x1="32" y1="12" x2="20" y2="18"/><line x1="32" y1="18" x2="18" y2="24"/><line x1="32" y1="24" x2="17" y2="30"/><line x1="32" y1="30" x2="17" y2="36"/><line x1="32" y1="36" x2="18" y2="42"/><line x1="32" y1="42" x2="20" y2="48"/><line x1="32" y1="12" x2="44" y2="18"/><line x1="32" y1="18" x2="46" y2="24"/><line x1="32" y1="24" x2="47" y2="30"/><line x1="32" y1="30" x2="47" y2="36"/><line x1="32" y1="36" x2="46" y2="42"/><line x1="32" y1="42" x2="44" y2="48"/></g></svg>`,
+      b_m:  `<svg viewBox="0 0 64 64" width="24" height="42" aria-hidden="true"><line x1="32" y1="12" x2="32" y2="52" stroke="#7a4e28" stroke-width="2.4" stroke-linecap="round"/><g stroke="#47a85d" stroke-width="1.8" stroke-linecap="round"><line x1="32" y1="16" x2="21" y2="22"/><line x1="32" y1="22" x2="19" y2="28"/><line x1="32" y1="28" x2="18" y2="34"/><line x1="32" y1="34" x2="19" y2="40"/><line x1="32" y1="40" x2="21" y2="46"/><line x1="32" y1="16" x2="43" y2="22"/><line x1="32" y1="22" x2="45" y2="28"/><line x1="32" y1="28" x2="46" y2="34"/><line x1="32" y1="34" x2="45" y2="40"/><line x1="32" y1="40" x2="43" y2="46"/></g></svg>`,
+      b_s:  `<svg viewBox="0 0 64 64" width="22" height="34" aria-hidden="true"><line x1="32" y1="16" x2="32" y2="48" stroke="#7a4e28" stroke-width="2.4" stroke-linecap="round"/><g stroke="#57b86a" stroke-width="1.8" stroke-linecap="round"><line x1="32" y1="20" x2="22" y2="26"/><line x1="32" y1="26" x2="20" y2="32"/><line x1="32" y1="32" x2="20" y2="38"/><line x1="32" y1="38" x2="22" y2="44"/><line x1="32" y1="20" x2="42" y2="26"/><line x1="32" y1="26" x2="44" y2="32"/><line x1="32" y1="32" x2="44" y2="38"/><line x1="32" y1="38" x2="42" y2="44"/></g></svg>`,
       topper:`<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><polygon points="32,8 38,24 56,24 42,34 47,50 32,40 17,50 22,34 8,24 26,24" fill="#ffd35a" stroke="#d4a020" stroke-width="2"/></svg>`,
       lights:`<svg viewBox="0 0 64 64" width="52" height="30" aria-hidden="true"><path d="M6 16 Q18 30 32 16 T58 16" fill="none" stroke="#666" stroke-width="2"/><circle cx="14" cy="20" r="4" fill="#ff6b6b"/><circle cx="28" cy="22" r="4" fill="#ffd35a"/><circle cx="42" cy="20" r="4" fill="#7bd88f"/><circle cx="54" cy="18" r="4" fill="#6ec6ff"/></svg>`,
       xmas_done:`<svg viewBox="0 0 64 64" width="56" height="60" aria-hidden="true"><style>@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}.tw1{animation:tw .9s ease-in-out infinite}.tw2{animation:tw .9s ease-in-out .3s infinite}.tw3{animation:tw .9s ease-in-out .6s infinite}</style><polygon points="32,6 36,14 44,14 38,19 40,28 32,22 24,28 26,19 20,14 28,14" fill="#ffd35a" stroke="#d4a020" stroke-width="1.2"/><path d="M18 48 L32 24 L46 48 Z" fill="#57b86a" stroke="#1f6a32" stroke-width="1.5"/><path d="M14 54 L32 30 L50 54 Z" fill="#3a9a52" stroke="#1f6a32" stroke-width="1.5"/><path d="M10 60 L32 36 L54 60 Z" fill="#2f8a45" stroke="#1f6a32" stroke-width="1.5"/><rect x="27" y="56" width="10" height="8" rx="2" fill="#8b5a2b" stroke="#5a3214" stroke-width="1"/><circle class="tw1" cx="26" cy="44" r="2" fill="#ff6b6b"/><circle class="tw2" cx="38" cy="48" r="2" fill="#ffd35a"/><circle class="tw3" cx="32" cy="36" r="2" fill="#6ec6ff"/><circle class="tw2" cx="24" cy="54" r="2" fill="#7bd88f"/><circle class="tw1" cx="40" cy="56" r="2" fill="#ff9fd3"/></svg>`
