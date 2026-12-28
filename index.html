@@ -453,7 +453,6 @@
           <h2>Werkbank</h2>
           <button class="primary" id="combineBtn" disabled>Kombinieren</button>
           <span class="timer-inline" aria-live="polite">⏱ <span id="timer">00:00.0</span></span>
-          <span class="timer-inline" id="bestInline" title="Bestzeit für dieses Objekt">🏆 –</span>
         </div>
         <div class="table-area">
           <div class="slots" id="slots">
@@ -1583,20 +1582,41 @@
 
     function makeXmasItems() {
       const items = [
-        { id: "trunk", kind:"trunk", name: "Stamm", icon: "🪵", sub: "Teil", home: { x: 42, y: 60, w: 16, h: 30, r: 4, label: "Stamm" }, blockedBy: [] },
+        { id: "trunk", kind:"trunk", name: "Stamm", icon: "🪵", sub: "Teil", home: { x: 42, y: 62, w: 16, h: 28, r: 4, label: "Stamm" }, blockedBy: [] },
       ];
-      const addMany = (n, kind, name, icon, sub, startX, y, w, h, labelPrefix) => {
-        for (let i=1;i<=n;i++) {
-          items.push({ id: kind+"_"+i, kind, name: name+" "+i, icon, sub, home: { x: startX + ((i-1)%4)*(w+2), y: y + Math.floor((i-1)/4)*(h+2), w, h, r:3, label: labelPrefix+i }, blockedBy: [] });
-        }
-      };
-      addMany(8, "b_xl", "Sehr langer Zweig", "🌿", "Zweig", 4, 6, 16, 10, "XL");
-      addMany(6, "b_l",  "Langer Zweig",      "🌿", "Zweig", 4, 30, 14, 10, "L");
-      addMany(4, "b_m",  "Mittlerer Zweig",   "🌿", "Zweig", 60, 6, 14, 10, "M");
-      addMany(2, "b_s",  "Kurzer Zweig",      "🌿", "Zweig", 60, 30, 14, 10, "K");
-      items.push({ id:"topper", kind:"topper", name:"Spitze", icon:"⭐", sub:"Teil", home:{x:76,y:54,w:14,h:14,r:4,label:"Spitze"}, blockedBy:[] });
-      items.push({ id:"lights", kind:"lights", name:"Lichterkette", icon:"💡", sub:"Deko", home:{x:10,y:78,w:28,h:12,r:4,label:"Lichter"}, blockedBy:[] });
-      items.push({ id:"manual", name:"Montageanleitung", icon:"📄", sub:"Anleitung", home:{x:76,y:78,w:16,h:18,r:4,label:"Anleitung"}, blockedBy:[], special:"manual" });
+      // Two stacks side-by-side. Per stack (bottom -> top): short, middle, long, very long.
+      const stacks = [
+        { x: 4,  w: 40, ids: { b_s:["b_s_1"], b_m:["b_m_1","b_m_2"], b_l:["b_l_1","b_l_2","b_l_3"], b_xl:["b_xl_1","b_xl_2","b_xl_3","b_xl_4"] } },
+        { x: 56, w: 40, ids: { b_s:["b_s_2"], b_m:["b_m_3","b_m_4"], b_l:["b_l_4","b_l_5","b_l_6"], b_xl:["b_xl_5","b_xl_6","b_xl_7","b_xl_8"] } },
+      ];
+      const tiers = [
+        { kind:"b_s",  name:"Kurzer Zweig",      icon:"🌿", label:"K",  y:44, h:10 },
+        { kind:"b_m",  name:"Mittlerer Zweig",   icon:"🌿", label:"M",  y:34, h:10 },
+        { kind:"b_l",  name:"Langer Zweig",      icon:"🌿", label:"L",  y:24, h:10 },
+        { kind:"b_xl", name:"Sehr langer Zweig", icon:"🌿", label:"XL", y:14, h:10 },
+      ];
+      const above = { b_s:["b_m","b_l","b_xl"], b_m:["b_l","b_xl"], b_l:["b_xl"], b_xl:[] };
+      stacks.forEach((stack) => {
+        tiers.forEach((tier) => {
+          const ids = stack.ids[tier.kind];
+          const n = ids.length;
+          const gap = 1;
+          const itemW = Math.max(8, Math.floor((stack.w - gap*(n-1)) / n));
+          ids.forEach((id, i) => {
+            const blockedBy = [];
+            above[tier.kind].forEach(ak => { (stack.ids[ak]||[]).forEach(bid => blockedBy.push(bid)); });
+            items.push({
+              id, kind:tier.kind, name:tier.name + " " + (parseInt(id.split('_').pop(),10)),
+              icon:tier.icon, sub:"Zweig",
+              home: { x: stack.x + i*(itemW+gap), y: tier.y, w: itemW, h: tier.h, r:3, label: tier.label + (i+1) },
+              blockedBy
+            });
+          });
+        });
+      });
+      items.push({ id:"topper", kind:"topper", name:"Spitze", icon:"⭐", sub:"Teil", home:{x:44,y:46,w:12,h:12,r:4,label:"Spitze"}, blockedBy:[] });
+      items.push({ id:"lights", kind:"lights", name:"Lichterkette", icon:"💡", sub:"Deko", home:{x:10,y:78,w:30,h:10,r:4,label:"Lichter"}, blockedBy:[] });
+      items.push({ id:"manual", name:"Montageanleitung", icon:"📄", sub:"Anleitung", home:{x:76,y:78,w:16,h:16,r:4,label:"Anleitung"}, blockedBy:[], special:"manual" });
       return items;
     }
 
@@ -1675,10 +1695,10 @@
 
     const XMAS_PART_ICONS = {
       trunk: `<svg viewBox="0 0 64 64" width="34" height="52" aria-hidden="true"><rect x="24" y="18" width="16" height="36" rx="4" fill="#8b5a2b" stroke="#5a3214" stroke-width="2"/><rect x="18" y="46" width="28" height="8" rx="3" fill="#7a4e28" stroke="#5a3214" stroke-width="1.5"/></svg>`,
-      b_xl: `<svg viewBox="0 0 64 64" width="54" height="30" aria-hidden="true"><path d="M6 32 L32 8 L58 32 Z" fill="#2f8a45" stroke="#1f6a32" stroke-width="2"/></svg>`,
-      b_l:  `<svg viewBox="0 0 64 64" width="48" height="28" aria-hidden="true"><path d="M10 32 L32 10 L54 32 Z" fill="#3a9a52" stroke="#1f6a32" stroke-width="2"/></svg>`,
-      b_m:  `<svg viewBox="0 0 64 64" width="42" height="26" aria-hidden="true"><path d="M12 32 L32 12 L52 32 Z" fill="#47a85d" stroke="#1f6a32" stroke-width="2"/></svg>`,
-      b_s:  `<svg viewBox="0 0 64 64" width="36" height="24" aria-hidden="true"><path d="M16 32 L32 14 L48 32 Z" fill="#57b86a" stroke="#1f6a32" stroke-width="2"/></svg>`,
+      b_xl: `<svg viewBox="0 0 64 64" width="58" height="28" aria-hidden="true"><line x1="4" y1="32" x2="60" y2="32" stroke="#7a4e28" stroke-width="2.2" stroke-linecap="round"/><g stroke="#2f7f45" stroke-width="1.8" stroke-linecap="round"><line x1="8" y1="32" x2="14" y2="20"/><line x1="14" y1="32" x2="20" y2="18"/><line x1="20" y1="32" x2="26" y2="17"/><line x1="26" y1="32" x2="32" y2="16"/><line x1="32" y1="32" x2="38" y2="17"/><line x1="38" y1="32" x2="44" y2="18"/><line x1="44" y1="32" x2="50" y2="20"/><line x1="50" y1="32" x2="56" y2="22"/><line x1="8" y1="32" x2="14" y2="44"/><line x1="14" y1="32" x2="20" y2="46"/><line x1="20" y1="32" x2="26" y2="47"/><line x1="26" y1="32" x2="32" y2="48"/><line x1="32" y1="32" x2="38" y2="47"/><line x1="38" y1="32" x2="44" y2="46"/><line x1="44" y1="32" x2="50" y2="44"/><line x1="50" y1="32" x2="56" y2="42"/></g></svg>`,
+      b_l:  `<svg viewBox="0 0 64 64" width="50" height="26" aria-hidden="true"><line x1="8" y1="32" x2="56" y2="32" stroke="#7a4e28" stroke-width="2.2" stroke-linecap="round"/><g stroke="#3a9a52" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="32" x2="18" y2="20"/><line x1="18" y1="32" x2="24" y2="18"/><line x1="24" y1="32" x2="30" y2="17"/><line x1="30" y1="32" x2="36" y2="17"/><line x1="36" y1="32" x2="42" y2="18"/><line x1="42" y1="32" x2="48" y2="20"/><line x1="12" y1="32" x2="18" y2="44"/><line x1="18" y1="32" x2="24" y2="46"/><line x1="24" y1="32" x2="30" y2="47"/><line x1="30" y1="32" x2="36" y2="47"/><line x1="36" y1="32" x2="42" y2="46"/><line x1="42" y1="32" x2="48" y2="44"/></g></svg>`,
+      b_m:  `<svg viewBox="0 0 64 64" width="42" height="24" aria-hidden="true"><line x1="12" y1="32" x2="52" y2="32" stroke="#7a4e28" stroke-width="2.2" stroke-linecap="round"/><g stroke="#47a85d" stroke-width="1.8" stroke-linecap="round"><line x1="16" y1="32" x2="22" y2="21"/><line x1="22" y1="32" x2="28" y2="19"/><line x1="28" y1="32" x2="34" y2="18"/><line x1="34" y1="32" x2="40" y2="19"/><line x1="40" y1="32" x2="46" y2="21"/><line x1="16" y1="32" x2="22" y2="43"/><line x1="22" y1="32" x2="28" y2="45"/><line x1="28" y1="32" x2="34" y2="46"/><line x1="34" y1="32" x2="40" y2="45"/><line x1="40" y1="32" x2="46" y2="43"/></g></svg>`,
+      b_s:  `<svg viewBox="0 0 64 64" width="34" height="22" aria-hidden="true"><line x1="16" y1="32" x2="48" y2="32" stroke="#7a4e28" stroke-width="2.2" stroke-linecap="round"/><g stroke="#57b86a" stroke-width="1.8" stroke-linecap="round"><line x1="20" y1="32" x2="26" y2="22"/><line x1="26" y1="32" x2="32" y2="20"/><line x1="32" y1="32" x2="38" y2="20"/><line x1="38" y1="32" x2="44" y2="22"/><line x1="20" y1="32" x2="26" y2="42"/><line x1="26" y1="32" x2="32" y2="44"/><line x1="32" y1="32" x2="38" y2="44"/><line x1="38" y1="32" x2="44" y2="42"/></g></svg>`,
       topper:`<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><polygon points="32,8 38,24 56,24 42,34 47,50 32,40 17,50 22,34 8,24 26,24" fill="#ffd35a" stroke="#d4a020" stroke-width="2"/></svg>`,
       lights:`<svg viewBox="0 0 64 64" width="52" height="30" aria-hidden="true"><path d="M6 16 Q18 30 32 16 T58 16" fill="none" stroke="#666" stroke-width="2"/><circle cx="14" cy="20" r="4" fill="#ff6b6b"/><circle cx="28" cy="22" r="4" fill="#ffd35a"/><circle cx="42" cy="20" r="4" fill="#7bd88f"/><circle cx="54" cy="18" r="4" fill="#6ec6ff"/></svg>`,
       xmas_done:`<svg viewBox="0 0 64 64" width="56" height="60" aria-hidden="true"><style>@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}.tw1{animation:tw .9s ease-in-out infinite}.tw2{animation:tw .9s ease-in-out .3s infinite}.tw3{animation:tw .9s ease-in-out .6s infinite}</style><polygon points="32,6 36,14 44,14 38,19 40,28 32,22 24,28 26,19 20,14 28,14" fill="#ffd35a" stroke="#d4a020" stroke-width="1.2"/><path d="M18 48 L32 24 L46 48 Z" fill="#57b86a" stroke="#1f6a32" stroke-width="1.5"/><path d="M14 54 L32 30 L50 54 Z" fill="#3a9a52" stroke="#1f6a32" stroke-width="1.5"/><path d="M10 60 L32 36 L54 60 Z" fill="#2f8a45" stroke="#1f6a32" stroke-width="1.5"/><rect x="27" y="56" width="10" height="8" rx="2" fill="#8b5a2b" stroke="#5a3214" stroke-width="1"/><circle class="tw1" cx="26" cy="44" r="2" fill="#ff6b6b"/><circle class="tw2" cx="38" cy="48" r="2" fill="#ffd35a"/><circle class="tw3" cx="32" cy="36" r="2" fill="#6ec6ff"/><circle class="tw2" cx="24" cy="54" r="2" fill="#7bd88f"/><circle class="tw1" cx="40" cy="56" r="2" fill="#ff9fd3"/></svg>`
@@ -2267,7 +2287,6 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       renderProgress();
       updateSelInfo();
       renderWin();
-      renderBestInline();
     }
 
     function renderStatus() {
@@ -2678,17 +2697,49 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
 
     const HS_KEY = 'unboxing_highscores_v1';
     const HS_NAME_KEY = 'unboxing_player_name_v1';
-    function loadHighscores(){ try { return JSON.parse(localStorage.getItem(HS_KEY)||'{}'); } catch(e){ return {}; } }
-    function saveHighscores(hs){ try { localStorage.setItem(HS_KEY, JSON.stringify(hs)); } catch(e){} }
+    const HS_API_APP = 'unboxing';
+    const HS_API_KEY = 'highscores_v1';
+    let hsCache = (function(){ try { return JSON.parse(localStorage.getItem(HS_KEY)||'{}'); } catch(e){ return {}; } })();
+    let hsNameCache = (function(){ try { return localStorage.getItem(HS_NAME_KEY)||''; } catch(e){ return ''; } })();
+    function loadHighscores(){ return hsCache && typeof hsCache === 'object' ? hsCache : {}; }
+    function saveHighscores(hs){
+      hsCache = hs && typeof hs === 'object' ? hs : {};
+      try { localStorage.setItem(HS_KEY, JSON.stringify(hsCache)); } catch(e){}
+      try { fetch('/api/apps/' + encodeURIComponent(HS_API_APP) + '/state/' + encodeURIComponent(HS_API_KEY), { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ state: { highscores: hsCache, playerName: hsNameCache } }) }).catch(function(){}); } catch(e){}
+    }
     function getBest(levelId){ const hs=loadHighscores(); return hs[levelId]||null; }
     function setBest(levelId, name, ms){
-      const hs=loadHighscores();
+      const hs=Object.assign({}, loadHighscores());
       const prev=hs[levelId];
       if(!prev || ms < prev.ms){ hs[levelId]={name:(name||'---').trim()||'---', ms}; saveHighscores(hs); return true; }
       return false;
     }
-    function getLastName(){ try { return localStorage.getItem(HS_NAME_KEY)||''; } catch(e){ return ''; } }
-    function setLastName(name){ try { localStorage.setItem(HS_NAME_KEY, name||''); } catch(e){} }
+    function getLastName(){ return hsNameCache || ''; }
+    function setLastName(name){
+      hsNameCache = (name||'').toString();
+      try { localStorage.setItem(HS_NAME_KEY, hsNameCache); } catch(e){}
+      // persist together with highscores
+      try { fetch('/api/apps/' + encodeURIComponent(HS_API_APP) + '/state/' + encodeURIComponent(HS_API_KEY), { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ state: { highscores: loadHighscores(), playerName: hsNameCache } }) }).catch(function(){}); } catch(e){}
+    }
+    async function refreshHighscoresFromServer(){
+      try {
+        const r = await fetch('/api/apps/' + encodeURIComponent(HS_API_APP) + '/state/' + encodeURIComponent(HS_API_KEY), { cache:'no-store' });
+        if (!r.ok) return;
+        const data = await r.json();
+        const st = data && data.state;
+        if (st && typeof st === 'object') {
+          if (st.highscores && typeof st.highscores === 'object') {
+            hsCache = st.highscores;
+            try { localStorage.setItem(HS_KEY, JSON.stringify(hsCache)); } catch(e){}
+          }
+          if (typeof st.playerName === 'string') {
+            hsNameCache = st.playerName;
+            try { localStorage.setItem(HS_NAME_KEY, hsNameCache); } catch(e){}
+          }
+          renderHighscoresOnSelect();
+            }
+      } catch(e) {}
+    }
 
     function renderHighscoresOnSelect() {
       const hs = loadHighscores();
@@ -2699,12 +2750,6 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
       });
     }
 
-    function renderBestInline() {
-      const el = document.getElementById('bestInline');
-      if (!el) return;
-      const best = getBest(activeLevelId);
-      el.textContent = best ? ('🏆 ' + formatTime(best.ms) + ' (' + (best.name||'---') + ')') : '🏆 –';
-    }
 
     function showCelebration() {
       const el = document.getElementById("celebration");
@@ -2788,6 +2833,7 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
     resetGame();
     bindEvents();
     renderHighscoresOnSelect();
+    refreshHighscoresFromServer();
   </script>
 </body>
 </html>

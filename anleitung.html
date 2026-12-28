@@ -50,7 +50,33 @@
           <li>Die <b>Montageanleitung</b> für das Objekt liegt im Karton.</li>
         </ul>
       </div>
+      <div class="box">
+        <h2>Highscore</h2>
+        <p style="margin-top:0;">Bestzeiten werden auf der Konsole gespeichert (pro Objekt).</p>
+        <button id="clearHsBtn" class="close" style="background:#a44a3a;cursor:pointer;">Highscore löschen</button>
+        <p id="clearHsMsg" style="min-height:1.2em;"></p>
+      </div>
     </div>
   </div>
+  <script>
+    (function(){
+      const HS_KEY='unboxing_highscores_v1';
+      const HS_NAME_KEY='unboxing_player_name_v1';
+      const btn=document.getElementById('clearHsBtn');
+      const msg=document.getElementById('clearHsMsg');
+      if(!btn) return;
+      btn.addEventListener('click', async function(){
+        if(!confirm('Wirklich alle Highscores löschen?')) return;
+        try { localStorage.removeItem(HS_KEY); localStorage.removeItem(HS_NAME_KEY); } catch(e){}
+        try {
+          await fetch('/api/apps/unboxing/state/highscores_v1', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ state: { highscores:{}, playerName:'' } })
+          });
+        } catch(e) {}
+        if(msg){ msg.textContent='Highscores gelöscht.'; msg.style.color='#3f7a57'; }
+      });
+    })();
+  </script>
 </body>
 </html>
