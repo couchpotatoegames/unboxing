@@ -1582,41 +1582,44 @@
 
     function makeXmasItems() {
       const items = [
-        { id: "trunk", kind:"trunk", name: "Stamm", icon: "🪵", sub: "Teil", home: { x: 42, y: 62, w: 16, h: 28, r: 4, label: "Stamm" }, blockedBy: [] },
+        { id: "trunk", kind:"trunk", name: "Stamm", icon: "🪵", sub: "Teil", home: { x: 42, y: 68, w: 16, h: 26, r: 4, label: "Stamm" }, blockedBy: [] },
       ];
-      // Two stacks side-by-side. Per stack (bottom -> top): short, middle, long, very long.
-      const stacks = [
-        { x: 4,  w: 40, ids: { b_s:["b_s_1"], b_m:["b_m_1","b_m_2"], b_l:["b_l_1","b_l_2","b_l_3"], b_xl:["b_xl_1","b_xl_2","b_xl_3","b_xl_4"] } },
-        { x: 56, w: 40, ids: { b_s:["b_s_2"], b_m:["b_m_3","b_m_4"], b_l:["b_l_4","b_l_5","b_l_6"], b_xl:["b_xl_5","b_xl_6","b_xl_7","b_xl_8"] } },
-      ];
+      // Each tier: 2 stacks side by side. Items within a stack are piled (je 4/3/2/1 übereinander).
+      // Length/width matches name.
       const tiers = [
-        { kind:"b_s",  name:"Kurzer Zweig",      icon:"🌿", label:"K",  y:44, h:10 },
-        { kind:"b_m",  name:"Mittlerer Zweig",   icon:"🌿", label:"M",  y:34, h:10 },
-        { kind:"b_l",  name:"Langer Zweig",      icon:"🌿", label:"L",  y:24, h:10 },
-        { kind:"b_xl", name:"Sehr langer Zweig", icon:"🌿", label:"XL", y:14, h:10 },
+        { kind:"b_xl", name:"Sehr langer Zweig", icon:"🌿", label:"XL", count:8, perStack:4, y:8,  w:34, h:10 },
+        { kind:"b_l",  name:"Langer Zweig",      icon:"🌿", label:"L",  count:6, perStack:3, y:28, w:28, h:10 },
+        { kind:"b_m",  name:"Mittlerer Zweig",   icon:"🌿", label:"M",  count:4, perStack:2, y:48, w:22, h:10 },
+        { kind:"b_s",  name:"Kurzer Zweig",      icon:"🌿", label:"K",  count:2, perStack:1, y:64, w:16, h:10 },
       ];
-      const above = { b_s:["b_m","b_l","b_xl"], b_m:["b_l","b_xl"], b_l:["b_xl"], b_xl:[] };
-      stacks.forEach((stack) => {
-        tiers.forEach((tier) => {
-          const ids = stack.ids[tier.kind];
-          const n = ids.length;
-          const gap = 1;
-          const itemW = Math.max(8, Math.floor((stack.w - gap*(n-1)) / n));
-          ids.forEach((id, i) => {
-            const blockedBy = [];
-            above[tier.kind].forEach(ak => { (stack.ids[ak]||[]).forEach(bid => blockedBy.push(bid)); });
+      tiers.forEach((tier) => {
+        const stackXs = [8, 56];
+        let n = 1;
+        for (let s = 0; s < 2; s++) {
+          const stackIds = [];
+          for (let i = 0; i < tier.perStack; i++) {
+            stackIds.push(tier.kind + "_" + n);
+            n++;
+          }
+          // stackIds[0] is bottom, last is top. Top blocks those below.
+          stackIds.forEach((id, idx) => {
+            const blockedBy = stackIds.slice(idx + 1); // items above block this one
+            const offset = idx * 1.2; // slight visual offset
             items.push({
-              id, kind:tier.kind, name:tier.name + " " + (parseInt(id.split('_').pop(),10)),
-              icon:tier.icon, sub:"Zweig",
-              home: { x: stack.x + i*(itemW+gap), y: tier.y, w: itemW, h: tier.h, r:3, label: tier.label + (i+1) },
+              id,
+              kind: tier.kind,
+              name: tier.name + " " + id.split("_").pop(),
+              icon: tier.icon,
+              sub: "Zweig",
+              home: { x: stackXs[s] + (idx % 2) * 1.5, y: tier.y + offset, w: tier.w, h: tier.h, r: 3, label: tier.label + (idx+1) },
               blockedBy
             });
           });
-        });
+        }
       });
-      items.push({ id:"topper", kind:"topper", name:"Spitze", icon:"⭐", sub:"Teil", home:{x:44,y:46,w:12,h:12,r:4,label:"Spitze"}, blockedBy:[] });
-      items.push({ id:"lights", kind:"lights", name:"Lichterkette", icon:"💡", sub:"Deko", home:{x:10,y:78,w:30,h:10,r:4,label:"Lichter"}, blockedBy:[] });
-      items.push({ id:"manual", name:"Montageanleitung", icon:"📄", sub:"Anleitung", home:{x:76,y:78,w:16,h:16,r:4,label:"Anleitung"}, blockedBy:[], special:"manual" });
+      items.push({ id:"topper", kind:"topper", name:"Spitze", icon:"⭐", sub:"Teil", home:{x:76,y:70,w:12,h:12,r:4,label:"Spitze"}, blockedBy:[] });
+      items.push({ id:"lights", kind:"lights", name:"Lichterkette", icon:"💡", sub:"Deko", home:{x:6,y:84,w:30,h:10,r:4,label:"Lichter"}, blockedBy:[] });
+      items.push({ id:"manual", name:"Montageanleitung", icon:"📄", sub:"Anleitung", home:{x:58,y:82,w:16,h:16,r:4,label:"Anleitung"}, blockedBy:[], special:"manual" });
       return items;
     }
 
@@ -1629,12 +1632,10 @@
         { key:'s',  kind:'b_s',  max:2, label:'kurzer Zweig' },
       ];
       const k = (xl,l,m,s,top,lights) => {
-        if (xl===8&&l===6&&m===4&&s===2&&top&&lights) return 'xmas_done';
         if (xl===0&&l===0&&m===0&&s===0&&!top&&!lights) return 'trunk';
         return `xmas_${xl}_${l}_${m}_${s}_${top?1:0}_${lights?1:0}`;
       };
       const name = (xl,l,m,s,top,lights) => {
-        if (xl===8&&l===6&&m===4&&s===2&&top&&lights) return 'Weihnachtsbaum fertig!';
         let parts = ['Stamm'];
         if (xl>0) parts.push(xl+'/8 sehr lang');
         if (l>0) parts.push(l+'/6 lang');
@@ -1642,14 +1643,13 @@
         if (s>0) parts.push(s+'/2 kurz');
         if (top) parts.push('Spitze');
         if (lights) parts.push('Lichterkette');
+        if (xl===8&&l===6&&m===4&&s===2&&top&&lights) return 'Baum mit Lichterkette (noch ohne Strom)';
         return 'Baum ('+parts.join(', ')+')';
       };
       const res = (xl,l,m,s,top,lights) => {
-        if (xl===8&&l===6&&m===4&&s===2&&top&&lights) return {kind:'xmas_done', name:'Weihnachtsbaum fertig!', icon:'🎄', sub:'Fertig!'};
         return {kind:k(xl,l,m,s,top,lights), name:name(xl,l,m,s,top,lights), icon:'🎄', sub:'Zwischenschritt'};
       };
       const canAddTier = (tierIndex, xl,l,m,s) => {
-        // must complete previous tier first
         const counts = [xl,l,m,s];
         for (let i=0;i<tierIndex;i++) if (counts[i] !== tiers[i].max) return false;
         return counts[tierIndex] < tiers[tierIndex].max;
@@ -1659,24 +1659,21 @@
       for (let xl=0; xl<=8; xl++) for (let l=0; l<=6; l++) for (let m=0; m<=4; m++) for (let s=0; s<=2; s++) {
         for (let top=0; top<=1; top++) for (let lights=0; lights<=1; lights++) {
           if (xl===8&&l===6&&m===4&&s===2&&top===1&&lights===1) continue;
-          // enforce order: can't have higher tier if lower not done
+          // enforce order
           if (l>0 && xl<8) continue;
           if (m>0 && l<6) continue;
           if (s>0 && m<4) continue;
           if (top>0 && s<2) continue;
           if (lights>0 && !top) continue;
           const base = k(xl,l,m,s,!!top,!!lights);
-          const counts = [xl,l,m,s];
           for (let ti=0; ti<4; ti++) {
             if (!canAddTier(ti,xl,l,m,s)) continue;
             const tdef = tiers[ti];
             const nxl=xl+(ti===0?1:0), nl=l+(ti===1?1:0), nm=m+(ti===2?1:0), ns=s+(ti===3?1:0);
             add(base, tdef.kind, null, nxl,nl,nm,ns,!!top,!!lights, (tdef.label.charAt(0).toUpperCase()+tdef.label.slice(1)) + " angebracht.");
-            // add two at once
             const counts2 = [nxl,nl,nm,ns];
             if (counts2[ti] < tdef.max) {
               const n2xl=nxl+(ti===0?1:0), n2l=nl+(ti===1?1:0), n2m=nm+(ti===2?1:0), n2s=ns+(ti===3?1:0);
-              // only if previous tiers still complete (they are)
               add(base, tdef.kind, tdef.kind, n2xl,n2l,n2m,n2s,!!top,!!lights, "Zwei Zweige angebracht.");
             }
           }
@@ -1686,10 +1683,16 @@
           }
           // lights
           if (top && !lights) {
-            add(base, 'lights', null, xl,l,m,s,true,true, "Lichterkette angebracht – der Baum leuchtet!");
+            add(base, 'lights', null, xl,l,m,s,true,true, "Lichterkette angebracht.");
           }
         }
       }
+      // final: plug in
+      r.push({
+        a: 'xmas_8_6_4_2_1_1', b: null, tool: 'steckdose',
+        result: { kind: 'xmas_done', name: 'Weihnachtsbaum fertig!', icon: '🎄', sub: 'Fertig!' },
+        msg: 'Lichterkette eingesteckt – der Baum leuchtet!'
+      });
       return r;
     })();
 
@@ -1925,7 +1928,8 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
           '1. Stamm nehmen',
           '2. Erst alle sehr langen Zweige anbringen, dann lange, dann mittlere, dann kurze (2 auf einmal geht auch)',
           '3. Spitze aufsetzen',
-          '4. Lichterkette anbringen'
+          '4. Lichterkette anbringen',
+          '5. An die Steckdose anschließen'
         ],
         manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bild vom fertigen Weihnachtsbaum"><rect x="0" y="0" width="220" height="200" rx="8" fill="#f8f3ea"/><polygon points="110,18 122,40 146,40 128,54 134,76 110,60 86,76 92,54 74,40 98,40" fill="#ffd35a" stroke="#d4a020" stroke-width="2"/><path d="M70 150 L110 82 L150 150 Z" fill="#2f8a45" stroke="#1f6a32" stroke-width="2"/><path d="M62 136 L110 72 L158 136 Z" fill="#3a9a52" stroke="#1f6a32" stroke-width="2"/><path d="M56 120 L110 60 L164 120 Z" fill="#47a85d" stroke="#1f6a32" stroke-width="2"/><rect x="100" y="150" width="20" height="24" rx="4" fill="#8b5a2b" stroke="#5a3214" stroke-width="2"/><path d="M70 120 Q90 132 110 120 T150 120" fill="none" stroke="#666" stroke-width="2"/><circle cx="86" cy="128" r="4" fill="#ff6b6b"/><circle cx="110" cy="132" r="4" fill="#ffd35a"/><circle cx="134" cy="126" r="4" fill="#6ec6ff"/><circle cx="110" cy="98" r="4" fill="#7bd88f"/><text x="110" y="192" text-anchor="middle" font-size="12" fill="#7a4e28" font-family="Segoe UI, sans-serif">Fertiger Weihnachtsbaum</text></svg>'
       },
