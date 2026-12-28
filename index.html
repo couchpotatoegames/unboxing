@@ -1661,16 +1661,17 @@
         });
 
         // Physical stack: XL pile on top, then L pile, then M row, then S.
+        // Block by ALL layers above (not just immediate) so visually covered items are not clickable.
         const xlIds = ids.xl;
         const lIds = ids.l;
         const mIds = ids.m;
         const sIds = ids.s;
-        // L items blocked by all XL
+        // L blocked by all XL
         lIds.forEach(lid => { const it = items.find(x=>x.id===lid); xlIds.forEach(x=>{ if(!it.blockedBy.includes(x)) it.blockedBy.push(x); }); });
-        // M items blocked by all L
-        mIds.forEach(mid => { const it = items.find(x=>x.id===mid); lIds.forEach(x=>{ if(!it.blockedBy.includes(x)) it.blockedBy.push(x); }); });
-        // S blocked by all M
-        sIds.forEach(sid => { const it = items.find(x=>x.id===sid); mIds.forEach(x=>{ if(!it.blockedBy.includes(x)) it.blockedBy.push(x); }); });
+        // M blocked by all L and all XL
+        mIds.forEach(mid => { const it = items.find(x=>x.id===mid); [...xlIds, ...lIds].forEach(x=>{ if(!it.blockedBy.includes(x)) it.blockedBy.push(x); }); });
+        // S blocked by all M, L and XL
+        sIds.forEach(sid => { const it = items.find(x=>x.id===sid); [...xlIds, ...lIds, ...mIds].forEach(x=>{ if(!it.blockedBy.includes(x)) it.blockedBy.push(x); }); });
       }
 
       items.push({ id:"topper", kind:"topper", name:"Spitze", icon:"⭐", sub:"Teil", home:{x:76,y:10,w:12,h:12,r:4,label:"Spitze"}, blockedBy:[] });
