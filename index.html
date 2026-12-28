@@ -2635,9 +2635,11 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
         if (e.target.id === "manualOverlay") closeManual();
       });
 
-      document.getElementById("chooseObjectBtn").addEventListener("click", () => {
+      document.getElementById("chooseObjectBtn").addEventListener("click", async () => {
         renderHighscoresOnSelect();
         document.getElementById("selectOverlay").classList.add("show");
+        await refreshHighscoresFromServer();
+        renderHighscoresOnSelect();
       });
       document.getElementById("selectChair").addEventListener("click", () => {
         document.getElementById("selectOverlay").classList.remove("show");
@@ -2897,6 +2899,8 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
     bindEvents();
     renderHighscoresOnSelect();
     refreshHighscoresFromServer();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshHighscoresFromServer(); });
+    window.addEventListener('focus', () => { refreshHighscoresFromServer(); });
   </script>
 </body>
 </html>
