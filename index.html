@@ -225,29 +225,25 @@
     .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .slot {
       min-height: 190px; background: #fbf6ee; border: 2px dashed #ccb894; border-radius: 10px;
-      padding: 6px 6px 6px 22px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: 6px 6px 20px 22px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
       cursor: pointer; position: relative; overflow: hidden;
     }
-    .slot .icon { font-size: 1.4rem; margin-bottom: 4px; line-height: 1; width: 100%; display:flex; justify-content:center; }
+    .slot .icon { font-size: 1.8rem; margin-bottom: 6px; line-height: 1; width: 100%; display:flex; justify-content:center; }
     .slot .icon svg { max-width: 52px; max-height: 48px; width: auto; height: auto; display: block; }
-    .slot .name { font-weight: 700; font-size: 0.52rem; line-height: 1.1; writing-mode: vertical-rl; transform: rotate(180deg); position: absolute; left: 3px; top: 6px; bottom: 10px; display:flex; align-items:center; justify-content:center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 1.4em; }
+    .slot .name { font-weight: 700; font-size: 0.58rem; line-height: 1.1; writing-mode: vertical-rl; transform: rotate(180deg); position: absolute; left: 3px; top: 6px; bottom: 14px; display:flex; align-items:center; justify-content:center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 1.4em; }
+    .slot.longname .name, .slot.multi .name { writing-mode: horizontal-tb; transform: none; position: static; max-width: 100%; white-space: normal; text-overflow: clip; overflow: visible; font-size: 0.64rem; line-height: 1.15; text-align: center; margin-top: 4px; overflow-wrap: anywhere; word-break: break-word; }
+    .slot.longname, .slot.multi { padding: 8px 6px 20px 6px; }
     .slot .sub { display:none; }
-    .slot .placeholder { display:none; }
+    .slot .placeholder { color: #a6947f; font-size: 0.9rem; margin: auto; text-align: center; width: 100%; padding: 16px 0; }
     @media (max-width: 420px) {
-      .slot { min-height: 170px; padding: 6px 6px 6px 22px; }
-      .slot .name { font-size: 0.82rem; }
+      .slot { min-height: 170px; padding: 6px 4px 20px 20px; }
+      .slot.longname, .slot.multi { padding: 8px 4px 20px 4px; }
+      .slot .name { font-size: 0.54rem; }
+      .slot.longname .name, .slot.multi .name { font-size: 0.6rem; }
     }
     .slot.filled { border-style: solid; background: #fff; border-color: #d8c7ad; }
     .slot.selected { outline: 3px solid #e8a86d; border-color: #d07a3a; }
-    .slot .slot-label {
-      position: absolute; bottom: 8px; right: 10px; font-size: 0.7rem; color: #a6947f;
-    }
-    .slot .icon { font-size: 1.8rem; margin-bottom: 6px; }
-    .slot .name { font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
-    .slot.multi { padding: 6px 4px; }
-    .slot.multi .name { writing-mode: horizontal-tb; transform: none; position: static; max-width: 100%; white-space: normal; text-overflow: clip; overflow: visible; font-size: 0.68rem; line-height: 1.15; text-align: center; margin-top: 2px; word-break: break-word; }
-    .slot .sub { display:none; }
-    .slot .placeholder { color: #a6947f; font-size: 0.9rem; margin: auto; text-align: center; width: 100%; padding: 16px 0; }
+    .slot .slot-label { position: absolute; bottom: 6px; right: 8px; font-size: 0.7rem; color: #a6947f; }
 
     .tools-bar {
       display: flex; gap: 10px; align-items: center; justify-content: space-between;
@@ -2517,7 +2513,9 @@ manualSvg: '<svg class="manual-svg" viewBox="0 0 220 200" xmlns="http://www.w3.o
         if (item) {
           const sub = (item.sub && item.sub !== "Zwischenschritt") ? item.sub : "";
           const multi = item.name.includes(' + ');
+          const longname = !multi && item.name.length > 14;
           if (multi) el.classList.add('multi');
+          if (longname) el.classList.add('longname');
           const nameHtml = escapeHtml(item.name).split(' + ').join('<br>');
           el.innerHTML =
             '<div class="icon">' + iconFor(item) + '</div>' +
